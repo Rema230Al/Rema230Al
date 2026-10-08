@@ -5,7 +5,7 @@ import Image from "next/image";
 
 type Props = { src: string; width: number; height: number; alt: string };
 
-/** A small thumbnail that opens the full image in a native modal dialog (Esc, backdrop click or Close). */
+/** A small, uniformly sized thumbnail (cropped to fit) that opens the full image in a native modal dialog. */
 export default function Lightbox({ src, width, height, alt }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
@@ -16,14 +16,14 @@ export default function Lightbox({ src, width, height, alt }: Props) {
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-label={`Open larger: ${alt}`}
-        className="group block w-48 overflow-hidden rounded-md border border-line md:w-56"
+        className="group block aspect-[7/5] w-48 overflow-hidden rounded-md border border-line md:w-56"
       >
         <Image
           src={src}
           width={width}
           height={height}
           alt={alt}
-          className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </button>
 

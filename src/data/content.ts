@@ -112,13 +112,7 @@ export const BEYOND = {
   chapter: "Chapter-05",
   title: "Beyond the Code",
   items: [
-    {
-      label: "Award · May 2026",
-      title: "Best Project Award — Medixa",
-      text: "Our team's healthcare platform, built for our web development course, received the Best Project certificate from the Department Chair.",
-      link: { label: "View project ↑", href: "#medixa" },
-      thumb: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
-    },
+    // newest first
     {
       label: "Leadership · 2026–2027",
       title: "Programming Track Co-Leader — Tuwaiq Club, UJ",
@@ -142,6 +136,19 @@ export const BEYOND = {
           link: { label: "Try the survey ↗", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
         },
       ],
+    },
+    {
+      label: "Award · May 2026",
+      title: "Best Project Award — Medixa",
+      text: "Our team's healthcare platform, built for our web development course, received the Best Project certificate from the Department Chair.",
+      link: { label: "View project ↑", href: "#medixa" },
+      thumb: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
+    },
+    {
+      label: "Hackathon · Dec 2025",
+      title: "Finalist — Absher Tuwaiq Hackathon",
+      text: "Our team reached the final stage of the Absher Tuwaiq Hackathon.",
+      thumb: { src: "/assets/hackathon.webp", width: 898, height: 1600, alt: "Absher Tuwaiq Hackathon participant badge" },
     },
   ] satisfies BeyondItem[],
 };
