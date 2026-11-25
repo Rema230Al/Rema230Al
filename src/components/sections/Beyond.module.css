@@ -1,0 +1,229 @@
+/* =====================================================================
+   Beyond the Code: pill tabs + one item at a time (text left, framed image right).
+   Each tab / panel carries its planet colour in --c (set in Beyond.tsx).
+   ===================================================================== */
+
+.beyond {
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  position: relative;
+  overflow: clip;
+  padding: 16svh var(--gutter);
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 1px solid rgb(245 245 240 / 0.3);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+.tab:hover {
+  border-color: var(--c);
+}
+.tab[aria-selected="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-void);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 70%, transparent);
+}
+/* keeps a light planet colour visible on the filled (light) pill */
+.tab[aria-selected="true"] .dot {
+  box-shadow: 0 0 0 1.5px rgb(2 2 4 / 0.55), 0 0 8px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.tabDate {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+/* ---------- panel ---------- */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+}
+.panel[hidden] {
+  display: none;
+}
+
+.text {
+  animation: textIn 0.6s var(--ease) backwards;
+}
+.title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.desc {
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgb(245 245 240 / 0.72);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.btnFilled,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.3rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+.btnFilled {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-void);
+}
+.btnFilled:hover {
+  background: rgb(245 245 240 / 0.85);
+}
+.btnOutline {
+  border-color: rgb(245 245 240 / 0.3);
+  color: var(--color-ink);
+}
+.btnOutline:hover {
+  border-color: var(--c);
+  background: rgb(245 245 240 / 0.05);
+}
+
+/* ---------- framed image ---------- */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+  isolation: isolate;
+}
+/* thin dashed orbit behind the frame */
+.orbit {
+  position: absolute;
+  z-index: -1;
+  inset: 4% -2%;
+  border: 1px dashed rgb(245 245 240 / 0.16);
+  border-radius: 50%;
+  rotate: -14deg;
+  pointer-events: none;
+}
+.frame {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: 16px;
+  rotate: -3deg;
+  cursor: zoom-in;
+  /* a planetary atmosphere: a thin border blending the planet colours, slowly turning (as in Projects) */
+  background: conic-gradient(from var(--pj-a), #ff9f7a, #5a86ff 25%, #a8f0f5 50%, #f5e3bb 75%, #ff9f7a);
+  box-shadow:
+    0 0 28px -6px rgb(90 134 255 / 0.4),
+    0 0 50px -14px rgb(255 159 122 / 0.3);
+  animation:
+    imageIn 0.8s var(--ease) backwards,
+    atmosphere 20s linear infinite;
+  transition: scale 0.6s var(--ease);
+}
+/* soft glow under the image, in the item's colour */
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 10%;
+  right: 10%;
+  bottom: -12%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 50%, transparent), transparent);
+  filter: blur(22px);
+  pointer-events: none;
+}
+.frame:hover {
+  scale: 1.02;
+}
+.frame:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 6px;
+}
+.frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(58svh, 520px);
+  border-radius: 14px;
+  background: #05070f;
+}
+
+@keyframes textIn {
+  from { opacity: 0; translate: 0 18px; }
+}
+@keyframes imageIn {
+  from { opacity: 0; translate: 70px 0; rotate: 3deg; }
+}
+@keyframes atmosphere {
+  to { --pj-a: 360deg; }
+}
+
+/* ---------- one column ---------- */
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frame img {
+    max-height: 62svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond *,
+  .beyond *::before,
+  .beyond *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

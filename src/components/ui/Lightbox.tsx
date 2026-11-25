@@ -1,20 +1,31 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 
-type Props = { src: string; width: number; height: number; alt: string };
+type Props = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** custom trigger(s): receives `open`; without it, a small thumbnail button is shown */
+  children?: (open: () => void) => ReactNode;
+};
 
 /** A small, uniformly sized thumbnail (cropped to fit) that opens the full image in a native modal dialog. */
-export default function Lightbox({ src, width, height, alt }: Props) {
+export default function Lightbox({ src, width, height, alt, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
+  const open = () => dialog.current?.showModal();
 
   return (
     <>
+      {children ? (
+        children(open)
+      ) : (
       <button
         type="button"
-        onClick={() => dialog.current?.showModal()}
+        onClick={open}
         aria-label={`Open larger: ${alt}`}
         className="group block aspect-[7/5] w-48 overflow-hidden rounded-md border border-line md:w-56"
       >
@@ -26,6 +37,7 @@ export default function Lightbox({ src, width, height, alt }: Props) {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </button>
+      )}
 
       <dialog
         ref={dialog}

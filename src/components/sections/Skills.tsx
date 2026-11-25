@@ -59,6 +59,9 @@ const SHAPES: Shape[] = [
   },
 ];
 
+// a different planet colour per group (the site's planet colours, as in Contact)
+const TINTS = ["#ff9f7a", "#5a86ff", "#f5e3bb"];
+
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => revealOnScroll(root.current!), { scope: root });
@@ -71,7 +74,7 @@ export default function Skills() {
         <div aria-hidden className="star-grid pointer-events-none absolute -inset-x-[var(--gutter)] -inset-y-16" />
         <div className="relative mx-auto grid max-w-sm gap-20 lg:max-w-none lg:grid-cols-3 lg:gap-12">
           {SKILLS.groups.map((g, i) => (
-            <Constellation key={g.title} index={i} title={g.title} items={g.items} shape={SHAPES[i]} />
+            <Constellation key={g.title} index={i} title={g.title} items={g.items} shape={SHAPES[i]} tint={TINTS[i]} />
           ))}
         </div>
       </div>

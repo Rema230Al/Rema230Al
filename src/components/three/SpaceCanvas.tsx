@@ -1,8 +1,10 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useProgress } from "@react-three/drei";
+import { reportLoad } from "@/lib/intro";
 import { PLANETS, type Planet } from "@/data/planets";
 import { stage } from "@/lib/stage";
 import { useIsMobile, useReducedMotion } from "@/lib/hooks";
@@ -64,6 +66,13 @@ function Body({ planet, mobile, reduced }: { planet: Planet; mobile: boolean; re
 export default function SpaceCanvas() {
   const mobile = useIsMobile();
   const reduced = useReducedMotion();
+
+  // forward the texture loader's real progress to the landing screen
+  useEffect(() => {
+    const push = (s: ReturnType<typeof useProgress.getState>) => reportLoad(s.progress, s.errors.length > 0);
+    push(useProgress.getState());
+    return useProgress.subscribe(push);
+  }, []);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[1]">

@@ -87,5 +87,13 @@ export default function Starfield() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0" />;
+  // --starfield is set by the hero, which keeps its own sky star-free and lets the stars in as it scrolls away
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0"
+      style={{ opacity: "var(--starfield, 1)" }}
+    />
+  );
 }

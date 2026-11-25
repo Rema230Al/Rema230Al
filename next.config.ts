@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // static export has no image server: images are pre-compressed WebP, next/image adds sizing + lazy loading
   images: { unoptimized: true },
+  // hide the Next.js dev-mode badge (only ever shown by `next dev`)
+  devIndicators: false,
 };
 
 export default nextConfig;

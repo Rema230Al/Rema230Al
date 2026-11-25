@@ -41,16 +41,22 @@ export const SKILLS = {
   ],
 };
 
+type Link = { label: string; href: string };
+type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
+
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
   award?: string; // badge linking to Beyond the Code
+  role?: string; // plain line at the top of the story (no link)
   category: string;
   title: string;
   tags: string[];
+  stats?: string[]; // shown instead of tags when there's no tech stack
   desc: string;
-  github: string;
+  github?: string;
   website?: string;
-  image: { src: string; width: number; height: number };
+  image?: { src: string; width: number; height: number };
+  shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
   planet: PlanetSlug;
 };
 
@@ -92,32 +98,14 @@ export const PROJECTS = {
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
       planet: "saturn",
     },
-  ] satisfies ProjectItem[],
-};
-
-type Link = { label: string; href: string };
-type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
-
-export type BeyondItem = {
-  label: string;
-  title: string;
-  text: string;
-  link?: Link;
-  stats?: string[];
-  thumb?: Media; // small, opens in a lightbox
-  shots?: Media[]; // shown side by side
-};
-
-export const BEYOND = {
-  chapter: "Chapter-05",
-  title: "Beyond the Code",
-  items: [
-    // newest first
     {
-      label: "Leadership · 2026–2027",
-      title: "Programming Track Co-Leader — Tuwaiq Club, UJ",
-      text: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
+      id: "tuwaiq-survey",
+      role: "Programming Track Co-Leader · 2026–2027",
+      category: "Leadership / Tuwaiq Club, UJ",
+      title: "Tuwaiq Survey",
+      tags: [],
       stats: ["29/29 responded", "2 tracks"],
+      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
       shots: [
         {
           src: "/assets/survey-programming.webp",
@@ -125,7 +113,7 @@ export const BEYOND = {
           height: 641,
           alt: "Programming Track survey screenshot",
           caption: "Programming Track",
-          link: { label: "Try the survey ↗", href: "https://6c643436.tuwaiq-init.pages.dev/" },
+          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
         },
         {
           src: "/assets/survey-3d.webp",
@@ -133,22 +121,59 @@ export const BEYOND = {
           height: 637,
           alt: "3D Printing Track survey screenshot",
           caption: "3D Printing Track",
-          link: { label: "Try the survey ↗", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
+          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
         },
       ],
+      planet: "earth",
     },
+  ] satisfies ProjectItem[],
+};
+
+export type BeyondItem = {
+  tab: string; // short name on the tab pill
+  kind: string;
+  date: string;
+  title: string;
+  text: string;
+  image: Media; // shown large; opens in the lightbox
+  link?: Link; // in-page link (filled button)
+  openLabel?: string; // outlined button that opens the image in the lightbox
+  project?: string; // id of a project row to open when following `link`
+};
+
+export const BEYOND = {
+  chapter: "Chapter-05",
+  title: "Beyond the Code",
+  items: [
     {
-      label: "Award · May 2026",
+      tab: "Award",
+      kind: "Award",
+      date: "May 2026",
       title: "Best Project Award — Medixa",
       text: "Our team's healthcare platform, built for our web development course, received the Best Project certificate from the Department Chair.",
-      link: { label: "View project ↑", href: "#medixa" },
-      thumb: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
+      link: { label: "View project", href: "#medixa" },
+      project: "medixa",
+      openLabel: "View certificate",
+      image: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
     },
     {
-      label: "Hackathon · Dec 2025",
+      tab: "Leadership",
+      kind: "Leadership",
+      date: "2026–2027",
+      title: "Programming Track Co-Leader — Tuwaiq Club, UJ",
+      text: "I co-lead the Programming Track and plan its activities with the track lead, around what our members actually want to learn.",
+      link: { label: "See the survey I built", href: "#tuwaiq-survey" },
+      project: "tuwaiq-survey",
+      image: { src: "/assets/survey-programming.webp", width: 1200, height: 641, alt: "Programming Track survey screenshot" },
+    },
+    {
+      tab: "Hackathon",
+      kind: "Hackathon",
+      date: "Dec 2025",
       title: "Finalist — Absher Tuwaiq Hackathon",
       text: "Our team reached the final stage of the Absher Tuwaiq Hackathon.",
-      thumb: { src: "/assets/hackathon.webp", width: 898, height: 1600, alt: "Absher Tuwaiq Hackathon participant badge" },
+      openLabel: "View badge",
+      image: { src: "/assets/hackathon.webp", width: 898, height: 1600, alt: "Absher Tuwaiq Hackathon participant badge" },
     },
   ] satisfies BeyondItem[],
 };

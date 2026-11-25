@@ -1,0 +1,741 @@
+/* =====================================================================
+   Hero — adapted from components/_reference/CosmicHero, with the site's colours and fonts,
+   and the shared 3D Earth as the focal object instead of the CSS eclipse.
+   Driven by three custom properties set in Hero.tsx every frame:
+     --p   scroll progress through the hero (0 → 1)
+     --mx  / --my  eased mouse position (-1 → 1)
+   The section is transparent: the Earth renders in the fixed canvas behind <main>.
+
+   Inter Tight has no width axis, so wide / condensed type comes from weight plus a vertical
+   scale (--sy) on each letter: REMAS is heavy and squashed (reads wide), ALSULAMI light, outlined
+   and stretched tall (reads condensed). Scaling only Y keeps the letters' layout widths.
+   ===================================================================== */
+
+.hero {
+  /* the site's planet colours (Contact) + Earth's atmosphere */
+  --mars: #ff9f7a;
+  --neptune: #5a86ff;
+  --ice: #a8f0f5;
+  --saturn: #f5e3bb;
+  --earth: #4f93ff;
+  --ink: var(--color-ink);
+  --ink-dim: rgb(245 245 240 / 0.72);
+
+  --nav-offset: clamp(5rem, 11vh, 7rem);
+  --eclipse: clamp(12rem, 27vw, 30rem); /* the Earth's diameter */
+  --orbit-size: calc(var(--eclipse) * 2.7);
+  --orbit-x: calc(74deg - var(--p) * 22deg + var(--my) * 3deg);
+  --orbit-tilt: calc(-13deg + var(--mx) * 2.5deg);
+  --limb-h: clamp(3.5rem, 11vh, 8rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --p: 0;
+  --mx: 0;
+  --my: 0;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--ink);
+}
+
+/* entrance waits for the landing to leave; loops pause while off-screen */
+.hero:not([data-in]) *,
+.hero:not([data-in]) *::before,
+.hero:not([data-in]) *::after,
+.hero[data-paused] *,
+.hero[data-paused] *::before,
+.hero[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- deep sky ---------- */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * -10px), calc(var(--p) * 22vh), 0);
+}
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation:
+    fadeIn 2.2s ease-out backwards,
+    nebulaDrift var(--drift-dur, 40s) ease-in-out infinite alternate;
+}
+.nebulaA {
+  --drift-dur: 46s;
+  width: 75vmax;
+  height: 60vmax;
+  left: -6%;
+  top: -34%;
+  background: radial-gradient(closest-side, rgb(90 134 255 / 0.26), rgb(90 134 255 / 0) 72%);
+}
+.nebulaB {
+  --drift-dur: 58s;
+  width: 62vmax;
+  height: 48vmax;
+  left: -30%;
+  top: 38%;
+  background: radial-gradient(closest-side, rgb(255 159 122 / 0.13), rgb(255 159 122 / 0) 70%);
+  animation-delay: 0s, -12s;
+}
+.nebulaC {
+  --drift-dur: 52s;
+  width: 46vmax;
+  height: 38vmax;
+  right: -20%;
+  top: -6%;
+  background: radial-gradient(closest-side, rgb(168 240 245 / 0.11), rgb(168 240 245 / 0) 70%);
+  animation-delay: 0.3s, -20s;
+}
+.nebulaD {
+  --drift-dur: 64s;
+  width: 42vmax;
+  height: 30vmax;
+  right: 2%;
+  bottom: -8%;
+  background: radial-gradient(closest-side, rgb(245 227 187 / 0.1), rgb(245 227 187 / 0) 70%);
+  animation-delay: 0.5s, -30s;
+}
+
+/* drifting objects: outer = parallax by depth, inner = float loop */
+.drift {
+  position: absolute;
+  transform: translate3d(
+    calc(var(--mx) * var(--depth) * 18px),
+    calc(var(--my) * var(--depth) * 12px + var(--p) * var(--depth) * -26vh),
+    0
+  );
+  animation: fadeIn 1.6s 1.6s ease-out backwards;
+}
+.drift > * {
+  display: block;
+  animation: float var(--float-dur, 14s) ease-in-out infinite;
+}
+.driftLens {
+  left: 30%;
+  bottom: 18%;
+  --float-dur: 17s;
+}
+.lens {
+  width: clamp(3.5rem, 6vw, 6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 30%, rgb(168 240 245 / 0.5), rgb(90 134 255 / 0.16) 45%, transparent 70%);
+  box-shadow: inset -1px 1px 0 rgb(245 245 240 / 0.35);
+  transform: rotate(-20deg) scaleY(0.55);
+}
+.driftMoon {
+  right: 9%;
+  top: 19%;
+  --float-dur: 11s;
+}
+.moonRing {
+  position: relative;
+  width: clamp(2.2rem, 3.4vw, 3.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(245 245 240 / 0.35);
+}
+.moonRing::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: -4px;
+  left: 60%;
+  border-radius: 50%;
+  background: var(--mars);
+  box-shadow: 0 0 12px 2px rgb(255 159 122 / 0.7);
+}
+.driftSolid {
+  left: 44%;
+  bottom: 27%;
+  --float-dur: 21s;
+}
+.solid {
+  width: clamp(1.8rem, 2.6vw, 2.6rem);
+  stroke: rgb(245 245 240 / 0.4);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  animation: float 21s ease-in-out infinite, spin 60s linear infinite;
+}
+
+/* ---------- focal stage: Earth placeholder + orbits ---------- */
+.stage {
+  position: absolute;
+  left: 60%;
+  top: 45%;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -10px + var(--p) * 34vh), 0)
+    scale(calc(1 + var(--p) * 0.35));
+}
+.stageFront {
+  z-index: 3;
+}
+
+/* invisible: the 3D Earth is drawn on this box (see Hero.tsx) */
+.focal {
+  position: absolute;
+  width: var(--eclipse);
+  aspect-ratio: 1;
+  left: calc(var(--eclipse) / -2);
+  top: calc(var(--eclipse) / -2);
+}
+
+.orbitWrap {
+  position: absolute;
+  width: var(--orbit-size);
+  aspect-ratio: 1;
+  left: calc(var(--orbit-size) / -2);
+  top: calc(var(--orbit-size) / -2);
+  perspective: 1800px;
+  transform: rotate(var(--orbit-tilt));
+}
+/* far half = top half of the tilted plane, near half = bottom. The Earth is in the canvas behind
+   all of this, so the far half also gets a hole where the planet is: it passes behind it. */
+.orbitFar {
+  clip-path: inset(0 0 50% 0);
+  -webkit-mask: radial-gradient(circle, transparent calc(var(--eclipse) * 0.53), #000 calc(var(--eclipse) * 0.53 + 1px));
+  mask: radial-gradient(circle, transparent calc(var(--eclipse) * 0.53), #000 calc(var(--eclipse) * 0.53 + 1px));
+}
+.orbitNear {
+  clip-path: inset(50% 0 0 0);
+}
+.orbitPlane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--orbit-x));
+  animation: orbitOpen 2s 0.45s var(--ease) backwards;
+}
+.ring,
+.arm {
+  position: absolute;
+  border-radius: 50%;
+}
+.ring {
+  border: 1px solid rgb(245 245 240 / 0.14);
+}
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 8%,
+    var(--ice) 20%,
+    var(--neptune) 34%,
+    transparent 48%,
+    transparent 58%,
+    var(--mars) 70%,
+    var(--saturn) 80%,
+    transparent 92%
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
+  animation: spin var(--ring-dur, 40s) linear infinite;
+}
+.ringOuter,
+.armOuter {
+  inset: 0;
+  --ring-dur: 70s;
+  --sat-dur: 38s;
+}
+.ringMid,
+.armMid {
+  inset: 17%;
+  --ring-dur: 48s;
+  --sat-dur: 24s;
+}
+.ringMid::after {
+  animation-direction: reverse;
+}
+.ringInner,
+.armInner {
+  inset: 31%;
+  --ring-dur: 32s;
+  --sat-dur: 15s;
+}
+.arm {
+  transform-style: preserve-3d;
+  animation: spin var(--sat-dur) linear infinite;
+}
+.armMid {
+  animation-delay: -9s;
+}
+.armInner {
+  animation-delay: -4s;
+}
+/* satellites counter-rotate so they stay round */
+.sat {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, var(--ice) 55%, rgb(168 240 245 / 0) 72%);
+  box-shadow: 0 0 14px 3px rgb(168 240 245 / 0.55);
+  animation: billboard var(--sat-dur) linear infinite;
+  animation-delay: inherit;
+}
+.satCoral {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: radial-gradient(circle, #fff 0 25%, var(--mars) 55%, rgb(255 159 122 / 0) 72%);
+  box-shadow: 0 0 14px 3px rgb(255 159 122 / 0.55);
+}
+.satSmall {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--saturn);
+  box-shadow: 0 0 10px 2px rgb(90 134 255 / 0.8);
+}
+
+/* ---------- typography ---------- */
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1.15fr auto;
+  padding: var(--nav-offset) var(--gutter) calc(var(--limb-h) + clamp(2.5rem, 6vh, 4.5rem));
+  opacity: calc(1 - var(--p) * 1.35);
+}
+
+.name {
+  grid-column: 1 / -1;
+  grid-row: 3 / 5;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  margin: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.74; /* ~cap height: a letter's box is its glyph */
+}
+.first,
+.last {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+.char {
+  display: inline-block;
+  transform: scaleY(var(--sy));
+  transform-origin: 50% 100%;
+}
+
+.first {
+  --sy: 0.7;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: start;
+  font-size: clamp(3.4rem, 15vw, 18rem);
+  font-weight: 800;
+  font-stretch: 150%;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 60px rgb(90 134 255 / 0.25);
+  transform: translateX(calc(var(--p) * -14vw));
+}
+.first .char {
+  /* letters cool progressively toward the Earth, as if lit by it */
+  color: color-mix(in oklab, var(--ink), var(--ice) calc(var(--i) * 11%));
+  animation: stretchIn 1.5s calc(0.75s + var(--i) * 0.07s) cubic-bezier(0.16, 0.8, 0.12, 1) backwards;
+}
+
+.last {
+  --sy: 1.6;
+  position: relative;
+  grid-column: 2 / -1;
+  grid-row: 2;
+  justify-self: end;
+  margin-top: -0.12em;
+  font-size: clamp(3rem, 12.5vw, 15rem);
+  font-weight: 300;
+  font-stretch: 52%;
+  letter-spacing: 0.01em;
+  transform: translateX(calc(var(--p) * 14vw));
+}
+.lastBody {
+  display: block;
+  padding-top: calc(0.74em * (var(--sy) - 1)); /* room for the tall letters */
+}
+/* outline only: filled text + the #outline ring filter (variable-font contours make text-stroke messy) */
+.lastOutline {
+  color: var(--ink);
+  filter: url(#outline);
+}
+.lastOutline .char {
+  animation: dropIn 1.2s calc(1s + var(--i) * 0.055s) cubic-bezier(0.16, 0.8, 0.12, 1) backwards;
+}
+/* one band of light passes through the outlined letters */
+.lastSweep {
+  position: absolute;
+  inset: 0;
+  color: var(--ice);
+  opacity: 0.85;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(100deg, transparent 38%, #000 47%, #000 53%, transparent 62%) 120% 0 / 260% 100% no-repeat;
+  mask: linear-gradient(100deg, transparent 38%, #000 47%, #000 53%, transparent 62%) 120% 0 / 260% 100% no-repeat;
+  animation: sweep 2.6s 2.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.role {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+  max-width: 15ch;
+  margin: 0 0 0.35em;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.75vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  animation: rise 1s 1.7s var(--ease) backwards;
+}
+
+.quote {
+  grid-column: 1 / 3;
+  grid-row: 6;
+  align-self: end;
+  max-width: 30ch;
+  margin: 0;
+  animation: rise 1s 1.85s var(--ease) backwards;
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* CTA: a docking ring */
+.cta {
+  --size: clamp(7.75rem, 10vw, 9.25rem);
+  grid-column: 3;
+  grid-row: 6;
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-align: center;
+  isolation: isolate;
+  animation: rise 1s 2s var(--ease) backwards;
+  transition: transform 0.5s var(--ease);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgb(245 245 240 / 0.35);
+  background: radial-gradient(circle at 50% 120%, rgb(90 134 255 / 0.4), rgb(90 134 255 / 0.06) 60%, transparent 75%);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.ctaOrbit {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  animation: spin 14s linear infinite;
+}
+.ctaOrbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--ice) 80%, var(--neptune) 92%, transparent);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
+}
+.ctaSat {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px 3px rgb(168 240 245 / 0.8);
+  transform: rotate(-38deg);
+  transform-origin: 4px calc(var(--size) / 2 + 4px);
+}
+.ctaLabel {
+  max-width: 9ch;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+.cta:hover {
+  transform: scale(1.05);
+}
+.cta:hover::before,
+.cta:focus-visible::before {
+  border-color: rgb(168 240 245 / 0.7);
+  background: radial-gradient(circle at 50% 50%, rgb(90 134 255 / 0.45), rgb(90 134 255 / 0.18) 60%, rgb(168 240 245 / 0.06) 75%);
+  box-shadow: 0 0 40px -4px rgb(90 134 255 / 0.7);
+}
+.cta:hover .ctaOrbit {
+  animation-duration: 3.5s;
+}
+.cta:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+/* ---------- horizon limb → About ---------- */
+.limb {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 0;
+  width: max(290vw, 2000px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  /* dark planet interior (the page colour), thin bright rim, atmosphere glow fading outward */
+  background: radial-gradient(
+    closest-side,
+    var(--color-void) 88.6%,
+    rgb(214 230 255 / 0.95) 88.75%,
+    rgb(168 240 245 / 0.5) 89.1%,
+    rgb(90 134 255 / 0.34) 90.2%,
+    rgb(90 134 255 / 0.14) 92.2%,
+    rgb(79 147 255 / 0.06) 94.5%,
+    rgb(79 147 255 / 0) 97.5%
+  );
+  /* rim top sits --limb-h above the hero's bottom edge (rim is 5.7% below the box top) */
+  transform: translate3d(-50%, calc(94.3% - var(--limb-h) - var(--p) * 22vh), 0);
+  animation: limbIn 1.8s 0.4s var(--ease) backwards;
+}
+
+.next {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 0.75rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: calc(1 - var(--p) * 4);
+  animation: fadeIn 1s 2.4s ease-out backwards;
+  transition: color 0.3s ease;
+}
+.next:hover {
+  color: var(--ink);
+}
+.next:focus-visible {
+  outline-offset: 4px;
+}
+.nextTrack {
+  order: 2;
+  position: relative;
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(rgb(245 245 240 / 0.4), transparent);
+  overflow: hidden;
+}
+.nextTrack::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  height: 0.6rem;
+  border-radius: 2px;
+  background: var(--ice);
+  box-shadow: 0 0 8px var(--ice);
+  animation: travel 2.4s 3s ease-in-out infinite;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+}
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+@keyframes billboard {
+  from { transform: rotateZ(0deg) rotateX(calc(-1 * var(--orbit-x))); }
+  to { transform: rotateZ(-360deg) rotateX(calc(-1 * var(--orbit-x))); }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+@keyframes nebulaDrift {
+  to { translate: 4vw -3vh; scale: 1.12; }
+}
+@keyframes orbitOpen {
+  from { opacity: 0; scale: 0.82; }
+}
+/* narrow → wide (the width axis stand-in: horizontal scale) */
+@keyframes stretchIn {
+  from { opacity: 0; scale: 0.45 1; translate: 0 0.12em; }
+}
+@keyframes dropIn {
+  from { opacity: 0; translate: 0 -0.35em; }
+}
+@keyframes sweep {
+  from { -webkit-mask-position: 120% 0; mask-position: 120% 0; }
+  to { -webkit-mask-position: -20% 0; mask-position: -20% 0; }
+}
+@keyframes limbIn {
+  from { translate: 0 30%; }
+}
+@keyframes travel {
+  from { top: -0.6rem; }
+  to { top: 2rem; }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    --eclipse: clamp(13rem, 40vw, 24rem);
+  }
+  .stage {
+    left: 62%;
+    top: 44%;
+  }
+  .content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr auto;
+  }
+  .first {
+    font-size: clamp(3.4rem, 17vw, 11rem);
+  }
+  .last {
+    --sy: 1.5;
+    grid-column: 1 / -1;
+    font-size: 18.5vw;
+  }
+  .role {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    align-self: start;
+    max-width: none;
+    margin: 1.25rem 0 0;
+  }
+  .quote {
+    grid-column: 1;
+    grid-row: 7;
+  }
+  .cta {
+    grid-column: 2;
+    grid-row: 7;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .hero {
+    --eclipse: 58vw;
+    --orbit-size: calc(var(--eclipse) * 2.3);
+    --limb-h: 5.75rem;
+  }
+  .stage {
+    left: 58%;
+    top: 40%;
+  }
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr auto auto;
+  }
+  .first,
+  .last,
+  .role,
+  .quote,
+  .cta {
+    grid-column: 1 / -1;
+  }
+  .first {
+    --sy: 0.76;
+    font-size: 18vw;
+  }
+  .last {
+    --sy: 1.9;
+    font-size: 18.5vw; /* fits the width; the vertical scale gives the ~36vw condensed look */
+  }
+  .role {
+    margin: 1.1rem 0 0;
+  }
+  .quote {
+    grid-row: 7;
+    margin-bottom: 1.5rem;
+  }
+  .cta {
+    --size: 7.25rem;
+    grid-row: 8;
+    justify-self: start;
+  }
+  .next {
+    bottom: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    gap: 0.4rem;
+  }
+  .nextTrack {
+    height: 1.4rem;
+  }
+  .driftSolid,
+  .driftLens {
+    display: none;
+  }
+  .driftMoon {
+    top: 14%;
+  }
+}
+
+/* short landscape screens */
+@media (max-height: 560px) and (min-width: 641px) {
+  .first { font-size: clamp(3rem, 22vh, 10rem); }
+  .last { font-size: clamp(3rem, 17vh, 9rem); }
+}
+
+/* ---------- reduced motion: final state, no loops, no parallax ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lastSweep {
+    display: none;
+  }
+}

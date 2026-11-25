@@ -1,18 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { pad2 } from "@/lib/format";
+import { SKILL_ICONS } from "@/data/skillIcons";
 
-/** A star's spot in the square chart (0–100) and which side its label sits on. */
+/** A star's spot in the square chart (0–100) and which side its label sat on (labels now sit inside the circles). */
 export type Star = { x: number; y: number; side: "left" | "right" };
 export type Shape = { stars: Star[]; edges: [number, number][] };
 
-type Props = { index: number; title: string; items: string[]; shape: Shape };
+type Props = { index: number; title: string; items: string[]; shape: Shape; tint: string };
 
-/** One constellation: lines draw star to star on scroll while each star lights up in turn. */
-export default function Constellation({ index, title, items, shape }: Props) {
+/** One constellation: lines draw star to star on scroll while each skill circle lights up in turn. */
+export default function Constellation({ index, title, items, shape, tint }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -38,11 +39,13 @@ export default function Constellation({ index, title, items, shape }: Props) {
   );
 
   return (
-    <div ref={root}>
+    <div ref={root} style={{ "--tint": tint } as CSSProperties}>
       <p className="label">
         Const. {pad2(index + 1)} · {title}
       </p>
       <div className="relative mt-8 aspect-square">
+        {/* inset by half a circle, so every circle stays inside the chart */}
+        <div className="skill-chart absolute">
         <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
           {shape.edges.map(([a, b]) => (
             <line
@@ -61,21 +64,25 @@ export default function Constellation({ index, title, items, shape }: Props) {
 
         <ul aria-label={title}>
           {items.map((s, i) => {
-            const { x, y, side } = shape.stars[i];
+            const { x, y } = shape.stars[i];
+            const icons = SKILL_ICONS[s] ?? [];
             return (
               <li key={s} className="cn-star absolute" style={{ left: `${x}%`, top: `${y}%` }}>
-                <span
-                  className={`group absolute top-0 flex -translate-y-1/2 items-center gap-3 whitespace-nowrap ${
-                    side === "left" ? "right-0 translate-x-[5px] flex-row-reverse" : "left-0 -translate-x-[5px]"
-                  }`}
-                >
-                  <span className="h-2.5 w-2.5 rounded-full bg-ink shadow-[0_0_8px_rgba(245,245,240,0.45)] transition-[transform,box-shadow] duration-500 group-hover:scale-125 group-hover:shadow-[0_0_18px_5px_rgba(170,200,255,0.75)]" />
-                  <span className="text-[13px] text-ink/60 transition-colors duration-500 group-hover:text-ink">{s}</span>
+                <span className="skill-orb">
+                  {icons.length > 0 && (
+                    <span aria-hidden className={`skill-icons ${icons.length > 1 ? "is-pair" : ""}`}>
+                      {icons.map((Icon, k) => (
+                        <Icon key={k} />
+                      ))}
+                    </span>
+                  )}
+                  <span className="skill-name">{s}</span>
                 </span>
               </li>
             );
           })}
         </ul>
+        </div>
       </div>
     </div>
   );

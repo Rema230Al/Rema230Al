@@ -1,109 +1,128 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { prefersReducedNow } from "@/lib/hooks";
+import { useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
 import { scrollToTarget } from "@/lib/scroll";
 import { BEYOND } from "@/data/content";
+import { openProject } from "@/lib/projects";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Lightbox from "@/components/ui/Lightbox";
+import s from "./Beyond.module.css";
 
-const link = "link-underline font-mono text-[11px] uppercase tracking-[0.2em] text-ink/80 hover:text-ink";
+// one planet colour per item, in BEYOND.items order (the site's planet colours, as in Contact)
+const COLORS = ["#f5e3bb", "#5a86ff", "#ff9f7a"];
 
-/** A calm vertical log: one glowing line, each entry revealed as it scrolls in. */
+/** One item at a time: pill tabs switch between the award, the leadership role and the hackathon. */
 export default function Beyond() {
   const root = useRef<HTMLElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const n = BEYOND.items.length;
 
-  useGSAP(
-    () => {
-      if (prefersReducedNow()) return; // everything is visible by default
-      revealOnScroll(root.current!);
-      gsap.utils.toArray<HTMLElement>(".bx-item", root.current).forEach((item) =>
-        gsap.from(item, {
-          opacity: 0,
-          y: 30,
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: item, start: "top 80%", toggleActions: "play none none reverse" },
-        }),
-      );
-    },
-    { scope: root },
-  );
+  useGSAP(() => revealOnScroll(root.current!), { scope: root });
+
+  // Left / Right (and Home / End) move between tabs and select them
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const moves: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: n - 1 };
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    const next = (moves[e.key] + n) % n;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
 
   return (
-    <section ref={root} id="beyond" aria-label="Beyond the code section" className="relative px-[var(--gutter)] py-[16svh]">
+    <section ref={root} id="beyond" aria-label="Beyond the code section" className={s.beyond}>
       <SectionHeading chapter={BEYOND.chapter} title={BEYOND.title} />
 
-      <div className="relative mt-20 md:ml-[8vw]">
-        <span
-          aria-hidden
-          className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-[#9db8ff]/60 to-transparent shadow-[0_0_10px_rgba(120,160,255,0.5)]"
-        />
-        <ol className="max-w-3xl space-y-24 pl-8 md:pl-16">
-          {BEYOND.items.map((item) => (
-            <li key={item.title} className="bx-item relative">
-              <span
-                aria-hidden
-                className="absolute -left-8 top-1 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-ink shadow-[0_0_12px_3px_rgba(157,184,255,0.6)] md:-left-16"
-              />
-              <p className="label">{item.label}</p>
-              <h3 className="mt-3 text-[length:var(--fs-lg)] font-light leading-tight tracking-[-0.02em]">{item.title}</h3>
-              <p className="mt-4 max-w-xl font-light leading-relaxed text-ink/70">{item.text}</p>
-
-              {item.stats && (
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {item.stats.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full border border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/80"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {item.link && (
-                <a
-                  href={item.link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToTarget(item.link.href, 2);
-                  }}
-                  className={`${link} mt-6 inline-block`}
-                >
-                  {item.link.label}
-                </a>
-              )}
-
-              {item.thumb && (
-                <div className="mt-8">
-                  <Lightbox {...item.thumb} />
-                </div>
-              )}
-
-              {item.shots && (
-                <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                  {item.shots.map((m) => (
-                    <figure key={m.src}>
-                      <Image src={m.src} width={m.width} height={m.height} alt={m.alt} className="h-auto w-full rounded-md border border-line" />
-                      <figcaption className="label mt-3">{m.caption}</figcaption>
-                      {m.link && (
-                        <a href={m.link.href} target="_blank" rel="noopener noreferrer" className={`${link} mt-3 inline-block`}>
-                          {m.link.label}
-                        </a>
-                      )}
-                    </figure>
-                  ))}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
+      <div role="tablist" aria-label="Beyond the code" className={`rv-fade ${s.tabs}`}>
+        {BEYOND.items.map((item, i) => (
+          <button
+            key={item.title}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`bx-tab-${i}`}
+            aria-selected={i === active}
+            aria-controls={`bx-panel-${i}`}
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+            onKeyDown={onKey}
+            className={s.tab}
+            style={{ "--c": COLORS[i] } as CSSProperties}
+          >
+            <span aria-hidden className={s.dot} />
+            {item.tab}
+            <span className={s.tabDate}>{item.date}</span>
+          </button>
+        ))}
       </div>
+
+      {BEYOND.items.map((item, i) => (
+        <div
+          key={item.title}
+          role="tabpanel"
+          id={`bx-panel-${i}`}
+          aria-labelledby={`bx-tab-${i}`}
+          hidden={i !== active}
+          className={s.panel}
+          style={{ "--c": COLORS[i] } as CSSProperties}
+        >
+          <Lightbox {...item.image}>
+            {(open) => (
+              <>
+                <div className={s.text}>
+                  <p className="label">
+                    {item.kind} · {item.date}
+                  </p>
+                  <h3 className={s.title}>{item.title}</h3>
+                  <p className={s.desc}>{item.text}</p>
+                  <div className={s.actions}>
+                    {item.link && (
+                      <a
+                        href={item.link.href}
+                        className={s.btnFilled}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const href = item.link!.href;
+                          if (!item.project) return scrollToTarget(href, 2);
+                          // open the row first, then scroll once the list has re-laid out
+                          openProject(item.project);
+                          window.setTimeout(() => scrollToTarget(href, 2), 80);
+                        }}
+                      >
+                        {item.link.label}
+                      </a>
+                    )}
+                    {item.openLabel && (
+                      <button type="button" onClick={open} className={item.link ? s.btnOutline : s.btnFilled}>
+                        {item.openLabel}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className={s.media}>
+                  <span aria-hidden className={s.orbit} />
+                  <button type="button" onClick={open} className={s.frame} aria-label={`Open larger: ${item.image.alt}`}>
+                    <Image
+                      src={item.image.src}
+                      width={item.image.width}
+                      height={item.image.height}
+                      alt={item.image.alt}
+                      sizes="(max-width: 860px) 90vw, 50vw"
+                    />
+                  </button>
+                </div>
+              </>
+            )}
+          </Lightbox>
+        </div>
+      ))}
     </section>
   );
 }
