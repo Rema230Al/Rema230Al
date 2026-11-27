@@ -152,9 +152,6 @@ a:focus-visible > .link-underline::after {
   100% { transform: translate(0, 0); }
 }
 
-.about-section {
-  background: var(--hero-bg);
-}
 .sk-section {
   background: var(--paper);
   color: var(--hero-bg);
