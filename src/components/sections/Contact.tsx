@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CONTACT } from "@/data/content";
 
 /*
@@ -251,15 +251,17 @@ export default function Contact() {
           return best;
         });
 
+        // resize the section before ScrollTrigger measures anything (it changes every trigger below it)
+        ScrollTrigger.addEventListener("refreshInit", fit);
+        const stopFit = () => ScrollTrigger.removeEventListener("refreshInit", fit);
+
         if (reduce) {
           // final state: the whole line, every item shown
           path.style.strokeDasharray = "none";
           path.style.strokeDashoffset = "0";
           tip.current!.style.opacity = "0";
           items.forEach((it) => it.classList.add("is-on"));
-          const onResize = () => fit();
-          window.addEventListener("resize", onResize);
-          return () => window.removeEventListener("resize", onResize);
+          return stopFit;
         }
 
         path.style.strokeDasharray = `${LEN} ${LEN}`;
@@ -292,9 +294,9 @@ export default function Contact() {
             end: "clamp(bottom 62%)", // reach the end even if the page stops scrolling first
             scrub: true,
             invalidateOnRefresh: true,
-            onRefresh: fit,
           },
         });
+        return stopFit;
       });
 
       return () => mm.revert();

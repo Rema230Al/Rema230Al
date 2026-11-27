@@ -20,7 +20,7 @@ const anybody = localFont({
 
 const display = Inter_Tight({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-inter-tight",
   display: "swap",

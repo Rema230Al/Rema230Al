@@ -426,6 +426,200 @@ a:focus-visible > .link-underline::after {
   }
 }
 
+/* ---------- Footer: curtain reveal (Footer.tsx) ---------- */
+/* fixed under the page; hidden until the spacer at the end of the page reaches the screen */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--v3-cream);
+  color: #26272c;
+}
+.footer.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ft-space {
+  position: relative;
+  pointer-events: none;
+}
+/* faint squiggles */
+.ft-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cpath d='M-20 120 C 60 40, 140 40, 150 110 S 90 190, 70 140 S 160 60, 240 90 S 330 210, 290 230 S 230 170, 300 140 S 400 120, 440 160 M -20 330 C 40 280, 120 300, 130 350 S 70 400, 80 360 S 180 290, 250 320 S 360 380, 440 330' fill='none' stroke='%2326272c' stroke-opacity='.08' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 420px 420px;
+}
+/* drawn at the layout's stage size, anchored to the bottom and scaled (--s, size set in Footer.tsx) */
+.ft-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) scale(var(--s, 0.5));
+  transform-origin: 50% 100%;
+}
+.ft-top {
+  position: absolute;
+  left: 62px;
+  right: 62px;
+  top: 70px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 40px;
+}
+.ft-title {
+  margin: 0 0 28px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.ft-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 8px 0 26px;
+  border-radius: 999px;
+  background: #26272c;
+  color: var(--v3-ink);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ft-talk i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--v3-lime);
+  color: #121212;
+  font-size: 22px;
+  font-style: normal;
+  transition: transform 0.3s ease;
+}
+.ft-talk:hover i,
+.ft-talk:focus-visible i {
+  transform: rotate(-45deg);
+}
+.ft-col h3 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.ft-col a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ft-col a:hover {
+  text-decoration: underline;
+}
+.ft-meta {
+  font-size: 18px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.ft-meta p {
+  margin: 0 0 22px;
+}
+.footer a:focus-visible {
+  outline: 3px solid #26272c;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.ft-ra-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ft-ra {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 0.8;
+}
+.ft-ra-svg {
+  display: block;
+  overflow: visible;
+}
+.ft-ra text {
+  font-family: var(--font-anybody), sans-serif;
+  font-weight: 900;
+  font-stretch: 150%;
+}
+.ft-tape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.ft-tape-band {
+  fill: none;
+  stroke: var(--v3-lime);
+  stroke-width: 92;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.22));
+}
+.ft-tape-text {
+  fill: #26272c;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+}
+/* phones: a portrait stage, columns two by two */
+@media (max-width: 760px) {
+  .ft-top {
+    left: 60px;
+    right: 60px;
+    top: 70px;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px 40px;
+  }
+  .ft-lead,
+  .ft-meta {
+    grid-column: 1 / -1;
+  }
+  .ft-title {
+    font-size: 104px;
+  }
+  .ft-talk {
+    height: 96px;
+    gap: 20px;
+    padding: 0 12px 0 40px;
+    font-size: 36px;
+  }
+  .ft-talk i {
+    width: 72px;
+    height: 72px;
+    font-size: 36px;
+  }
+  .ft-col h3 {
+    font-size: 30px;
+  }
+  .ft-col a {
+    margin-bottom: 14px;
+    font-size: 40px;
+  }
+  .ft-meta {
+    font-size: 30px;
+  }
+}
+
 /* Projects: the screenshot frame's atmosphere gradient turns by animating this angle */
 @property --pj-a {
   syntax: "<angle>";
@@ -644,6 +838,9 @@ html.intro-lock body {
   .ct-rw,
   .ct-ic,
   .ct-pill {
+    transition: none;
+  }
+  .ft-talk i {
     transition: none;
   }
   .link-underline::after {
