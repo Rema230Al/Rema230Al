@@ -149,69 +149,127 @@ a:focus-visible > .link-underline::after {
   100% { transform: translate(0, 0); }
 }
 
-/* ---------- Skills star chart ---------- */
-/* faint astronomy-chart grid, fading out toward the edges */
-.star-grid {
-  background-image:
-    linear-gradient(to right, rgb(245 245 240 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(245 245 240 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
-  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+.sk-body {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 1.1fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  margin-top: 5rem;
 }
-
-/* skill circles: icon above the name, tinted per group (--tint, set on each constellation) */
-.skill-chart {
-  --orb: 3.5rem;
-  inset: calc(var(--orb) / 2);
+.sk-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-@media (max-width: 1023px) {
-  .skill-chart {
-    --orb: 3.4rem;
+.sk-layer {
+  cursor: pointer;
+}
+.sk-layer path {
+  fill: color-mix(in srgb, var(--hero-line) 4%, var(--color-void));
+  stroke: var(--hero-line);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.3s ease;
+}
+.sk-layer.is-on path {
+  fill: var(--v3-lime);
+  stroke: var(--hero-bg);
+}
+.sk-layer text {
+  fill: var(--hero-line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.sk-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1.5px solid rgb(233 230 223 / 0.14);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.sk-row.is-on {
+  border-color: var(--hero-line);
+}
+.sk-row-head {
+  align-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-line);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sk-row-head small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgb(233 230 223 / 0.55);
+}
+.sk-row-head:focus-visible {
+  outline: 3px solid var(--v3-lime);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.sk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-pills li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(233 230 223 / 0.08);
+  color: var(--hero-line);
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .sk-body {
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+  }
+  .sk-drawing {
+    max-width: 340px;
+    justify-self: center;
+  }
+  .sk-layer text {
+    font-size: 18px;
   }
 }
-.skill-orb {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  width: var(--orb);
-  height: var(--orb);
-  padding: 0.3rem;
-  border-radius: 50%;
-  translate: -50% -50%;
-  text-align: center;
-  border: 1px solid color-mix(in srgb, var(--tint) 45%, transparent);
-  background:
-    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--tint) 24%, transparent), transparent 60%),
-    color-mix(in srgb, var(--tint) 7%, #05070f);
-  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--tint) 60%, transparent);
-  transition: box-shadow 0.5s var(--ease-out-expo), border-color 0.5s ease, scale 0.5s var(--ease-out-expo);
-}
-.skill-orb:hover {
-  scale: 1.08;
-  border-color: var(--tint);
-  box-shadow: 0 0 28px -2px color-mix(in srgb, var(--tint) 70%, transparent);
-}
-.skill-icons {
-  display: flex;
-  gap: 0.2rem;
-  font-size: calc(var(--orb) * 0.24); /* icon ~a quarter of the circle */
-  line-height: 1;
-  color: color-mix(in srgb, var(--tint) 45%, var(--color-ink));
-}
-.skill-icons.is-pair {
-  font-size: calc(var(--orb) * 0.17);
-}
-.skill-name {
-  font-size: 8.5px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: rgb(245 245 240 / 0.88);
+@media (max-width: 520px) {
+  .sk-drawing {
+    max-width: 240px;
+  }
+  .sk-layer text {
+    font-size: 22px;
+  }
+  .sk-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 }
 
 /* ---------- Contact: a line that draws itself as you scroll (Contact.tsx) ---------- */
@@ -894,9 +952,6 @@ html.intro-lock body {
 @media (prefers-reduced-motion: reduce) {
   .grain {
     animation: none;
-  }
-  .skill-orb {
-    transition: none;
   }
   .ct-lw,
   .ct-rw,

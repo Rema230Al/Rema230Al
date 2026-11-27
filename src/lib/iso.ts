@@ -35,8 +35,14 @@ export const circle = ([cx, cy]: Point, r: number): Stroke => ({
   kind: "thin",
 });
 
+export const box = (x: number, y: number, w: number, d: number, z: number, h: number) => [
+  toPath(face(x, y, w, d, z + h), true),
+  toPath([iso(x, y + d, z + h), iso(x, y + d, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h)], true),
+  toPath([iso(x + w, y + d, z), iso(x + w, y, z), iso(x + w, y, z + h), iso(x + w, y + d, z + h)], true),
+];
+
 export const slab = (x: number, y: number, w: number, d: number, z: number, h: number) => ({
-  face: toPath(face(x, y, w, d, z + h), true),
+  face: box(x, y, w, d, z, h)[0],
   strokes: [
     rect(x, y, w, d, z + h, "line"),
     line([iso(x, y + d, z + h), iso(x, y + d, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h)]),

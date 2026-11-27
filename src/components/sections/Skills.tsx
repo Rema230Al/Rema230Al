@@ -1,82 +1,94 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@/lib/gsap";
+import { useRef, useState } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
+import { box, iso } from "@/lib/iso";
+import { pad2 } from "@/lib/format";
 import { SKILLS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Constellation, { type Shape } from "./Constellation";
 
-// One hand-placed shape per skill group, in SKILLS.groups order (star i = item i).
-// Edges form a tree so every star is reached exactly once; labels sit clear of each other.
-const SHAPES: Shape[] = [
-  {
-    stars: [
-      { x: 10, y: 18, side: "right" },
-      { x: 42, y: 40, side: "right" },
-      { x: 16, y: 72, side: "right" },
-      { x: 72, y: 82, side: "left" },
-    ],
-    edges: [
-      [0, 1],
-      [1, 2],
-      [1, 3],
-    ],
-  },
-  {
-    stars: [
-      { x: 6, y: 8, side: "right" },
-      { x: 30, y: 26, side: "right" },
-      { x: 10, y: 48, side: "right" },
-      { x: 56, y: 50, side: "right" },
-      { x: 92, y: 14, side: "left" },
-      { x: 86, y: 76, side: "left" },
-      { x: 34, y: 92, side: "right" },
-    ],
-    edges: [
-      [0, 1],
-      [1, 2],
-      [1, 3],
-      [3, 4],
-      [3, 5],
-      [5, 6],
-    ],
-  },
-  {
-    stars: [
-      { x: 8, y: 26, side: "right" },
-      { x: 26, y: 62, side: "right" },
-      { x: 50, y: 36, side: "right" },
-      { x: 66, y: 74, side: "right" },
-      { x: 92, y: 8, side: "left" },
-    ],
-    edges: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [2, 4],
-    ],
-  },
-];
+const W = 200;
+const D = 130;
+const H = 12;
+const GAP = 95;
+const CLOSED = GAP - H - 2;
+const LAST = SKILLS.groups.length - 1;
 
-// a different planet colour per group (the site's planet colours, as in Contact)
-const TINTS = ["#ff9f7a", "#5a86ff", "#f5e3bb"];
+const LAYERS = SKILLS.groups.map((group, i) => {
+  const z = (LAST - i) * GAP;
+  const [x, y] = iso(W, 0, z + H);
+  return { faces: box(0, 0, W, D, z, H), at: [x + 14, y + 4], name: `${pad2(i + 1)} ${group.title}` };
+});
 
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(() => revealOnScroll(root.current!), { scope: root });
+  const [active, setActive] = useState(0);
+
+  useGSAP(
+    () => {
+      revealOnScroll(root.current!);
+      if (prefersReducedNow()) return;
+      const q = gsap.utils.selector(root);
+      gsap
+        .timeline({
+          defaults: { ease: "none", duration: 1 },
+          scrollTrigger: { trigger: q(".sk-body")[0], start: "center center", end: "+=60%", pin: true, scrub: true },
+        })
+        .from(q('.sk-layer[data-i="0"]'), { y: CLOSED }, 0)
+        .from(q(`.sk-layer[data-i="${LAST}"]`), { y: -CLOSED }, 0)
+        .from(q(".sk-layer text"), { autoAlpha: 0, duration: 0.4 }, 0.3)
+        .from(q(".sk-row"), { autoAlpha: 0, y: 24, duration: 0.2, stagger: 0.4 }, 0);
+    },
+    { scope: root },
+  );
 
   return (
     <section ref={root} id="skills" aria-label="Skills section" className="relative px-[var(--gutter)] py-[16svh]">
       <SectionHeading chapter={SKILLS.chapter} title={SKILLS.title} desc={SKILLS.desc} />
 
-      <div className="relative mt-20">
-        <div aria-hidden className="star-grid pointer-events-none absolute -inset-x-[var(--gutter)] -inset-y-16" />
-        <div className="relative mx-auto grid max-w-sm gap-20 lg:max-w-none lg:grid-cols-3 lg:gap-12">
-          {SKILLS.groups.map((g, i) => (
-            <Constellation key={g.title} index={i} title={g.title} items={g.items} shape={SHAPES[i]} tint={TINTS[i]} />
+      <div className="sk-body">
+        <svg viewBox="515 345 525 390" aria-hidden className="sk-drawing">
+          {LAYERS.map((layer, i) => (
+            <g
+              key={layer.name}
+              data-i={i}
+              className={`sk-layer ${i === active ? "is-on" : ""}`}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => setActive(i)}
+            >
+              {layer.faces.map((d) => (
+                <path key={d} d={d} />
+              ))}
+              <text x={layer.at[0]} y={layer.at[1]}>
+                {layer.name}
+              </text>
+            </g>
+          )).reverse()}
+        </svg>
+
+        <ul className="sk-rows" aria-label="Skill groups">
+          {SKILLS.groups.map((group, i) => (
+            <li
+              key={group.title}
+              className={`sk-row ${i === active ? "is-on" : ""}`}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => setActive(i)}
+              onFocus={() => setActive(i)}
+            >
+              <button type="button" className="sk-row-head" aria-pressed={i === active}>
+                {group.title}
+                <small>{pad2(i + 1)}</small>
+              </button>
+              <ul className="sk-pills" aria-label={group.title}>
+                {group.items.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
