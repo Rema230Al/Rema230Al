@@ -3,7 +3,6 @@ export const NAV_LINKS = [
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
-  { label: "Beyond", id: "beyond" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -44,7 +43,7 @@ type Media = { src: string; width: number; height: number; alt: string; caption?
 
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
-  award?: string; // badge linking to Beyond the Code
+  award?: string;
   role?: string; // plain line at the top of the story (no link)
   category: string;
   title: string;
@@ -120,61 +119,6 @@ export const PROJECTS = {
       ],
     },
   ] satisfies ProjectItem[],
-};
-
-export type BeyondItem = {
-  label: string;
-  title: string;
-  text: string;
-  link?: Link;
-  stats?: string[];
-  thumb?: Media; // small, opens in a lightbox
-  shots?: Media[]; // shown side by side
-};
-
-export const BEYOND = {
-  chapter: "Chapter-05",
-  title: "Beyond the Code",
-  items: [
-    // newest first
-    {
-      label: "Leadership · 2026–2027",
-      title: "Programming Track Co-Leader — Tuwaiq Club, UJ",
-      text: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
-      stats: ["29/29 responded", "2 tracks"],
-      shots: [
-        {
-          src: "/assets/survey-programming.webp",
-          width: 1200,
-          height: 641,
-          alt: "Programming Track survey screenshot",
-          caption: "Programming Track",
-          link: { label: "Try the survey ↗", href: "https://6c643436.tuwaiq-init.pages.dev/" },
-        },
-        {
-          src: "/assets/survey-3d.webp",
-          width: 1200,
-          height: 637,
-          alt: "3D Printing Track survey screenshot",
-          caption: "3D Printing Track",
-          link: { label: "Try the survey ↗", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
-        },
-      ],
-    },
-    {
-      label: "Award · May 2026",
-      title: "Best Project Award — Medixa",
-      text: "Our team's healthcare platform, built for our web development course, received the Best Project certificate from the Department Chair.",
-      link: { label: "View project ↑", href: "#medixa" },
-      thumb: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
-    },
-    {
-      label: "Hackathon · Dec 2025",
-      title: "Finalist — Absher Tuwaiq Hackathon",
-      text: "Our team reached the final stage of the Absher Tuwaiq Hackathon.",
-      thumb: { src: "/assets/hackathon.webp", width: 898, height: 1600, alt: "Absher Tuwaiq Hackathon participant badge" },
-    },
-  ] satisfies BeyondItem[],
 };
 
 export const CONTACT = {

@@ -981,12 +981,4 @@ html.intro-lock body {
   .has-custom-cursor .ct-item a * {
     cursor: pointer !important;
   }
-  /* the custom cursor can't sit above a modal dialog, so the lightbox uses the system one */
-  .has-custom-cursor .lightbox,
-  .has-custom-cursor .lightbox * {
-    cursor: auto !important;
-  }
-  .has-custom-cursor .lightbox button {
-    cursor: pointer !important;
-  }
 }

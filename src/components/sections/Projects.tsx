@@ -5,8 +5,6 @@ import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
-import { scrollToTarget } from "@/lib/scroll";
-import { onOpenProject } from "@/lib/projects";
 import { pad2 } from "@/lib/format";
 import { PROJECTS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -32,8 +30,6 @@ export default function Projects() {
   const first = useRef(true);
 
   const { contextSafe } = useGSAP(() => revealOnScroll(head.current!), { scope: head });
-
-  useEffect(() => onOpenProject(setOpen), []);
 
   const toggle = (id: string) => {
     if (id === open) {
@@ -143,18 +139,7 @@ export default function Projects() {
 
                   <div className={s.story}>
                     {p.role && <p className={s.role}>{p.role}</p>}
-                    {p.award && (
-                      <a
-                        href="#beyond"
-                        className={s.award}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToTarget("#beyond", 2);
-                        }}
-                      >
-                        {p.award}
-                      </a>
-                    )}
+                    {p.award && <p className={s.award}>{p.award}</p>}
                     <p className={s.summary}>{p.desc}</p>
                     {p.tags.length > 0 && (
                       <p className={s.stack}>
