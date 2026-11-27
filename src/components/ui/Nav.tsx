@@ -15,8 +15,9 @@ export default function Nav() {
 
   return (
     <header className="site-nav" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <a href="#hero" onClick={go("hero")} className="site-brand">
-        {BRAND.first} <span>{BRAND.last}</span>
+      <a href="#hero" onClick={go("hero")} className="site-brand" aria-label={`${BRAND.first} ${BRAND.last}, home`}>
+        {BRAND.first[0]}
+        {BRAND.last[0]}
       </a>
       <nav aria-label="Main navigation" className="site-menu">
         <button type="button" className="site-menu-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
