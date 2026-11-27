@@ -9,12 +9,12 @@ export const NAV_LINKS = [
   { label: "Contact", id: "contact" },
 ];
 
+export const BRAND = { first: "Remas", last: "Alsulami" };
+
 export const HERO = {
-  welcome: "Welcome to my portfolio",
-  name: ["Remas ", "Alsulami"],
-  role: "Full-Stack Software Engineer",
-  desc: "The important thing is not to stop questioning.",
-  cta: { label: "Explore my work", href: "https://github.com/Rema230Al?tab=repositories" },
+  title: ["Hi, I’m Remas.", "I build the whole stack."],
+  lead: "A software engineering student at the University of Jeddah and a full-stack developer. I like owning every layer of a product, from the data underneath to the screen people touch.",
+  cta: { label: "Explore my work", href: "#projects" },
 };
 
 export const ABOUT = {

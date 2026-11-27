@@ -2,10 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * Lightweight fixed 2D starfield behind the DOM sections.
- * The 3D planets render on top of this.
- */
 export default function Starfield() {
   const ref = useRef<HTMLCanvasElement>(null);
 

@@ -7,9 +7,7 @@ import Nav from "@/components/ui/Nav";
 import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
 import Starfield from "@/components/ui/Starfield";
-import Landing from "@/components/ui/Landing";
 
-// variable width and weight; used by the landing name, the hero and the footer monogram
 const anybody = localFont({
   src: "./fonts/anybody-latin-wdth-normal.woff2",
   weight: "100 900",
@@ -21,14 +19,13 @@ const anybody = localFont({
 const display = Inter_Tight({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
   variable: "--font-inter-tight",
   display: "swap",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -45,11 +42,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} intro-lock`}>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable}`}>
       <head>
-        {/* without JavaScript there is no intro to wait for */}
         <noscript>
-          <style>{`.landing{display:none}html.intro-lock,html.intro-lock body{overflow:auto}.hero-c1{opacity:1;visibility:visible}`}</style>
+          <style>{`.site-nav,.hero [data-intro],.hero-drawing{visibility:visible!important}.hero-page{clip-path:inset(var(--frame) round 22px)!important}`}</style>
         </noscript>
       </head>
       <body>
@@ -76,7 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </svg>
         <Starfield />
         <SmoothScroll />
-        <Landing />
         <Nav />
         <main id="main" className="relative z-10">
           {children}
