@@ -62,6 +62,33 @@ export const PROJECTS = {
   desc: "Some of the things I’ve built.",
   items: [
     {
+      id: "tuwaiq-survey",
+      role: "Programming Track Co-Leader · 2026–2027",
+      category: "Leadership / Tuwaiq Club, UJ",
+      title: "Tuwaiq Survey",
+      tags: [],
+      stats: ["29/29 responded", "2 tracks"],
+      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
+      shots: [
+        {
+          src: "/assets/survey-programming.webp",
+          width: 1200,
+          height: 641,
+          alt: "Programming Track survey screenshot",
+          caption: "Programming Track",
+          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
+        },
+        {
+          src: "/assets/survey-3d.webp",
+          width: 1200,
+          height: 637,
+          alt: "3D Printing Track survey screenshot",
+          caption: "3D Printing Track",
+          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
+        },
+      ],
+    },
+    {
       id: "medixa",
       award: "Best Project Award",
       category: "Full Stack / Healthcare",
@@ -90,33 +117,6 @@ export const PROJECTS = {
       desc: "A full-stack web platform connecting artists and buyers, enabling users to browse, purchase, and request custom artwork. Features include user authentication, a personal wishlist, and a commission system with server-side email handling using NodeMailer — along with a WebAR feature that lets buyers visualize artworks in their real space before purchasing",
       github: "https://github.com/Rema230Al/Atelier",
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
-    },
-    {
-      id: "tuwaiq-survey",
-      role: "Programming Track Co-Leader · 2026–2027",
-      category: "Leadership / Tuwaiq Club, UJ",
-      title: "Tuwaiq Survey",
-      tags: [],
-      stats: ["29/29 responded", "2 tracks"],
-      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
-      shots: [
-        {
-          src: "/assets/survey-programming.webp",
-          width: 1200,
-          height: 641,
-          alt: "Programming Track survey screenshot",
-          caption: "Programming Track",
-          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
-        },
-        {
-          src: "/assets/survey-3d.webp",
-          width: 1200,
-          height: 637,
-          alt: "3D Printing Track survey screenshot",
-          caption: "3D Printing Track",
-          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
-        },
-      ],
     },
   ] satisfies ProjectItem[],
 };
