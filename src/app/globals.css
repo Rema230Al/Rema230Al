@@ -19,6 +19,24 @@
   --fs-md: clamp(1.05rem, 1.35vw, 1.35rem);
   --fs-label: clamp(0.625rem, 0.7vw, 0.72rem);
   color-scheme: dark;
+
+  /* redesign-v3 palette: the one place these colours are defined */
+  --v3-bg: #26272c;
+  --v3-ink: #f1f1f3;
+  --v3-lime: #d4f25c;
+  --v3-coral: #ff8b6b;
+  --v3-blue: #7aa2ff;
+  --v3-cream: #f1ede4;
+}
+
+/* the palette as Tailwind colours (bg-v3-bg, text-v3-lime, ...) */
+@theme inline {
+  --color-v3-bg: var(--v3-bg);
+  --color-v3-ink: var(--v3-ink);
+  --color-v3-lime: var(--v3-lime);
+  --color-v3-coral: var(--v3-coral);
+  --color-v3-blue: var(--v3-blue);
+  --color-v3-cream: var(--v3-cream);
 }
 
 html {
@@ -277,6 +295,72 @@ a:focus-visible > .link-underline::after {
    (#outline, defined once in layout.tsx) keeps only a 1px ring around the filled shape. */
 .outline-text {
   filter: url(#outline);
+}
+
+/* ---------- Landing: the name builds from coloured bands, then a striped arc uncovers the page ---------- */
+html.intro-lock,
+html.intro-lock body {
+  overflow: hidden;
+}
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 65; /* over the nav and grain, under the cursor */
+  overflow: hidden;
+  background: var(--v3-bg);
+  color: var(--v3-ink);
+}
+/* a 1920×1080 stage scaled to fit the screen (--s is set in Landing.tsx) */
+.landing-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 0.5));
+  transform-origin: 50% 50%;
+}
+.landing-word {
+  position: absolute;
+  left: 50%;
+  top: 470px;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-anybody), sans-serif;
+  font-size: 150px;
+  font-weight: 900;
+  font-stretch: 150%;
+  line-height: 0.82;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+}
+.landing-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.landing-skip {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  z-index: 3;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: rgb(241 241 243 / 0.6);
+  text-decoration: none;
+}
+.landing-skip:hover,
+.landing-skip:focus-visible {
+  color: var(--v3-ink);
+}
+.landing-skip:focus-visible {
+  outline: 2px solid var(--v3-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .sr-only {

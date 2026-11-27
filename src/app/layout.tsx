@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
@@ -7,6 +8,16 @@ import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
 import Starfield from "@/components/ui/Starfield";
 import Space from "@/components/three/Space";
+import Landing from "@/components/ui/Landing";
+
+// variable width and weight; used by the landing name, the hero and the footer monogram
+const anybody = localFont({
+  src: "./fonts/anybody-latin-wdth-normal.woff2",
+  weight: "100 900",
+  variable: "--font-anybody",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
+});
 
 const display = Inter_Tight({
   subsets: ["latin"],
@@ -34,7 +45,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} intro-lock`}>
+      <head>
+        {/* without JavaScript there is no intro to wait for */}
+        <noscript>
+          <style>{`.landing{display:none}html.intro-lock,html.intro-lock body{overflow:auto}`}</style>
+        </noscript>
+      </head>
       <body>
         <a
           href="#main"
@@ -60,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Starfield />
         <Space />
         <SmoothScroll />
+        <Landing />
         <Nav />
         <main id="main" className="relative z-10">
           {children}
