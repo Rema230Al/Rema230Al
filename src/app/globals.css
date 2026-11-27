@@ -32,6 +32,8 @@
   --hero-line: #e9e6df;
   --hero-cream: #efece6;
   --paper: #f6f4ef;
+  --mute: #77736b;
+  --rule: rgb(27 27 29 / 0.16);
   --frame: clamp(8px, 1.2vw, 18px);
 }
 
@@ -150,6 +152,20 @@ a:focus-visible > .link-underline::after {
   100% { transform: translate(0, 0); }
 }
 
+.about-section {
+  background: var(--hero-bg);
+}
+.sk-section {
+  background: var(--paper);
+  color: var(--hero-bg);
+}
+.sk-section .label,
+.sk-section .rv-fade.max-w-lg {
+  color: var(--mute);
+}
+.sk-section .rv-fade.block {
+  background: var(--rule);
+}
 .sk-body {
   display: grid;
   grid-template-columns: minmax(300px, 1fr) 1.1fr;
@@ -167,8 +183,8 @@ a:focus-visible > .link-underline::after {
   cursor: pointer;
 }
 .sk-layer path {
-  fill: color-mix(in srgb, var(--hero-line) 4%, var(--color-void));
-  stroke: var(--hero-line);
+  fill: color-mix(in srgb, var(--hero-bg) 4%, var(--paper));
+  stroke: var(--hero-bg);
   stroke-width: 1.1;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -179,7 +195,7 @@ a:focus-visible > .link-underline::after {
   stroke: var(--hero-bg);
 }
 .sk-layer text {
-  fill: var(--hero-line);
+  fill: var(--hero-bg);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
@@ -197,20 +213,20 @@ a:focus-visible > .link-underline::after {
   grid-template-columns: 150px 1fr;
   gap: 16px;
   padding: 16px 18px;
-  border: 1.5px solid rgb(233 230 223 / 0.14);
+  border: 1.5px solid var(--rule);
   border-radius: 14px;
   cursor: pointer;
   transition: border-color 0.3s ease;
 }
 .sk-row.is-on {
-  border-color: var(--hero-line);
+  border-color: var(--hero-bg);
 }
 .sk-row-head {
   align-self: start;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--hero-line);
+  color: var(--hero-bg);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
@@ -223,10 +239,10 @@ a:focus-visible > .link-underline::after {
   display: block;
   margin-top: 4px;
   font-size: 11px;
-  color: rgb(233 230 223 / 0.55);
+  color: var(--mute);
 }
 .sk-row-head:focus-visible {
-  outline: 3px solid var(--v3-lime);
+  outline: 3px solid var(--hero-bg);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -242,8 +258,8 @@ a:focus-visible > .link-underline::after {
 .sk-pills li {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgb(233 230 223 / 0.08);
-  color: var(--hero-line);
+  background: rgb(27 27 29 / 0.06);
+  color: var(--hero-bg);
   font-size: 14px;
   font-weight: 500;
 }
@@ -688,12 +704,13 @@ html.intro-lock body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  mix-blend-mode: difference;
 }
 .site-brand {
   font-size: clamp(17px, 1.6vw, 24px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--hero-line);
+  color: #fff;
   text-decoration: none;
 }
 .site-brand span {
@@ -736,10 +753,13 @@ html.intro-lock body {
 }
 .site-brand:focus-visible,
 .site-menu-button:focus-visible,
-.site-menu-list a:focus-visible,
+.site-menu-list a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
 .hero-cta:focus-visible,
 .hero-replay:focus-visible {
-  outline: 3px solid var(--v3-lime);
+  outline: 3px solid var(--hero-bg);
   outline-offset: 3px;
 }
 
@@ -757,8 +777,8 @@ html.intro-lock body {
   align-items: center;
   padding-top: 15svh;
   overflow: hidden;
-  background: var(--hero-bg);
-  color: var(--hero-line);
+  background: var(--paper);
+  color: var(--hero-bg);
   clip-path: inset(var(--frame) round 22px);
 }
 .hero-copy {
@@ -781,7 +801,7 @@ html.intro-lock body {
   margin: 22px auto 0;
   font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.5;
-  color: rgb(233 230 223 / 0.78);
+  color: rgb(27 27 29 / 0.72);
 }
 .hero-cta {
   display: inline-flex;
@@ -791,8 +811,8 @@ html.intro-lock body {
   margin-top: 30px;
   padding: 0 7px 0 26px;
   border-radius: 999px;
-  background: var(--hero-cream);
-  color: var(--hero-bg);
+  background: var(--hero-bg);
+  color: var(--paper);
   font-size: 18px;
   font-weight: 600;
   text-decoration: none;
@@ -804,6 +824,7 @@ html.intro-lock body {
   height: 42px;
   border-radius: 50%;
   background: var(--v3-lime);
+  color: var(--hero-bg);
   font-size: 20px;
   font-style: normal;
 }
@@ -820,10 +841,10 @@ html.intro-lock body {
   z-index: 3;
   width: 44px;
   height: 44px;
-  border: 1px solid rgb(233 230 223 / 0.35);
+  border: 1px solid rgb(27 27 29 / 0.35);
   border-radius: 50%;
-  background: rgb(27 27 29 / 0.7);
-  color: var(--hero-line);
+  background: rgb(246 244 239 / 0.7);
+  color: var(--hero-bg);
   font-size: 20px;
   cursor: pointer;
 }
@@ -836,7 +857,7 @@ html.intro-lock body {
 }
 .stack path {
   fill: none;
-  stroke: var(--hero-line);
+  stroke: var(--hero-bg);
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -858,7 +879,7 @@ html.intro-lock body {
   stroke: var(--v3-lime);
 }
 .stack .stack-face {
-  fill: color-mix(in srgb, var(--hero-line) 3%, var(--hero-bg));
+  fill: color-mix(in srgb, var(--hero-bg) 3%, var(--paper));
   stroke: none;
 }
 .stack text {
@@ -867,17 +888,17 @@ html.intro-lock body {
   text-transform: uppercase;
 }
 .stack-label {
-  fill: rgb(233 230 223 / 0.85);
+  fill: rgb(27 27 29 / 0.85);
   font-size: 11px;
   font-weight: 700;
 }
 .stack-small {
-  fill: rgb(233 230 223 / 0.6);
+  fill: var(--mute);
   font-size: 10px;
   font-weight: 600;
 }
 .stack .stack-figure {
-  fill: rgb(233 230 223 / 0.72);
+  fill: rgb(27 27 29 / 0.72);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;

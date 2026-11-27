@@ -15,7 +15,7 @@ export default function About() {
       ref={root}
       id="about"
       aria-label="About me section"
-      className="relative grid gap-16 px-[var(--gutter)] py-[16svh] md:grid-cols-12"
+      className="about-section relative grid gap-16 px-[var(--gutter)] py-[16svh] md:grid-cols-12"
     >
       <div className="md:col-span-6">
         <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} desc={ABOUT.desc} />

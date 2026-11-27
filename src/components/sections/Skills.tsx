@@ -45,7 +45,7 @@ export default function Skills() {
   );
 
   return (
-    <section ref={root} id="skills" aria-label="Skills section" className="relative px-[var(--gutter)] py-[16svh]">
+    <section ref={root} id="skills" aria-label="Skills section" className="sk-section relative px-[var(--gutter)] py-[16svh]">
       <SectionHeading chapter={SKILLS.chapter} title={SKILLS.title} desc={SKILLS.desc} />
 
       <div className="sk-body">
