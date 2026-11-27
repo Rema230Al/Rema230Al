@@ -1,5 +1,3 @@
-import type { PlanetSlug } from "./planets";
-
 export const NAV_LINKS = [
   { label: "Home", id: "hero" },
   { label: "About", id: "about" },
@@ -57,7 +55,6 @@ export type ProjectItem = {
   website?: string;
   image?: { src: string; width: number; height: number };
   shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
-  planet: PlanetSlug;
 };
 
 export const PROJECTS = {
@@ -75,7 +72,6 @@ export const PROJECTS = {
       github: "https://github.com/Rema230Al/Medixa",
       website: "https://medixa.onrender.com/",
       image: { src: "/assets/Project2.webp", width: 939, height: 652 },
-      planet: "neptune",
     },
     {
       id: "receiptvault",
@@ -86,7 +82,6 @@ export const PROJECTS = {
       github: "https://github.com/Rema230Al/galleria-art",
       website: "https://receiptvault-7iwg.onrender.com/",
       image: { src: "/assets/mockP3.webp", width: 941, height: 673 },
-      planet: "mars",
     },
     {
       id: "atelier",
@@ -96,7 +91,6 @@ export const PROJECTS = {
       desc: "A full-stack web platform connecting artists and buyers, enabling users to browse, purchase, and request custom artwork. Features include user authentication, a personal wishlist, and a commission system with server-side email handling using NodeMailer — along with a WebAR feature that lets buyers visualize artworks in their real space before purchasing",
       github: "https://github.com/Rema230Al/Atelier",
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
-      planet: "saturn",
     },
     {
       id: "tuwaiq-survey",
@@ -124,7 +118,6 @@ export const PROJECTS = {
           link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
         },
       ],
-      planet: "earth",
     },
   ] satisfies ProjectItem[],
 };

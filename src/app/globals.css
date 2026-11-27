@@ -31,6 +31,7 @@
   --hero-bg: #1b1b1d;
   --hero-line: #e9e6df;
   --hero-cream: #efece6;
+  --paper: #f6f4ef;
   --frame: clamp(8px, 1.2vw, 18px);
 }
 
@@ -671,21 +672,6 @@ a:focus-visible > .link-underline::after {
   .ft-meta {
     font-size: 30px;
   }
-}
-
-/* Projects: the screenshot frame's atmosphere gradient turns by animating this angle */
-@property --pj-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* ---------- Outlined display type ----------
-   Inter Tight is a variable font whose glyphs have overlapping contours (the A's crossbar), so
-   -webkit-text-stroke draws lines inside letters. Instead the text is filled and an SVG filter
-   (#outline, defined once in layout.tsx) keeps only a 1px ring around the filled shape. */
-.outline-text {
-  filter: url(#outline);
 }
 
 html.intro-lock,

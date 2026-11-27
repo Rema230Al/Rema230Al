@@ -55,21 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        {/* outline filters for big outlined type (Projects' names, see .outline-text in globals.css) */}
-        <svg aria-hidden width="0" height="0" className="absolute">
-          <filter id="outline" x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grown" />
-            <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
-            <feFlood floodColor="#f5f5f0" floodOpacity="0.85" />
-            <feComposite in2="ring" operator="in" />
-          </filter>
-          <filter id="outline-dim" x="-2%" y="-2%" width="104%" height="104%" colorInterpolationFilters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grown" />
-            <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
-            <feFlood floodColor="#f5f5f0" floodOpacity="0.55" />
-            <feComposite in2="ring" operator="in" />
-          </filter>
-        </svg>
         <Starfield />
         <SmoothScroll />
         <Nav />
