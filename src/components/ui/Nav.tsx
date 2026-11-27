@@ -1,32 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { scrollToTarget } from "@/lib/scroll";
 import { NAV_LINKS } from "@/data/content";
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     scrollToTarget(id === "hero" ? 0 : `#${id}`, 2.4);
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-700 ${
-        scrolled
-          ? "border-b border-line bg-void/35 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
       <nav aria-label="Main navigation" className="flex items-center justify-between px-[var(--gutter)] py-4 md:py-5">
         <a
           href="#hero"
