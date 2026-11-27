@@ -971,14 +971,3 @@ html.intro-lock body {
   }
 }
 
-@media (pointer: fine) {
-  .has-custom-cursor,
-  .has-custom-cursor * {
-    cursor: none !important;
-  }
-  /* contact links keep the system pointer so they read as clickable */
-  .has-custom-cursor .ct-item a,
-  .has-custom-cursor .ct-item a * {
-    cursor: pointer !important;
-  }
-}
