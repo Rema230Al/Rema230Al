@@ -179,7 +179,7 @@ a:focus-visible > .link-underline::after {
 .sk-layer {
   cursor: pointer;
 }
-.sk-layer path {
+.sk-face {
   fill: color-mix(in srgb, var(--hero-bg) 4%, var(--paper));
   stroke: var(--hero-bg);
   stroke-width: 1.1;
@@ -187,9 +187,27 @@ a:focus-visible > .link-underline::after {
   vector-effect: non-scaling-stroke;
   transition: fill 0.3s ease;
 }
-.sk-layer.is-on path {
+.sk-layer.is-on .sk-face {
   fill: var(--v3-lime);
+}
+.sk-art {
+  fill: none;
   stroke: var(--hero-bg);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sk-art[pathLength] {
+  stroke-dasharray: 1 1;
+}
+.sk-thin {
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+.sk-dash {
+  stroke-dasharray: 3 5;
+  opacity: 0.45;
 }
 .sk-layer text {
   fill: var(--hero-bg);

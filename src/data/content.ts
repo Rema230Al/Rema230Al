@@ -24,18 +24,21 @@ export const ABOUT = {
   ],
 };
 
+export type SkillGroupId = "development" | "technologies" | "workflow";
+
 export const SKILLS = {
   chapter: "Chapter-03",
   title: "Skills",
   desc: "Technologies and tools I work with to bring ideas to life",
   groups: [
-    { title: "Development", items: ["HTML & CSS", "JavaScript", "Python", "Java"] },
+    { id: "development", title: "Development", items: ["HTML & CSS", "JavaScript", "Python", "Java"] },
     {
+      id: "technologies",
       title: "Technologies",
       items: ["Tesseract.js", "Node.js", "Express.js", "WebXR", "WebSockets", "REST APIs", "SQL & MongoDB"],
     },
-    { title: "Workflow & Tools", items: ["VS Code", "Figma", "Git & GitHub", "Postman", "Agile & Scrum"] },
-  ],
+    { id: "workflow", title: "Workflow & Tools", items: ["VS Code", "Figma", "Git & GitHub", "Postman", "Agile & Scrum"] },
+  ] satisfies { id: SkillGroupId; title: string; items: string[] }[],
 };
 
 type Link = { label: string; href: string };
