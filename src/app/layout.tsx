@@ -7,7 +7,6 @@ import Nav from "@/components/ui/Nav";
 import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
 import Starfield from "@/components/ui/Starfield";
-import Space from "@/components/three/Space";
 import Landing from "@/components/ui/Landing";
 
 // variable width and weight; used by the landing name, the hero and the footer monogram
@@ -22,13 +21,14 @@ const anybody = localFont({
 const display = Inter_Tight({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "800"],
+  style: ["normal", "italic"],
   variable: "--font-inter-tight",
   display: "swap",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* without JavaScript there is no intro to wait for */}
         <noscript>
-          <style>{`.landing{display:none}html.intro-lock,html.intro-lock body{overflow:auto}`}</style>
+          <style>{`.landing{display:none}html.intro-lock,html.intro-lock body{overflow:auto}.hero-c1{opacity:1;visibility:visible}`}</style>
         </noscript>
       </head>
       <body>
@@ -75,7 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </filter>
         </svg>
         <Starfield />
-        <Space />
         <SmoothScroll />
         <Landing />
         <Nav />

@@ -297,6 +297,120 @@ a:focus-visible > .link-underline::after {
   filter: url(#outline);
 }
 
+/* ---------- Hero: particles in a 3D grid room (pinned by ScrollTrigger in Hero.tsx) ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--v3-bg);
+  color: var(--v3-ink);
+  --hero-dim: rgb(241 241 243 / 0.62);
+  --hero-edge: clamp(18px, 3.2vw, 62px);
+}
+.hero-chap {
+  position: absolute;
+  z-index: 4;
+  opacity: 0; /* Hero.tsx shows each chapter as the scroll reaches it */
+  visibility: hidden;
+  will-change: transform, filter, opacity;
+}
+.hero-chap h2 {
+  margin: 0;
+  font-family: var(--font-anybody), sans-serif;
+  font-stretch: 62%;
+  font-weight: 600;
+  font-size: clamp(44px, 7vw, 124px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.hero-chap h2 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.86em;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+.hero-tag {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 5px 10px 4px;
+  border-radius: 999px;
+  background: var(--v3-ink);
+  color: var(--v3-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-sub {
+  margin: 22px 0 0;
+  max-width: 40ch;
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.5;
+  color: var(--hero-dim);
+}
+.hero-c1 {
+  left: var(--hero-edge);
+  bottom: clamp(60px, 8vh, 100px);
+}
+.hero-c2 {
+  left: var(--hero-edge);
+  top: 50%;
+  translate: 0 -50%;
+}
+.hero-c3 {
+  right: var(--hero-edge);
+  top: 50%;
+  translate: 0 -50%;
+  text-align: right;
+}
+.hero-c3 .hero-sub {
+  margin-left: auto;
+}
+.hero-c4 {
+  left: 0;
+  right: 0;
+  bottom: clamp(60px, 9vh, 110px);
+  text-align: center;
+}
+.hero-c4 .hero-sub {
+  margin: 20px auto 0;
+}
+.hero-hint {
+  position: absolute;
+  right: var(--hero-edge);
+  bottom: clamp(18px, 3vh, 30px);
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--hero-dim);
+}
+/* the fly-through ends on About's background */
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--color-void);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero-c2,
+  .hero-c3 {
+    top: auto;
+    bottom: 80px;
+    left: 18px;
+    right: 18px;
+    translate: none;
+    text-align: left;
+  }
+  .hero-c3 .hero-sub {
+    margin-left: 0;
+  }
+}
+
 /* ---------- Landing: the name builds from coloured bands, then a striped arc uncovers the page ---------- */
 html.intro-lock,
 html.intro-lock body {
