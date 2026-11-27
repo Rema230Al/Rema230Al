@@ -41,16 +41,22 @@ export const SKILLS = {
   ],
 };
 
+type Link = { label: string; href: string };
+type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
+
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
   award?: string; // badge linking to Beyond the Code
+  role?: string; // plain line at the top of the story (no link)
   category: string;
   title: string;
   tags: string[];
+  stats?: string[]; // shown instead of tags when there's no tech stack
   desc: string;
-  github: string;
+  github?: string;
   website?: string;
-  image: { src: string; width: number; height: number };
+  image?: { src: string; width: number; height: number };
+  shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
   planet: PlanetSlug;
 };
 
@@ -92,11 +98,36 @@ export const PROJECTS = {
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
       planet: "saturn",
     },
+    {
+      id: "tuwaiq-survey",
+      role: "Programming Track Co-Leader · 2026–2027",
+      category: "Leadership / Tuwaiq Club, UJ",
+      title: "Tuwaiq Survey",
+      tags: [],
+      stats: ["29/29 responded", "2 tracks"],
+      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
+      shots: [
+        {
+          src: "/assets/survey-programming.webp",
+          width: 1200,
+          height: 641,
+          alt: "Programming Track survey screenshot",
+          caption: "Programming Track",
+          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
+        },
+        {
+          src: "/assets/survey-3d.webp",
+          width: 1200,
+          height: 637,
+          alt: "3D Printing Track survey screenshot",
+          caption: "3D Printing Track",
+          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
+        },
+      ],
+      planet: "earth",
+    },
   ] satisfies ProjectItem[],
 };
-
-type Link = { label: string; href: string };
-type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
 
 export type BeyondItem = {
   label: string;
