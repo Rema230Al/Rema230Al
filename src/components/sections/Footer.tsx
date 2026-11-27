@@ -6,8 +6,8 @@ import { scrollToTarget } from "@/lib/scroll";
 import { CONTACT, FOOTER } from "@/data/content";
 
 /*
- * Curtain-reveal footer (from the redesign-v3 reference). It is fixed under the page, one screen tall
- * at most; a spacer of the same height ends the page, so the content scrolls up off it. While it is
+ * Curtain-reveal footer (from the redesign-v3 reference). It is fixed under the page, a little under
+ * one screen tall; a spacer of the same height ends the page, so the content scrolls up off it. While it is
  * uncovered the RA knockout monogram opens from the top down with lime, blue and coral bands under
  * the cut, and a lime ribbon with moving text runs across it.
  */
@@ -39,6 +39,7 @@ const MOBILE: Layout = {
 // RA's colour bands under the cut, top to bottom
 const BANDS = ["var(--v3-lime)", "var(--v3-blue)", "var(--v3-coral)"];
 const INK = "#26272c";
+const SIZE = 0.88; // of the full size: a little shorter than one screen
 const TAPE = [
   "Full-Stack Software Engineer",
   "University of Jeddah, Class of 2027",
@@ -120,11 +121,11 @@ export default function Footer() {
         tapeSvg.current!.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
         all.forEach((n) => (n.style.top = `${L.raTop}px`));
 
-        // one screen tall at most, so everything in it is visible at the very bottom of the page
+        // a little under one screen tall, so everything in it is visible at the very bottom of the page
         const layout = () => {
           const w = document.documentElement.clientWidth;
           const fs = w / L.w;
-          const fh = Math.min(window.innerHeight, L.h * fs);
+          const fh = Math.min(window.innerHeight, L.h * fs) * SIZE;
           footer.style.height = `${fh}px`;
           space.current!.style.height = `${fh}px`;
           stage.current!.style.setProperty("--s", String(Math.min(fs, fh / L.h)));
