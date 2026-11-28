@@ -141,26 +141,6 @@
   border: 1.5px solid var(--ink);
   background: #fff;
 }
-.sheet::before,
-.sheet::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 0 solid var(--ink);
-}
-.sheet::before {
-  left: -8px;
-  top: -8px;
-  border-left-width: 1.5px;
-  border-top-width: 1.5px;
-}
-.sheet::after {
-  right: -8px;
-  bottom: -8px;
-  border-right-width: 1.5px;
-  border-bottom-width: 1.5px;
-}
 .shot {
   background: var(--hero-cream);
 }
@@ -235,7 +215,6 @@
   margin-bottom: 84px;
   padding: clamp(20px, 2.2vw, 32px);
   border: 1.5px solid var(--ink);
-  border-radius: 14px;
   background: var(--paper);
 }
 .role {

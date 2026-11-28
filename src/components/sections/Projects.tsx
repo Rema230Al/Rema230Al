@@ -102,7 +102,7 @@ export default function Projects() {
                 </h3>
 
                 <div id={`exhibit-${p.id}`} className={s.exhibit} hidden={!isOpen}>
-                  <div className={s.sheet}>
+                  <div className={`ticks ${s.sheet}`}>
                     <div className={s.shot}>
                       {p.image && (
                         <Image
@@ -137,7 +137,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className={s.story}>
+                  <div className={`ticks ${s.story}`}>
                     {p.role && <p className={s.role}>{p.role}</p>}
                     {p.award && <p className={s.award}>{p.award}</p>}
                     <p className={s.summary}>{p.desc}</p>

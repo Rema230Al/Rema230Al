@@ -116,7 +116,7 @@ export default function Skills() {
               <li
                 key={group.title}
                 data-i={i}
-                className={`sk-row ${i === active ? "is-on" : ""}`}
+                className={`sk-row ticks ${i === active ? "is-on" : ""}`}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
                 onFocus={() => setActive(i)}

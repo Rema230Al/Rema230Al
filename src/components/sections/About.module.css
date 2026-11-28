@@ -1,6 +1,7 @@
 .about {
   position: relative;
   height: 100svh;
+  font-family: var(--font-mono);
   background: var(--hero-cream);
 }
 
@@ -26,7 +27,6 @@
 
 .title {
   margin: 0 0 clamp(22px, 4vh, 40px);
-  font-family: var(--font-display);
   font-size: clamp(54px, 8.4vw, 132px);
   font-weight: 700;
   letter-spacing: -0.05em;
