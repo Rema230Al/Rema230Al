@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable}`}>
       <head>
         <noscript>
-          <style>{`.site-nav,.hero [data-intro],.hero-drawing{visibility:visible!important}.hero-page{clip-path:inset(var(--frame) round 22px)!important}`}</style>
+          <style>{`[data-landing]{display:none}`}</style>
         </noscript>
       </head>
       <body>

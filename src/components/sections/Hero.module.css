@@ -1,0 +1,183 @@
+.hero {
+  --bg: #f3f1ec;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--hero-bg);
+}
+
+.loops,
+.wipe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loop,
+.line {
+  fill: none;
+  stroke: var(--v3-lime);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.loop {
+  stroke-width: 34;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.headline {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(56px, 9.4vw, 168px);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.title span {
+  display: block;
+}
+
+.stickers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 3;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--hero-bg);
+  color: var(--bg);
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sticker:nth-child(1) {
+  left: -2%;
+  top: -6%;
+  rotate: -8deg;
+}
+
+.sticker:nth-child(2) {
+  right: -10%;
+  top: 40%;
+  rotate: 6deg;
+  background: var(--v3-lime);
+  color: var(--hero-bg);
+}
+
+.sticker:nth-child(3) {
+  left: 10%;
+  top: 88%;
+  rotate: 4deg;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: clamp(36px, 6vh, 64px) 0 0;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--bg);
+}
+
+.line {
+  stroke-width: 26;
+  stroke-dashoffset: 1;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: var(--v3-lime);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(48px, 9vw, 150px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+}
+
+.mask span {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .loop {
+    stroke-width: 20;
+  }
+
+  .sticker {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .sticker:nth-child(1) {
+    left: 0;
+    top: auto;
+    bottom: calc(100% + 16px);
+  }
+
+  .sticker:nth-child(2) {
+    right: 0;
+    top: calc(100% + 18px);
+  }
+
+  .sticker:nth-child(3) {
+    left: 0;
+    top: calc(100% + 18px);
+  }
+
+  .lead {
+    margin-top: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing {
+    display: none;
+  }
+}

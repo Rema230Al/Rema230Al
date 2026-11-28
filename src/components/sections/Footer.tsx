@@ -274,9 +274,6 @@ export default function Footer() {
                 <br />
                 for now.
               </h2>
-              <a className="ft-talk" href="#contact" onClick={go("#contact")}>
-                Let’s talk <i aria-hidden>→</i>
-              </a>
             </div>
             <nav className="ft-col" aria-label="Footer menu">
               <h3>Menu</h3>

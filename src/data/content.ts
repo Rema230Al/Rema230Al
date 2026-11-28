@@ -9,9 +9,9 @@ export const NAV_LINKS = [
 export const BRAND = { first: "Remas", last: "Alsulami" };
 
 export const HERO = {
-  title: ["Hi, I’m Remas.", "I build the whole stack."],
+  title: ["I build", "the whole", "stack"],
+  stickers: [`${BRAND.first} ${BRAND.last}`, "Full-stack developer", "Class of 2027"],
   lead: "A software engineering student at the University of Jeddah and a full-stack developer. I like owning every layer of a product, from the data underneath to the screen people touch.",
-  cta: { label: "Explore my work", href: "#projects" },
 };
 
 export const ABOUT = {

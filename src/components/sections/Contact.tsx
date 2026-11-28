@@ -3,6 +3,7 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CONTACT } from "@/data/content";
+import { loopPath, type Anchor } from "@/lib/loops";
 
 /*
  * "Find me online": a thick lime line draws itself as you scroll. It passes through each icon steeply,
@@ -10,8 +11,6 @@ import { CONTACT } from "@/data/content";
  * the line reaches it. Ported from the redesign-v3 reference (ANCH + buildPath).
  */
 
-// [x, y, tangent x, tangent y, loop?]  (loop: 1 = loop to the right of travel, -1 = to the left)
-type Anchor = [number, number, number, number, (1 | -1)?];
 type Layout = { w: number; h: number; anch: Anchor[]; items: number[] };
 
 // desktop: the reference's stage and anchors, unchanged
@@ -53,46 +52,6 @@ const MOBILE: Layout = {
   ],
   items: [1, 3, 5, 7, 9],
 };
-
-function buildPath(anch: Anchor[]) {
-  const pts: [number, number][] = [];
-  const herm = (p0: number[], m0: number[], p1: number[], m1: number[], t: number): [number, number] => {
-    const t2 = t * t;
-    const t3 = t2 * t;
-    const a = 2 * t3 - 3 * t2 + 1;
-    const b = t3 - 2 * t2 + t;
-    const c = -2 * t3 + 3 * t2;
-    const d = t3 - t2;
-    return [a * p0[0] + b * m0[0] + c * p1[0] + d * m1[0], a * p0[1] + b * m0[1] + c * p1[1] + d * m1[1]];
-  };
-  for (let i = 0; i < anch.length - 1; i++) {
-    const A = anch[i];
-    const B = anch[i + 1];
-    const k = Math.hypot(B[0] - A[0], B[1] - A[1]) * 1.15;
-    const na = Math.hypot(A[2], A[3]);
-    const nb = Math.hypot(B[2], B[3]);
-    const m0 = [(A[2] / na) * k, (A[3] / na) * k];
-    const m1 = [(B[2] / nb) * k, (B[3] / nb) * k];
-    for (let j = 0; j < 80; j++) pts.push(herm([A[0], A[1]], m0, [B[0], B[1]], m1, j / 80));
-    const side = B[4];
-    if (side) {
-      // a full circle that leaves and rejoins the line in the same direction
-      const r = 92;
-      const dx = B[2] / nb;
-      const dy = B[3] / nb;
-      const cx = B[0] - dy * side * r;
-      const cy = B[1] + dx * side * r;
-      const a0 = Math.atan2(B[1] - cy, B[0] - cx);
-      for (let j = 0; j < 60; j++) {
-        const a = a0 + side * (j / 60) * Math.PI * 2;
-        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-      }
-    }
-  }
-  const last = anch[anch.length - 1];
-  pts.push([last[0], last[1]]);
-  return "M " + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L ");
-}
 
 /* ---------- the five items: links and text from CONTACT (content.ts) ---------- */
 const byLabel = (label: string) => CONTACT.links.find((l) => l.label === label);
@@ -218,7 +177,7 @@ export default function Contact() {
         svg.current!.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
         fit();
 
-        const d = buildPath(L.anch);
+        const d = loopPath(L.anch, 92);
         trace.current!.setAttribute("d", d);
         drawn.current!.setAttribute("d", d);
         const path = drawn.current!;

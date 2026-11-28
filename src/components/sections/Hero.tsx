@@ -3,98 +3,117 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
-import { getLenis, scrollToTarget } from "@/lib/scroll";
-import { HERO } from "@/data/content";
-import StackDrawing from "@/components/ui/StackDrawing";
+import { getLenis } from "@/lib/scroll";
+import { loopPath, type Anchor } from "@/lib/loops";
+import { BRAND, HERO } from "@/data/content";
+import s from "./Hero.module.css";
 
-const frameWidth = () => Math.max(8, Math.min(18, window.innerWidth * 0.012));
+const wipe = (W: number, H: number): Anchor[] => [
+  [-60, H * 0.62, 1, -0.2],
+  [W * 0.22, H * 0.5, 1, -0.3, 1],
+  [W * 0.5, H * 0.56, 1, 0.2, -1],
+  [W * 0.78, H * 0.48, 1, -0.2, 1],
+  [W + 60, H * 0.4, 1, -0.3],
+];
+
+const frame = (W: number, H: number, narrow: boolean): Anchor[][] =>
+  narrow
+    ? [
+        [
+          [-60, H * 0.04, 1, 0.6],
+          [W * 0.05, H * 0.17, 0.05, 1, 1],
+          [W * 0.04, H * 0.84, -0.05, 1, -1],
+          [-50, H * 1.02, -1, 0.4],
+        ],
+        [
+          [W + 60, H * 0.02, -1, 0.5],
+          [W * 0.95, H * 0.14, -0.05, 1, -1],
+          [W * 0.96, H * 0.86, 0.05, 1, 1],
+          [W + 50, H * 1.02, 1, 0.3],
+        ],
+      ]
+    : [
+        [
+          [-80, H * 0.15, 1, 0.6],
+          [W * 0.1, H * 0.42, 0.3, 1, 1],
+          [W * 0.06, H * 0.8, -0.4, 1, -1],
+          [-60, H * 1.05, -1, 0.4],
+        ],
+        [
+          [W + 80, H * 0.08, -1, 0.5],
+          [W * 0.9, H * 0.36, -0.3, 1, -1],
+          [W * 0.95, H * 0.7, 0.4, 1, 1],
+          [W + 60, H * 0.98, 1, 0.3],
+        ],
+      ];
+
+const lock = (on: boolean) => {
+  document.documentElement.classList.toggle("intro-lock", on);
+  if (on) getLenis()?.stop();
+  else getLenis()?.start();
+};
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const page = useRef<HTMLDivElement>(null);
-  const drawing = useRef<HTMLDivElement>(null);
-  const replay = useRef<() => void>(() => {});
+  const loops = useRef<SVGSVGElement>(null);
+  const landing = useRef<HTMLDivElement>(null);
+  const wipeSvg = useRef<SVGSVGElement>(null);
+  const line = useRef<SVGPathElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
 
   useGSAP(
     (_, contextSafe) => {
-      const html = document.documentElement;
-      if (prefersReducedNow()) {
-        html.classList.add("intro-ready");
-        return;
-      }
+      const q = gsap.utils.selector(root);
 
-      const lock = (on: boolean) => {
-        html.classList.toggle("intro-lock", on);
-        if (on) getLenis()?.stop();
-        else getLenis()?.start();
+      const draw = () => {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        wipeSvg.current!.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        line.current!.setAttribute("d", loopPath(wipe(W, H), Math.min(W, H) * 0.11));
+
+        const hw = root.current!.clientWidth;
+        const hh = root.current!.clientHeight;
+        const narrow = hw <= 760;
+        loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
+        const r = Math.min(hw, hh) * (narrow ? 0.05 : 0.085);
+        frame(hw, hh, narrow).forEach((anch, i) => q(`.${s.loop}`)[i].setAttribute("d", loopPath(anch, r)));
       };
-      const toCenter = () => {
-        const d = drawing.current!;
-        return page.current!.clientHeight / 2 - (d.offsetTop + d.offsetHeight / 2);
-      };
+      draw();
+      window.addEventListener("resize", draw);
+      const stop = () => window.removeEventListener("resize", draw);
+      if (prefersReducedNow()) return stop;
 
       let alive = true;
-      let tl: gsap.core.Timeline | null = null;
-
-      const build = contextSafe!(() => {
-        html.classList.add("intro-ready");
-        const q = gsap.utils.selector(root);
-        const nav = document.querySelector(".site-nav");
-        tl = gsap.timeline({
-          paused: true,
-          defaults: { ease: "power2.inOut" },
-          onStart: () => lock(true),
-          onComplete: () => lock(false),
-        });
-
-        const faint = q(".stack-labels text, .stack-dims text");
-        tl.set(q(".stack-labels text"), { opacity: 1 }, 0);
-        tl.fromTo(drawing.current, { y: toCenter, scale: 0.77 }, { y: toCenter, scale: 0.89, duration: 3.2 }, 0);
-
-        q(".stack-group").forEach((g) => {
-          const at = Number(g.dataset.at);
-          if (g.dataset.mode === "fade") {
-            tl!.fromTo(g, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, at);
-            return;
-          }
-          tl!
-            .from(g.querySelectorAll("[pathLength]"), { strokeDashoffset: 1, autoAlpha: 0, duration: 1.3 }, at)
-            .from(g.querySelectorAll(".stack-dash, .stack-lime"), { autoAlpha: 0, duration: 1.3 }, at)
-            .fromTo(g.querySelectorAll("text"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, at + 0.6)
-            .from(g.querySelectorAll(".stack-face"), { autoAlpha: 0, duration: 0.6 }, at + 0.8);
-        });
-
-        tl.to(drawing.current, { y: 0, scale: 1, duration: 1.1, clearProps: "transform" }, 3.7)
-          .to(faint, { opacity: 0.15, duration: 1.1 }, 3.7)
-          .fromTo(
-            page.current,
-            { clipPath: "inset(0px round 0px)" },
-            { clipPath: () => `inset(${frameWidth()}px round 22px)`, duration: 0.7, clearProps: "clipPath" },
-            4,
-          )
-          .from([nav, ...q("[data-intro]")].filter(Boolean), { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.2 }, 4.2);
-      });
-
-      const toTop = () => {
+      const play = contextSafe!(() => {
+        if (!alive) return;
         getLenis()?.scrollTo(0, { immediate: true });
         window.scrollTo(0, 0);
-      };
-
-      const play = contextSafe!(() => {
-        tl?.revert();
-        build();
-        toTop();
-        tl!.play();
+        lock(true);
+        const nav = document.querySelector(".site-nav");
+        gsap
+          .timeline({ defaults: { ease: "power3.out" } })
+          .set(nav, { autoAlpha: 0 })
+          .to(line.current, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
+          .to(line.current, { strokeWidth: () => Math.hypot(window.innerWidth, window.innerHeight) * 2, duration: 0.9, ease: "power3.in" })
+          .set(wipeSvg.current, { autoAlpha: 0 })
+          .set(landing.current, { backgroundColor: "transparent" })
+          .set(cover.current, { autoAlpha: 1 })
+          .from(q(`.${s.mask} span`), { yPercent: 110, duration: 0.7, stagger: 0.1 })
+          .to(cover.current, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "power3.inOut" }, "+=0.5")
+          .set(landing.current, { autoAlpha: 0 })
+          .call(() => lock(false))
+          .addLabel("hero", "-=0.3")
+          .to(nav, { autoAlpha: 1, duration: 0.6 }, "hero")
+          .from(q(`.${s.loop}`), { strokeDashoffset: 1, duration: 1.8, ease: "power2.inOut" }, "hero")
+          .from(q(`.${s.title}`), { yPercent: 18, opacity: 0, duration: 1 }, "hero+=0.2")
+          .from(q(`.${s.sticker}`), { scale: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.15 }, "hero+=0.9")
+          .from(q(`.${s.lead}`), { opacity: 0, y: 14, duration: 0.7 }, "hero+=1.3");
       });
-
-      replay.current = () => {
-        if (tl && !tl.isActive()) play();
-      };
-
-      document.fonts.ready.then(() => alive && play());
+      document.fonts.ready.then(play);
 
       return () => {
         alive = false;
+        stop();
         lock(false);
       };
     },
@@ -102,35 +121,43 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} id="hero" aria-label="Introduction" className="hero">
-      <div ref={page} className="hero-page">
-        <div className="hero-copy">
-          <h1 data-intro className="hero-title">
-            {HERO.title[0]}
-            <br />
-            {HERO.title[1]}
+    <section ref={root} id="hero" aria-label="Introduction" className={s.hero}>
+      <svg ref={loops} aria-hidden className={s.loops}>
+        <path pathLength={1} className={s.loop} />
+        <path pathLength={1} className={s.loop} />
+      </svg>
+
+      <div className={s.content}>
+        <div className={s.headline}>
+          <h1 className={s.title}>
+            {HERO.title.map((t) => (
+              <span key={t}>{t} </span>
+            ))}
           </h1>
-          <p data-intro className="hero-lead">
-            {HERO.lead}
+          <ul className={s.stickers}>
+            {HERO.stickers.map((t) => (
+              <li key={t} className={s.sticker}>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className={s.lead}>{HERO.lead}</p>
+      </div>
+
+      <div ref={landing} data-landing aria-hidden className={s.landing}>
+        <svg ref={wipeSvg} className={s.wipe}>
+          <path ref={line} pathLength={1} className={s.line} />
+        </svg>
+        <div ref={cover} className={s.cover}>
+          <p className={s.name}>
+            {[BRAND.first, BRAND.last].map((w) => (
+              <span key={w} className={s.mask}>
+                <span>{w}</span>
+              </span>
+            ))}
           </p>
-          <a
-            data-intro
-            href={HERO.cta.href}
-            className="hero-cta"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget(HERO.cta.href, 2.2);
-            }}
-          >
-            {HERO.cta.label} <i aria-hidden>→</i>
-          </a>
         </div>
-        <div ref={drawing} className="hero-drawing">
-          <StackDrawing />
-        </div>
-        <button data-intro type="button" className="hero-replay" aria-label="Replay intro" onClick={() => replay.current()}>
-          ↻
-        </button>
       </div>
     </section>
   );
