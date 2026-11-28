@@ -27,7 +27,7 @@
 
 .title {
   margin: 0 0 clamp(22px, 4vh, 40px);
-  font-size: clamp(54px, 8.4vw, 132px);
+  font-size: clamp(44px, 5.2vw, 84px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.88;
@@ -50,10 +50,10 @@
 
 .para {
   margin: 0;
-  max-width: 44ch;
-  font-size: clamp(18px, 1.55vw, 24px);
+  max-width: 52ch;
+  font-size: clamp(15px, 1.1vw, 17px);
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.7;
 }
 
 .time {
@@ -117,7 +117,7 @@
 .year b {
   display: block;
   width: fit-content;
-  font-size: clamp(56px, 7vw, 112px);
+  font-size: clamp(56px, 6vw, 100px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.9;
@@ -126,7 +126,7 @@
 .year span {
   display: block;
   margin-top: 8px;
-  font-size: 17px;
+  font-size: clamp(14px, 1vw, 16px);
   color: color-mix(in srgb, var(--v3-ink) 80%, var(--v3-bg));
 }
 
@@ -160,23 +160,7 @@
     padding-top: 84px;
   }
 
-  .title {
-    font-size: clamp(48px, 14vw, 84px);
-  }
-
-  .para {
-    font-size: 16px;
-  }
-
   .time {
     height: 34vh;
-  }
-
-  .year b {
-    font-size: 46px;
-  }
-
-  .year span {
-    font-size: 15px;
   }
 }
