@@ -64,6 +64,15 @@ export default function Hero() {
   useGSAP(
     (_, contextSafe) => {
       const q = gsap.utils.selector(root);
+      const reduce = prefersReducedNow();
+      const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
+      const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
+      let lengths: number[] = [];
+      const paint = () =>
+        paths.forEach((el, i) => {
+          el.style.strokeDasharray = `${lengths[i]} ${lengths[i]}`;
+          el.style.strokeDashoffset = String(lengths[i] * (1 - drawn[i].p));
+        });
 
       const draw = () => {
         const W = window.innerWidth;
@@ -76,12 +85,14 @@ export default function Hero() {
         const narrow = hw <= 760;
         loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
         const r = Math.min(hw, hh) * (narrow ? 0.05 : 0.085);
-        frame(hw, hh, narrow).forEach((anch, i) => q(`.${s.loop}`)[i].setAttribute("d", loopPath(anch, r)));
+        frame(hw, hh, narrow).forEach((anch, i) => paths[i + 1].setAttribute("d", loopPath(anch, r)));
+        lengths = paths.map((el) => el.getTotalLength());
+        paint();
       };
       draw();
       window.addEventListener("resize", draw);
       const stop = () => window.removeEventListener("resize", draw);
-      if (prefersReducedNow()) return stop;
+      if (reduce) return stop;
 
       let alive = true;
       const play = contextSafe!(() => {
@@ -93,7 +104,7 @@ export default function Hero() {
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
           .set(nav, { autoAlpha: 0 })
-          .to(line.current, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
+          .to(drawn[0], { p: 1, duration: 1.6, ease: "power2.inOut", onUpdate: paint })
           .to(line.current, { strokeWidth: () => Math.hypot(window.innerWidth, window.innerHeight) * 2, duration: 0.9, ease: "power3.in" })
           .set(wipeSvg.current, { autoAlpha: 0 })
           .set(landing.current, { backgroundColor: "transparent" })
@@ -104,7 +115,7 @@ export default function Hero() {
           .call(() => lock(false))
           .addLabel("hero", "-=0.3")
           .to(nav, { autoAlpha: 1, duration: 0.6 }, "hero")
-          .from(q(`.${s.loop}`), { strokeDashoffset: 1, duration: 1.8, ease: "power2.inOut" }, "hero")
+          .to(drawn.slice(1), { p: 1, duration: 1.8, ease: "power2.inOut", stagger: 0.15, onUpdate: paint }, "hero")
           .from(q(`.${s.title}`), { yPercent: 18, opacity: 0, duration: 1 }, "hero+=0.2")
           .from(q(`.${s.sticker}`), { scale: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.15 }, "hero+=0.9")
           .from(q(`.${s.lead}`), { opacity: 0, y: 14, duration: 0.7 }, "hero+=1.3");
@@ -123,8 +134,8 @@ export default function Hero() {
   return (
     <section ref={root} id="hero" aria-label="Introduction" className={s.hero}>
       <svg ref={loops} aria-hidden className={s.loops}>
-        <path pathLength={1} className={s.loop} />
-        <path pathLength={1} className={s.loop} />
+        <path className={s.loop} />
+        <path className={s.loop} />
       </svg>
 
       <div className={s.content}>
@@ -147,7 +158,7 @@ export default function Hero() {
 
       <div ref={landing} data-landing aria-hidden className={s.landing}>
         <svg ref={wipeSvg} className={s.wipe}>
-          <path ref={line} pathLength={1} className={s.line} />
+          <path ref={line} className={s.line} />
         </svg>
         <div ref={cover} className={s.cover}>
           <p className={s.name}>

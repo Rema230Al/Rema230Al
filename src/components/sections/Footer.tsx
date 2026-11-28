@@ -9,7 +9,7 @@ import { CONTACT, FOOTER } from "@/data/content";
  * Curtain-reveal footer (from the redesign-v3 reference). It is fixed under the page, a little under
  * one screen tall; a spacer of the same height ends the page, so the content scrolls up off it. While it is
  * uncovered the RA knockout monogram opens from the top down with lime, blue and coral bands under
- * the cut, and a lime ribbon with moving text runs across it.
+ * the cut.
  */
 
 type Layout = {
@@ -17,7 +17,6 @@ type Layout = {
   h: number;
   raTop: number; // where RA sits on the stage
   raBox: [number, number]; // RA is as big as fits in this box, keeping its proportions
-  tape: (a: number) => string; // the ribbon's path, swaying by a
 };
 
 const DESKTOP: Layout = {
@@ -25,7 +24,6 @@ const DESKTOP: Layout = {
   h: 1080,
   raTop: 330,
   raBox: [1760, 700],
-  tape: (a) => `M -120 ${880 + a} C 420 ${960 - a}, 900 ${760 + a}, 1320 ${720 - a} S 1820 ${600 + a}, 2060 ${560 - a}`,
 };
 // phones: a portrait stage, so the text stays readable
 const MOBILE: Layout = {
@@ -33,23 +31,12 @@ const MOBILE: Layout = {
   h: 1900,
   raTop: 1090,
   raBox: [880, 460],
-  tape: (a) => `M -120 ${1700 + a} C 220 ${1780 - a}, 480 ${1620 + a}, 700 ${1580 - a} S 980 ${1500 + a}, 1120 ${1460 - a}`,
 };
 
 // RA's colour bands under the cut, top to bottom
 const BANDS = ["var(--v3-lime)", "var(--v3-blue)", "var(--v3-coral)"];
 const INK = "#26272c";
 const SIZE = 0.88; // of the full size: a little shorter than one screen
-const TAPE = [
-  "Full-Stack Software Engineer",
-  "University of Jeddah, Class of 2027",
-  "Medixa, Best Project Award",
-  "ReceiptVault",
-  "Atelier",
-  "Backend & OCR",
-  "Explore my work",
-];
-const TAPE_ONCE = TAPE.map((x) => `${x}   ✦   `).join("");
 
 const byLabel = (label: string) => CONTACT.links.find((l) => l.label === label);
 const MENU = [
@@ -66,7 +53,6 @@ const ELSEWHERE = [
 ];
 const isExternal = (href: string) => href.startsWith("http") || href.endsWith(".pdf");
 
-const cl = (x: number) => Math.min(1, Math.max(0, x));
 const io = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 /** RA as an SVG: where A overlaps R, the overlap is cut out (painted in the footer's background). */
@@ -98,9 +84,6 @@ export default function Footer() {
   const stage = useRef<HTMLDivElement>(null);
   const ra = useRef<HTMLDivElement>(null);
   const bands = useRef<(HTMLDivElement | null)[]>([]);
-  const tapeSvg = useRef<SVGSVGElement>(null);
-  const tapePath = useRef<SVGPathElement>(null);
-  const tapeText = useRef<SVGTextPathElement>(null);
 
   useGSAP(
     () => {
@@ -118,7 +101,6 @@ export default function Footer() {
 
         stage.current!.style.width = `${L.w}px`;
         stage.current!.style.height = `${L.h}px`;
-        tapeSvg.current!.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
         all.forEach((n) => (n.style.top = `${L.raTop}px`));
 
         // a little under one screen tall, so everything in it is visible at the very bottom of the page
@@ -168,28 +150,11 @@ export default function Footer() {
           });
         };
 
-        // the ribbon: its text runs along a gently swaying path
-        let tapeUnit = 1;
-        const drawTape = (t: number) => {
-          tapePath.current!.setAttribute("d", L.tape(Math.sin(t * 0.7) * 22));
-          tapeText.current!.setAttribute("startOffset", String(-((t * 90) % tapeUnit)));
-        };
-        const measureTape = () => {
-          const probe = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          probe.setAttribute("class", "ft-tape-text");
-          probe.textContent = TAPE_ONCE;
-          tapeSvg.current!.append(probe);
-          tapeUnit = probe.getComputedTextLength() || 1;
-          probe.remove();
-        };
-
         const state = { p: 0 };
         const apply = () => {
           const e = io(state.p);
           if (e >= 0.999) cutRA(1.3, 0);
           else cutRA(e * 1.24, 18 * (1 - e) * (e > 0 ? 1 : 0));
-          tapeSvg.current!.style.transform = `translateY(${(1 - e) * 260}px)`;
-          tapeSvg.current!.style.opacity = String(cl(state.p * 3));
         };
 
         document.fonts
@@ -198,24 +163,16 @@ export default function Footer() {
           .then(() => {
             if (!alive) return;
             fitRA();
-            measureTape();
-            drawTape(0);
             apply();
           });
 
         // the footer shows only once the end of the page reaches the screen (the sections above are see-through)
         // (hidden with opacity, not visibility, so its links stay in the tab order; focusing one scrolls it into view)
-        const tick = () => drawTape(performance.now() / 1000);
-        const show = (on: boolean) => {
-          footer.classList.toggle("is-shown", on);
-          if (reduce) return;
-          if (on) gsap.ticker.add(tick);
-          else gsap.ticker.remove(tick);
-        };
+        const show = (on: boolean) => footer.classList.toggle("is-shown", on);
         ScrollTrigger.create({ trigger: space.current, start: "top bottom", end: "bottom top", onToggle: (self) => show(self.isActive) });
 
         if (reduce) {
-          // final state: RA fully open, the ribbon in place and still
+          // final state: RA fully open
           state.p = 1;
           apply();
         } else {
@@ -247,7 +204,6 @@ export default function Footer() {
           alive = false;
           footer.removeEventListener("focusin", onFocus);
           ScrollTrigger.removeEventListener("refreshInit", layout);
-          gsap.ticker.remove(tick);
         };
       });
 
@@ -319,17 +275,6 @@ export default function Footer() {
             </div>
           </div>
 
-          <svg ref={tapeSvg} aria-hidden className="ft-tape">
-            <defs>
-              <path ref={tapePath} id={`${uid}-tape`} d="" />
-            </defs>
-            <use href={`#${uid}-tape`} className="ft-tape-band" />
-            <text className="ft-tape-text" dy="12">
-              <textPath ref={tapeText} href={`#${uid}-tape`}>
-                {TAPE_ONCE.repeat(6)}
-              </textPath>
-            </text>
-          </svg>
         </div>
       </footer>
     </>

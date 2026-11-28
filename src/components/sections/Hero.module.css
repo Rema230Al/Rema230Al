@@ -4,7 +4,7 @@
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  font-family: var(--font-mono);
+  font-family: var(--font-anybody), sans-serif;
   background: var(--bg);
   color: var(--hero-bg);
 }
@@ -23,7 +23,6 @@
   stroke: var(--v3-lime);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
 }
 
 .loop {
@@ -48,7 +47,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(56px, 9.4vw, 168px);
+  font-size: clamp(51px, 8.55vw, 153px);
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.055em;
@@ -115,7 +114,6 @@
 
 .line {
   stroke-width: 26;
-  stroke-dashoffset: 1;
 }
 
 .cover {
