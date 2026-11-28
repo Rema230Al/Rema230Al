@@ -687,44 +687,7 @@ html.intro-lock body {
   color: #fff;
   text-decoration: none;
 }
-.site-menu {
-  position: relative;
-}
-.site-menu-button {
-  padding: 8px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--hero-cream);
-  color: var(--hero-bg);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.site-menu-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  min-width: 180px;
-  margin: 0;
-  padding: 8px;
-  list-style: none;
-  border-radius: 18px;
-  background: var(--hero-cream);
-  color: var(--hero-bg);
-}
-.site-menu-list a {
-  display: block;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.site-menu-list a:hover {
-  background: rgb(27 27 29 / 0.08);
-}
-.site-brand:focus-visible,
-.site-menu-button:focus-visible,
-.site-menu-list a:focus-visible {
+.site-brand:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }

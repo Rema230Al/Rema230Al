@@ -1,11 +1,3 @@
-export const NAV_LINKS = [
-  { label: "Home", id: "hero" },
-  { label: "About", id: "about" },
-  { label: "Skills", id: "skills" },
-  { label: "Projects", id: "projects" },
-  { label: "Contact", id: "contact" },
-];
-
 export const BRAND = { first: "Remas", last: "Alsulami" };
 
 export const HERO = {
