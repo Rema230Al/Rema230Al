@@ -91,11 +91,6 @@
   color: var(--hero-bg);
 }
 
-.sticker:nth-child(3) {
-  left: 10%;
-  top: 88%;
-  rotate: 4deg;
-}
 
 .lead {
   max-width: 46ch;
@@ -162,11 +157,6 @@
 
   .sticker:nth-child(2) {
     right: 0;
-    top: calc(100% + 18px);
-  }
-
-  .sticker:nth-child(3) {
-    left: 0;
     top: calc(100% + 18px);
   }
 
