@@ -6,14 +6,50 @@ export const HERO = {
   lead: "A software engineering student at the University of Jeddah and a full-stack developer. I like owning every layer of a product, from the data underneath to the screen people touch.",
 };
 
+export type AboutIconName = "cap" | "team" | "bolt";
+export type AboutPage = {
+  file: string;
+  tab: string;
+  tone: "lime" | "blue" | "coral";
+  icon: AboutIconName;
+  title: string;
+  subtitle: string;
+  items: string[];
+};
+
 export const ABOUT = {
   chapter: "Chapter-02",
   title: "About Me",
   desc: "I'm a Software Engineering student at the University of Jeddah, graduating in 2027. I enjoy building web applications from the ground up, working across both frontend and backend.Through projects involving OCR, real-time communication, and database-driven systems, I've gained hands-on experience turning ideas into working applications. I'm especially interested in backend development and understanding how different parts of a system come together",
-  timeline: [
-    { label: "Started My Study", year: "2023", subtitle: "Software Engineering", date: "2023-09-01" },
-    { label: "Expected Graduation", year: "2027", subtitle: "Bachelor’s Degree — Class of 2027", date: "2027-06-01" },
-  ],
+  pages: [
+    {
+      file: "education.txt",
+      tab: "Education",
+      tone: "lime",
+      icon: "cap",
+      title: "University of Jeddah",
+      subtitle: "BSc Software Engineering, 2023 – 2027",
+      items: ["Started Software Engineering in 2023", "Expected graduation: Class of 2027"],
+    },
+    {
+      file: "leadership.txt",
+      tab: "Leadership",
+      tone: "blue",
+      icon: "team",
+      title: "Tuwaiq Club, UJ",
+      subtitle: "Programming Track Co-Leader, 2026 – 2027",
+      items: ["Co-leading the club's programming track", "Ran an interactive member survey: 29 of 29 responded"],
+    },
+    {
+      file: "hackathon.txt",
+      tab: "Hackathon",
+      tone: "coral",
+      icon: "bolt",
+      title: "Absher Hackathon",
+      subtitle: "Participant",
+      items: [],
+    },
+  ] satisfies AboutPage[],
 };
 
 export type SkillGroupId = "development" | "technologies" | "workflow";
