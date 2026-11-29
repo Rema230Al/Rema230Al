@@ -16,38 +16,16 @@ const progressToday = () => {
   return Math.min(1, Math.max(0, (Date.now() - from) / (to - from)));
 };
 
-const WOBBLE = 0.05;
-const LOOP_STROKE = 7;
-const SQUARENESS = 6;
-const curve = (c: number) => Math.sign(c) * Math.abs(c) ** (2 / SQUARENESS);
-
 const loopPath = (cx: number, cy: number, rx: number, ry: number) => {
   const points = Array.from({ length: 61 }, (_, i) => {
     const t = -0.4 + (i / 60) * Math.PI * 2.2;
-    const r = 1 + WOBBLE * Math.sin(t * 3);
-    return `${(cx + curve(Math.cos(t)) * rx * r).toFixed(1)} ${(cy + curve(Math.sin(t)) * ry).toFixed(1)}`;
+    const r = 1 + 0.05 * Math.sin(t * 3);
+    return `${(cx + Math.cos(t) * rx * r).toFixed(1)} ${(cy + Math.sin(t) * ry * r).toFixed(1)}`;
   });
   return `M ${points.join(" L ")}`;
 };
 
 type Box = { x: number; y: number; w: number; h: number };
-
-const inkOf = (el: HTMLElement, box: Box) => {
-  const ctx = document.createElement("canvas").getContext("2d")!;
-  ctx.font = getComputedStyle(el).font;
-  const m = ctx.measureText(el.textContent ?? "");
-  const baseline = box.y + (box.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
-  return { top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
-};
-
-const loopAround = (year: Box, above: Box, below: Box, ink: { top: number; bottom: number }) => {
-  const cx = year.x + year.w / 2;
-  const cy = (ink.top + ink.bottom) / 2;
-  const ry = Math.min(cy - (above.y + above.h), below.y - cy) - LOOP_STROKE / 2 - 1;
-  const reach = ((ink.bottom - ink.top) / 2 / (ry - LOOP_STROKE / 2)) ** SQUARENESS;
-  const rx = year.w / 2 / (1 - WOBBLE) / Math.max(0.2, 1 - reach) ** (1 / SQUARENESS) + LOOP_STROKE;
-  return loopPath(cx, cy, rx, ry);
-};
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -89,11 +67,7 @@ export default function About() {
           "d",
           `M ${a.x + a.w + 20 * k} ${a.y + a.h * 0.52} q ${7 * k} ${6 * k} ${13 * k} ${16 * k} q ${10 * k} ${-26 * k} ${32 * k} ${-44 * k}`,
         );
-        const yearEl = lastYear.current!;
-        loop.current!.setAttribute(
-          "d",
-          loopAround(b, rel(yearEl.previousElementSibling as HTMLElement), rel(yearEl.nextElementSibling as HTMLElement), inkOf(yearEl, b)),
-        );
+        loop.current!.setAttribute("d", loopPath(b.x + b.w / 2, b.y + b.h / 2, b.w / 2 + 30 * k, b.h / 2 + 18 * k));
         yearsLabel.current!.style.top = `${(top + bottom) / 2}px`;
         dot.current!.style.top = `${geo.now}px`;
       };
