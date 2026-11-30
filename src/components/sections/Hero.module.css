@@ -4,7 +4,6 @@
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  font-family: var(--font-anybody), sans-serif;
   background: var(--bg);
   color: var(--hero-bg);
 }

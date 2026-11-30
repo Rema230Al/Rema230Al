@@ -7,7 +7,6 @@
   padding: 0 clamp(24px, 8vw, 140px);
   background: var(--v3-bg);
   color: var(--v3-cream);
-  font-family: ui-monospace, "SF Mono", var(--font-jetbrains), "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 .label {

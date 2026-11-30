@@ -3,6 +3,7 @@
 import { useRef, useState, type ComponentType } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
+import { stepPin } from "@/lib/stepPin";
 import { revealOnScroll } from "@/lib/reveal";
 import { box, iso } from "@/lib/iso";
 import { pad2 } from "@/lib/format";
@@ -46,8 +47,7 @@ export default function Skills() {
       const open = (tl: gsap.core.Timeline, i: number) => {
         const layer = `.sk-layer[data-i="${i}"]`;
         const row = `.sk-row[data-i="${i}"]`;
-        tl.addLabel(`step${i}`)
-          .from(q(layer), { y: closedShift(i), duration: 1, ease: "power2.inOut" })
+        tl.from(q(layer), { y: closedShift(i), duration: 1, ease: "power2.inOut" })
           .from(q(`${layer} .sk-art[pathLength]`), { strokeDashoffset: 1, opacity: 0, duration: 0.8, stagger: 0.04 }, "<0.3")
           .from(q(`${layer} .sk-dash`), { opacity: 0, duration: 0.4 }, "<")
           .from(q(`${layer} text`), { opacity: 0, x: -8, duration: 0.4 })
@@ -55,17 +55,13 @@ export default function Skills() {
           .from(q(`${row} .sk-pills li`), { opacity: 0, y: 8, duration: 0.3, stagger: 0.12 }, "<0.2");
       };
 
-      if (stage.current!.offsetHeight <= window.innerHeight - 160) {
-        let step = 0;
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: stage.current, start: "center center", end: "+=180%", pin: true, scrub: 0.6 },
-          onUpdate: () => {
-            const next = Math.max(0, SKILLS.groups.filter((_, i) => tl.time() >= tl.labels[`step${i}`]).length - 1);
-            if (next !== step) setActive((step = next));
-          },
+      if (stage.current!.offsetTop + stage.current!.offsetHeight <= window.innerHeight) {
+        const tl = gsap.timeline({ scrollTrigger: stepPin(root.current!, SKILLS.groups.length, false, setActive) });
+        SKILLS.groups.slice(1).forEach((_, i) => {
+          const step = gsap.timeline({ defaults: { ease: "none" } });
+          open(step, i + 1);
+          tl.add(step.duration(1), i);
         });
-        SKILLS.groups.forEach((_, i) => open(tl, i));
         return;
       }
 

@@ -695,6 +695,15 @@ html.intro-lock body {
   border-bottom-width: 1.5px;
 }
 
+#hero,
+#about,
+#skills,
+#projects {
+  --font-display: var(--font-anybody), sans-serif;
+  --font-mono: var(--font-anybody), sans-serif;
+  font-family: var(--font-anybody), sans-serif;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

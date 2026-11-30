@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
+import { stepPin } from "@/lib/stepPin";
 import { ABOUT } from "@/data/content";
 import TerminalPage from "./about/TerminalPage";
 import AboutIcon from "./about/AboutIcon";
@@ -21,7 +22,6 @@ export default function About() {
       const pages = q(`.${s.page}`);
       const pills = q(`.${s.pill}`);
       const reduce = prefersReducedNow();
-      let shown = 0;
 
       const toPill = (k: number) => {
         const sr = stage.current!.getBoundingClientRect();
@@ -35,21 +35,7 @@ export default function About() {
 
       gsap.set(pages.slice(1), { autoAlpha: 0 });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: () => "+=" + window.innerHeight * (TOTAL - 1) * 1.2,
-          pin: true,
-          scrub: reduce ? true : 0.6,
-          invalidateOnRefresh: true,
-          snap: reduce ? undefined : { snapTo: 1 / (TOTAL - 1), duration: 0.45, delay: 0.12, ease: "power1.inOut" },
-          onUpdate: (self) => {
-            const k = Math.round(self.progress * (TOTAL - 1));
-            if (k !== shown) setActive((shown = k));
-          },
-        },
-      });
+      const tl = gsap.timeline({ scrollTrigger: stepPin(root.current!, TOTAL, reduce, setActive) });
 
       pages.slice(0, -1).forEach((page, i) => {
         const next = pages[i + 1];
