@@ -703,6 +703,10 @@ html.intro-lock body {
   --font-mono: var(--font-anybody), sans-serif;
   font-family: var(--font-anybody), sans-serif;
 }
+#about,
+#skills {
+  font-stretch: 62%;
+}
 
 .sr-only {
   position: absolute;

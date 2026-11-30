@@ -16,7 +16,6 @@ const PATHS: Record<AboutIconName, React.ReactNode> = {
       <path d="M16 14.2c2.8.3 5 2.5 5 5.8" />
     </>
   ),
-  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
 };
 
 export default function AboutIcon({ name, className }: { name: AboutIconName; className: string }) {

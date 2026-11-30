@@ -6,11 +6,11 @@ export const HERO = {
   lead: "A software engineering student at the University of Jeddah and a full-stack developer.",
 };
 
-export type AboutIconName = "cap" | "team" | "bolt";
+export type AboutIconName = "cap" | "team";
 export type AboutPage = {
   file: string;
   tab: string;
-  tone: "lime" | "blue" | "coral";
+  tone: "lime" | "blue";
   icon: AboutIconName;
   title: string;
   subtitle: string;
@@ -39,15 +39,6 @@ export const ABOUT = {
       title: "Tuwaiq Club, UJ",
       subtitle: "Programming Track Co-Leader, 2026 – 2027",
       items: ["Co-leading the club's programming track", "Ran an interactive member survey: 29 of 29 responded"],
-    },
-    {
-      file: "hackathon.txt",
-      tab: "Hackathon",
-      tone: "coral",
-      icon: "bolt",
-      title: "Absher Hackathon",
-      subtitle: "Participant",
-      items: [],
     },
   ] satisfies AboutPage[],
 };

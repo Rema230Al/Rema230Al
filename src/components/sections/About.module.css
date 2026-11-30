@@ -141,10 +141,6 @@
   background: var(--v3-blue);
 }
 
-.coral {
-  background: var(--v3-coral);
-}
-
 .tileIcon,
 .pillIcon {
   fill: none;
