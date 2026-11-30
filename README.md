@@ -7,9 +7,7 @@
   and I'm most curious about how the parts of a system come together.
 </p>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,python,java,nodejs,express,mysql,mongodb,git,github,postman,figma,vscode&theme=light&perline=7" alt="Skills" />
-</p>
+<img src="./skills-stickers.svg" width="100%" alt="HTML, CSS, JavaScript, Python, Java, Node.js, Express, SQL, MongoDB, Git, GitHub, Postman, Figma" />
 
 <p align="center">
   <a href="PORTFOLIO_URL">Portfolio</a> ·
