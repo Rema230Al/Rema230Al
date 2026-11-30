@@ -4,7 +4,7 @@ import s from "../About.module.css";
 
 export default function TerminalPage({ page, index, total }: { page: AboutPage; index: number; total: number }) {
   return (
-    <article className={s.page}>
+    <article data-page className={s.page}>
       <div className={s.bar}>
         <i />
         <i />

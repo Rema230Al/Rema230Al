@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
-import { loopPath, type Anchor } from "@/lib/loops";
+import { loopCenter, loopPath, type Anchor } from "@/lib/loops";
 import { BRAND, HERO } from "@/data/content";
 import s from "./Hero.module.css";
 
@@ -85,7 +85,10 @@ export default function Hero() {
         const narrow = hw <= 760;
         loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
         const r = Math.min(hw, hh) * (narrow ? 0.05 : 0.085);
-        frame(hw, hh, narrow).forEach((anch, i) => paths[i + 1].setAttribute("d", loopPath(anch, r)));
+        const sides = frame(hw, hh, narrow);
+        sides.forEach((anch, i) => paths[i + 1].setAttribute("d", loopPath(anch, r)));
+        const [cx, cy] = loopCenter(sides[0].find((a) => a[4])!, r);
+        Object.assign(paths[1].dataset, { cx: String(cx), cy: String(cy) });
         lengths = paths.map((el) => el.getTotalLength());
         paint();
       };
@@ -134,7 +137,7 @@ export default function Hero() {
   return (
     <section ref={root} id="hero" aria-label="Introduction" className={s.hero}>
       <svg ref={loops} aria-hidden className={s.loops}>
-        <path className={s.loop} />
+        <path data-hole className={s.loop} />
         <path className={s.loop} />
       </svg>
 
@@ -147,7 +150,7 @@ export default function Hero() {
           </h1>
           <ul className={s.stickers}>
             {HERO.stickers.map((t) => (
-              <li key={t} className={s.sticker}>
+              <li key={t} data-sticker className={s.sticker}>
                 {t}
               </li>
             ))}

@@ -12,6 +12,12 @@ const herm = (p0: Point, m0: Point, p1: Point, m1: Point, t: number): Point => {
   return [a * p0[0] + b * m0[0] + c * p1[0] + d * m1[0], a * p0[1] + b * m0[1] + c * p1[1] + d * m1[1]];
 };
 
+export const loopCenter = (B: Anchor, r: number): Point => {
+  const nb = Math.hypot(B[2], B[3]);
+  const side = B[4] ?? 0;
+  return [B[0] - (B[3] / nb) * side * r, B[1] + (B[2] / nb) * side * r];
+};
+
 export function loopPath(anch: Anchor[], r: number) {
   const pts: Point[] = [];
   for (let i = 0; i < anch.length - 1; i++) {
@@ -25,10 +31,7 @@ export function loopPath(anch: Anchor[], r: number) {
     for (let j = 0; j < 80; j++) pts.push(herm([A[0], A[1]], m0, [B[0], B[1]], m1, j / 80));
     const side = B[4];
     if (side) {
-      const dx = B[2] / nb;
-      const dy = B[3] / nb;
-      const cx = B[0] - dy * side * r;
-      const cy = B[1] + dx * side * r;
+      const [cx, cy] = loopCenter(B, r);
       const a0 = Math.atan2(B[1] - cy, B[0] - cx);
       for (let j = 0; j < 60; j++) {
         const a = a0 + side * (j / 60) * Math.PI * 2;
