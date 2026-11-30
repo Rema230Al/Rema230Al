@@ -1,0 +1,20 @@
+<svg width="860" height="280" viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+<style>
+.l{fill:none;stroke:#d4f25c;stroke-width:18;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.2s cubic-bezier(.65,0,.35,1) forwards}
+.l2{animation-delay:.25s}
+@keyframes d{to{stroke-dashoffset:0}}
+.nm{opacity:0;animation:up .7s 1s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stk{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.s1{animation-delay:1.6s}.s2{animation-delay:1.8s}.s3{animation-delay:2s}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1}}
+</style>
+<rect width="860" height="280" rx="18" fill="#f3f1ec"/>
+<path class="l" d="M-20 60C110 40 210 110 200 180C192 240 120 250 110 200C100 150 190 130 230 180C270 240 180 300 -20 300"/>
+<path class="l l2" d="M880 30C760 20 650 90 660 160C668 220 740 230 750 180C760 130 670 110 630 170C590 240 700 300 880 300"/>
+<g class="nm"><text x="430" y="138" text-anchor="middle" font-size="58" font-weight="800" fill="#1c1c1e" letter-spacing="-2">REMAS ALSULAMI</text>
+<text x="430" y="176" text-anchor="middle" font-size="17" fill="#1c1c1e" opacity=".7">Software Engineering student, University of Jeddah</text></g>
+<g class="stk s1"><rect x="160" y="28" width="150" height="34" rx="17" fill="#d4f25c" stroke="#1c1c1e" stroke-width="2.5" transform="rotate(-6 235 45)"/><text x="235" y="50" text-anchor="middle" font-size="14" fill="#1c1c1e" transform="rotate(-6 235 45)">Full-stack dev</text></g>
+<g class="stk s2"><rect x="470" y="200" width="160" height="34" rx="17" fill="#7aa2ff" stroke="#1c1c1e" stroke-width="2.5" transform="rotate(5 550 217)"/><text x="550" y="222" text-anchor="middle" font-size="14" fill="#1c1c1e" transform="rotate(5 550 217)">Class of 2027</text></g>
+<g class="stk s3"><rect x="300" y="208" width="130" height="34" rx="17" fill="#ff8b6b" stroke="#1c1c1e" stroke-width="2.5" transform="rotate(-3 365 225)"/><text x="365" y="230" text-anchor="middle" font-size="14" fill="#1c1c1e" transform="rotate(-3 365 225)">Backend-curious</text></g>
+</svg>
