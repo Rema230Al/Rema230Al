@@ -55,8 +55,11 @@ export default function Skills() {
           .from(q(`${row} .sk-pills li`), { opacity: 0, y: 8, duration: 0.3, stagger: 0.12 }, "<0.2");
       };
 
-      if (stage.current!.offsetTop + stage.current!.offsetHeight <= window.innerHeight) {
-        const tl = gsap.timeline({ scrollTrigger: stepPin(root.current!, SKILLS.groups.length, false, setActive) });
+      const overflow = () => Math.max(0, stage.current!.offsetTop + stage.current!.offsetHeight + 24 - window.innerHeight);
+      if (stage.current!.offsetHeight + 96 <= window.innerHeight) {
+        const tl = gsap.timeline({
+          scrollTrigger: { ...stepPin(root.current!, SKILLS.groups.length, false, setActive), start: () => `top+=${overflow()} top` },
+        });
         SKILLS.groups.slice(1).forEach((_, i) => {
           const step = gsap.timeline({ defaults: { ease: "none" } });
           open(step, i + 1);

@@ -212,7 +212,7 @@ a:focus-visible > .link-underline::after {
 .sk-layer text {
   fill: var(--hero-bg);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.3px;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -242,7 +242,7 @@ a:focus-visible > .link-underline::after {
   background: none;
   color: var(--hero-bg);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-align: left;
@@ -252,7 +252,7 @@ a:focus-visible > .link-underline::after {
 .sk-row-head small {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 12.2px;
   color: var(--mute);
 }
 .sk-row-head:focus-visible {
@@ -274,7 +274,7 @@ a:focus-visible > .link-underline::after {
   border-radius: 999px;
   background: rgb(27 27 29 / 0.06);
   color: var(--hero-bg);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 500;
 }
 @media (max-width: 860px) {
@@ -287,7 +287,7 @@ a:focus-visible > .link-underline::after {
     justify-self: center;
   }
   .sk-layer text {
-    font-size: 18px;
+    font-size: 20px;
   }
 }
 @media (max-width: 520px) {
@@ -295,7 +295,7 @@ a:focus-visible > .link-underline::after {
     max-width: 240px;
   }
   .sk-layer text {
-    font-size: 22px;
+    font-size: 24.5px;
   }
   .sk-row {
     grid-template-columns: 1fr;
@@ -705,7 +705,12 @@ html.intro-lock body {
 }
 #about,
 #skills {
-  font-stretch: 62%;
+  font-stretch: 110%;
+}
+#skills {
+  --fs-label: clamp(0.694rem, 0.777vw, 0.8rem);
+  --fs-xl: clamp(2.22rem, 5.77vw, 6.1rem);
+  --fs-md: clamp(1.165rem, 1.5vw, 1.5rem);
 }
 
 .sr-only {
