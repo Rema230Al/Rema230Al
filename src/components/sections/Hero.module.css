@@ -9,7 +9,8 @@
 }
 
 .loops,
-.wipe {
+.wipe,
+.sheet {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -120,7 +121,17 @@
   visibility: hidden;
 }
 
+.sheet {
+  pointer-events: none;
+}
+
+.sheet path {
+  fill: none;
+  stroke: #1c1c1e;
+}
+
 .name {
+  position: relative;
   margin: 0;
   font-size: clamp(39px, 7.3vw, 122px);
   font-weight: 700;
@@ -129,12 +140,7 @@
   text-align: center;
 }
 
-.mask {
-  display: block;
-  overflow: hidden;
-}
-
-.mask span {
+.name span {
   display: block;
 }
 
@@ -166,6 +172,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .landing {
+    background: transparent;
+  }
+
+  .wipe {
     display: none;
+  }
+
+  .cover {
+    opacity: 1;
+    visibility: visible;
   }
 }

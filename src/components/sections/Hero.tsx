@@ -6,6 +6,7 @@ import { prefersReducedNow } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
 import { loopCenter, loopPath, type Anchor } from "@/lib/loops";
 import { isMobileScreen } from "@/lib/media";
+import { sheetLines } from "@/lib/sheet";
 import { BRAND, HERO } from "@/data/content";
 import s from "./Hero.module.css";
 
@@ -46,6 +47,11 @@ const frame = (W: number, H: number, narrow: boolean): Anchor[][] =>
         ],
       ];
 
+const trace = (el: SVGPathElement, len: number, p: number) => {
+  el.style.strokeDasharray = `${len} ${len}`;
+  el.style.strokeDashoffset = String(len * (1 - p));
+};
+
 const lock = (on: boolean) => {
   document.documentElement.classList.toggle("intro-lock", on);
   if (on) getLenis()?.stop();
@@ -59,6 +65,8 @@ export default function Hero() {
   const wipeSvg = useRef<SVGSVGElement>(null);
   const line = useRef<SVGPathElement>(null);
   const cover = useRef<HTMLDivElement>(null);
+  const sheet = useRef<SVGSVGElement>(null);
+  const name = useRef<HTMLParagraphElement>(null);
 
   useGSAP(
     (_, contextSafe) => {
@@ -67,11 +75,29 @@ export default function Hero() {
       const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
       const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
       let lengths: number[] = [];
-      const paint = () =>
-        paths.forEach((el, i) => {
-          el.style.strokeDasharray = `${lengths[i]} ${lengths[i]}`;
-          el.style.strokeDashoffset = String(lengths[i] * (1 - drawn[i].p));
-        });
+      const paint = () => paths.forEach((el, i) => trace(el, lengths[i], drawn[i].p));
+
+      const ink = { frame: [] as { p: number }[], marks: [] as { p: number }[] };
+      let drafted: { el: SVGPathElement; prog: { p: number } }[] = [];
+      const paintSheet = () => drafted.forEach(({ el, prog }) => trace(el, el.getTotalLength(), prog.p));
+      const drawSheet = () => {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const box = name.current!.getBoundingClientRect();
+        const lift = Number(gsap.getProperty(name.current, "y"));
+        const lines = sheetLines(W, H, new DOMRect(box.x, box.y - lift, box.width, box.height), isMobileScreen());
+        drafted = (["frame", "marks"] as const).flatMap((k) =>
+          lines[k].map(({ d, w }, i) => {
+            const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            el.setAttribute("d", d);
+            el.setAttribute("stroke-width", String(w));
+            return { el, prog: (ink[k][i] ??= { p: ink[k][0]?.p ?? (reduce ? 1 : 0) }) };
+          }),
+        );
+        sheet.current!.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        sheet.current!.replaceChildren(...drafted.map(({ el }) => el));
+        paintSheet();
+      };
 
       const draw = () => {
         const W = window.innerWidth;
@@ -90,11 +116,11 @@ export default function Hero() {
         Object.assign(paths[1].dataset, { cx: String(cx), cy: String(cy) });
         lengths = paths.map((el) => el.getTotalLength());
         paint();
+        drawSheet();
       };
       draw();
       window.addEventListener("resize", draw);
       const stop = () => window.removeEventListener("resize", draw);
-      if (reduce) return stop;
 
       let alive = true;
       const play = contextSafe!(() => {
@@ -102,7 +128,17 @@ export default function Hero() {
         getLenis()?.scrollTo(0, { immediate: true });
         window.scrollTo(0, 0);
         lock(true);
+        drawSheet();
         const nav = document.querySelector(".site-nav");
+        if (reduce) {
+          gsap
+            .timeline()
+            .set(nav, { autoAlpha: 0 })
+            .to(landing.current, { autoAlpha: 0, duration: 0.5 }, 3.3)
+            .set(nav, { autoAlpha: 1 })
+            .call(() => lock(false));
+          return;
+        }
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
           .set(nav, { autoAlpha: 0 })
@@ -111,8 +147,11 @@ export default function Hero() {
           .set(wipeSvg.current, { autoAlpha: 0 })
           .set(landing.current, { backgroundColor: "transparent" })
           .set(cover.current, { autoAlpha: 1 })
-          .from(q(`.${s.mask} span`), { yPercent: 110, duration: 0.7, stagger: 0.1 })
-          .to(cover.current, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "power3.inOut" }, "+=0.5")
+          .addLabel("sheet")
+          .to(ink.frame, { p: 1, duration: 1, ease: "power2.inOut", stagger: 0.015, onUpdate: paintSheet }, "sheet")
+          .to(ink.marks, { p: 1, duration: 0.5, ease: "power2.inOut", onUpdate: paintSheet }, "sheet+=0.8")
+          .fromTo(name.current, { clipPath: "inset(0 0 100% 0)", y: 12 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.7, ease: "expo.out" }, "sheet+=0.9")
+          .fromTo(cover.current, { clipPath: "inset(0 0 0% 0)" }, { clipPath: "inset(0 0 100% 0)", duration: 0.85, ease: "power4.inOut" }, "sheet+=3.3")
           .set(landing.current, { autoAlpha: 0 })
           .call(() => lock(false))
           .addLabel("hero", "-=0.3")
@@ -163,11 +202,10 @@ export default function Hero() {
           <path ref={line} className={s.line} />
         </svg>
         <div ref={cover} className={s.cover}>
-          <p className={s.name}>
+          <svg ref={sheet} className={s.sheet} />
+          <p ref={name} className={s.name}>
             {[BRAND.first, BRAND.last].map((w) => (
-              <span key={w} className={s.mask}>
-                <span>{w}</span>
-              </span>
+              <span key={w}>{w}</span>
             ))}
           </p>
         </div>
