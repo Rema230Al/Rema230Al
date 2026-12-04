@@ -5,10 +5,10 @@ export function stepPin(trigger: Element, steps: number, reduce: boolean, onStep
   return {
     trigger,
     start: "top top",
-    end: () => "+=" + window.innerHeight * (steps - 1) * 1.2,
+    end: () => "+=" + window.innerHeight * (steps - 1) * 0.5,
     pin: true,
     anticipatePin: 1,
-    scrub: reduce ? true : 0.6,
+    scrub: reduce ? true : 0.3,
     invalidateOnRefresh: true,
     snap: reduce ? undefined : { snapTo: 1 / (steps - 1), duration: 0.45, delay: 0.12, ease: "power1.inOut" },
     onUpdate: (self) => {

@@ -47,13 +47,14 @@ export default function Skills() {
 
       const open = (tl: gsap.core.Timeline, i: number) => {
         const layer = `.sk-layer[data-i="${i}"]`;
-        const row = `.sk-row[data-i="${i}"]`;
         tl.from(q(layer), { y: closedShift(i), duration: 1, ease: "power2.inOut" })
           .from(q(`${layer} .sk-art[pathLength]`), { strokeDashoffset: 1, opacity: 0, duration: 0.8, stagger: 0.04 }, "<0.3")
           .from(q(`${layer} .sk-dash`), { opacity: 0, duration: 0.4 }, "<")
-          .from(q(`${layer} text`), { opacity: 0, x: -8, duration: 0.4 })
-          .from(q(row), { opacity: 0, y: 24, duration: 0.5 }, "<")
-          .from(q(`${row} .sk-pills li`), { opacity: 0, y: 8, duration: 0.3, stagger: 0.12 }, "<0.2");
+          .from(q(`${layer} text`), { opacity: 0, x: -8, duration: 0.4 });
+      };
+      const reveal = (tl: gsap.core.Timeline, i: number) => {
+        const row = `.sk-row[data-i="${i}"]`;
+        tl.from(q(row), { opacity: 0, y: 24, duration: 0.5 }, "<").from(q(`${row} .sk-pills li`), { opacity: 0, y: 8, duration: 0.3, stagger: 0.12 }, "<0.2");
       };
 
       return byScreen((mobile) => {
@@ -78,8 +79,24 @@ export default function Skills() {
 
         const overflow = () => Math.max(0, stage.current!.offsetTop + stage.current!.offsetHeight + 24 - window.innerHeight);
         if (stage.current!.offsetHeight + 96 <= window.innerHeight) {
+          const cards = q(".sk-row").map((row, i) => {
+            const card = gsap
+              .timeline({ paused: true })
+              .fromTo(row, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" })
+              .fromTo(row.querySelectorAll(".sk-pills li"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.04 });
+            return card.progress(i === 0 ? 1 : 0);
+          });
+          let shown = 0;
+          const step = (k: number) => {
+            setActive(k);
+            cards.forEach((card, i) => {
+              if (i <= k && i > shown) card.timeScale(1).play(0);
+              if (i > k && i <= shown) card.timeScale(card.duration() / 0.2).reverse();
+            });
+            shown = k;
+          };
           const tl = gsap.timeline({
-            scrollTrigger: { ...stepPin(root.current!, SKILLS.groups.length, false, setActive), start: () => `top+=${overflow()} top` },
+            scrollTrigger: { ...stepPin(root.current!, SKILLS.groups.length, false, step), start: () => `top+=${overflow()} top` },
           });
           SKILLS.groups.slice(1).forEach((_, i) => {
             const step = gsap.timeline({ defaults: { ease: "none" } });
@@ -97,6 +114,7 @@ export default function Skills() {
             onReverseComplete: () => setActive(Math.max(0, i - 1)),
           });
           open(tl, i);
+          reveal(tl, i);
         });
       });
     },
