@@ -4,3 +4,11 @@
   min-height: 560px;
   overflow: hidden;
 }
+
+@media (max-width: 767px) {
+  .wrap {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}

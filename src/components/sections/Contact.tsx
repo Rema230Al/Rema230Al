@@ -4,6 +4,7 @@ import { useRef, type CSSProperties, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CONTACT } from "@/data/content";
 import { loopPath, type Anchor } from "@/lib/loops";
+import { MEDIA } from "@/lib/media";
 
 /*
  * "Find me online": a thick lime line draws itself as you scroll. It passes through each icon steeply,
@@ -11,12 +12,13 @@ import { loopPath, type Anchor } from "@/lib/loops";
  * the line reaches it. Ported from the redesign-v3 reference (ANCH + buildPath).
  */
 
-type Layout = { w: number; h: number; anch: Anchor[]; items: number[] };
+type Layout = { w: number; h: number; r: number; anch: Anchor[]; items: number[] };
 
 // desktop: the reference's stage and anchors, unchanged
 const DESKTOP: Layout = {
   w: 1920,
   h: 2600,
+  r: 92,
   anch: [
     [2000, 470, -900, 160],
     [1180, 640, 220, 760], // LinkedIn
@@ -37,18 +39,19 @@ const DESKTOP: Layout = {
 const MOBILE: Layout = {
   w: 1000,
   h: 3300,
+  r: 46,
   anch: [
     [1080, 470, -800, 300],
-    [200, 700, -60, 760], // LinkedIn
-    [210, 980, 0, 760, 1],
-    [200, 1260, 0, 760], // CV
-    [210, 1540, 0, 760, 1],
-    [200, 1820, 0, 760], // GitHub
-    [210, 2100, 0, 760, 1],
-    [200, 2380, 0, 760], // X
-    [210, 2660, 0, 760, 1],
-    [200, 2940, 0, 760], // Email
-    [200, 3300, 0, 760],
+    [52, 700, 0, 760], // LinkedIn
+    [52, 1100, 0, 760, -1],
+    [52, 1260, 0, 760], // CV
+    [52, 1660, 0, 760, -1],
+    [52, 1820, 0, 760], // GitHub
+    [52, 2220, 0, 760, -1],
+    [52, 2380, 0, 760], // X
+    [52, 2780, 0, 760, -1],
+    [52, 2940, 0, 760], // Email
+    [52, 3300, 0, 760],
   ],
   items: [1, 3, 5, 7, 9],
 };
@@ -161,7 +164,7 @@ export default function Contact() {
       const mm = gsap.matchMedia();
 
       // a handler only runs while one of its queries matches, so desktop needs its own
-      const queries = { desktop: "(min-width: 761px)", mobile: "(max-width: 760px)", reduce: "(prefers-reduced-motion: reduce)" };
+      const queries = { ...MEDIA, reduce: "(prefers-reduced-motion: reduce)" };
       mm.add(queries, (ctx) => {
         const { mobile, reduce } = ctx.conditions as { mobile: boolean; reduce: boolean };
         const L = mobile ? MOBILE : DESKTOP;
@@ -177,7 +180,7 @@ export default function Contact() {
         svg.current!.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
         fit();
 
-        const d = loopPath(L.anch, 92);
+        const d = loopPath(L.anch, L.r);
         trace.current!.setAttribute("d", d);
         drawn.current!.setAttribute("d", d);
         const path = drawn.current!;
@@ -238,9 +241,10 @@ export default function Contact() {
           tip.current!.setAttribute("cx", String(p.x));
           tip.current!.setAttribute("cy", String(p.y));
           tip.current!.style.opacity = len > 4 && len < LEN - 4 ? "1" : "0";
-          items.forEach((it, i) => it.classList.toggle("is-on", len >= at[i] - 20));
+          if (!mobile) items.forEach((it, i) => it.classList.toggle("is-on", len >= at[i] - 20));
         };
         draw();
+        if (mobile) items.forEach((it) => ScrollTrigger.create({ trigger: it, start: "top 85%", toggleClass: "is-on" }));
 
         // the head sits on the 62% line of the screen: 0 when the section's top reaches it, L.h at its bottom
         gsap.to(head, {

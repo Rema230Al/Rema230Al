@@ -138,7 +138,7 @@
   display: block;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .loop {
     stroke-width: 20;
   }

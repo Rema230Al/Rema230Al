@@ -3,6 +3,7 @@
 import { useId, useRef, type CSSProperties } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { scrollToTarget } from "@/lib/scroll";
+import { MEDIA } from "@/lib/media";
 import { CONTACT, FOOTER } from "@/data/content";
 
 /*
@@ -92,7 +93,7 @@ export default function Footer() {
       const layers = bands.current.filter((n): n is HTMLDivElement => !!n);
       const all = [word, ...layers];
       const mm = gsap.matchMedia();
-      const queries = { desktop: "(min-width: 761px)", mobile: "(max-width: 760px)", reduce: "(prefers-reduced-motion: reduce)" };
+      const queries = { ...MEDIA, reduce: "(prefers-reduced-motion: reduce)" };
 
       mm.add(queries, (ctx) => {
         const { mobile, reduce } = ctx.conditions as { mobile: boolean; reduce: boolean };

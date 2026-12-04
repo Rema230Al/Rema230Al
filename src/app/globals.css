@@ -290,6 +290,11 @@ a:focus-visible > .link-underline::after {
     font-size: 20px;
   }
 }
+@media (max-width: 767px) {
+  .sk-pills {
+    gap: 8px;
+  }
+}
 @media (max-width: 520px) {
   .sk-drawing {
     max-width: 240px;
@@ -474,11 +479,15 @@ a:focus-visible > .link-underline::after {
   outline: 6px solid var(--v3-ink);
   outline-offset: 8px;
 }
-/* phones: a narrow stage; both words sit to the right of the icon, the pill under them */
-@media (max-width: 760px) {
+/* phones: a narrow stage; the line runs 20px from the left, words and a full-width box to its right */
+@media (max-width: 767px) {
+  .ct-stage {
+    --title: calc(clamp(28px, 8vw, 40px) / var(--s));
+    --px: calc(1px / var(--s));
+  }
   .ct-head {
-    left: 60px;
-    top: 110px;
+    left: calc(20 * var(--px));
+    top: calc(80 * var(--px));
   }
   .ct-head small {
     font-size: 30px;
@@ -486,26 +495,47 @@ a:focus-visible > .link-underline::after {
   .ct-head h2 {
     font-size: 150px;
   }
+  .ct-trace,
+  .ct-drawn {
+    stroke-width: calc(6 * var(--px));
+  }
+  .ct-tip {
+    r: calc(7 * var(--px));
+    stroke-width: calc(2 * var(--px));
+  }
+  .ct-ic {
+    left: calc(-18 * var(--px));
+    top: calc(-18 * var(--px));
+    width: calc(36 * var(--px));
+    height: calc(36 * var(--px));
+    border-width: calc(2 * var(--px));
+    border-radius: calc(10 * var(--px));
+  }
+  .ct-ic svg {
+    width: calc(22 * var(--px));
+    height: calc(22 * var(--px));
+  }
   .ct-lw,
   .ct-rw {
-    left: 90px;
+    left: calc(30 * var(--px));
     right: auto;
-    font-size: 84px;
+    font-size: var(--title);
     transform: translateX(-40px);
   }
   .ct-lw {
-    top: -44px;
+    top: -0.55em;
   }
   .ct-rw {
-    top: 44px;
+    top: 0.45em;
   }
   .ct-pill,
   .ct-item.is-left .ct-pill {
-    left: 90px;
+    left: calc(30 * var(--px));
     right: auto;
-    top: 120px;
-    width: 680px;
+    top: calc(var(--title) * 1.05 + 14 * var(--px));
+    width: calc((100vw - 70px) / var(--s));
     font-size: 34px;
+    overflow-wrap: break-word;
     rotate: -2deg;
   }
 }
@@ -616,7 +646,7 @@ a:focus-visible > .link-underline::after {
   font-stretch: 150%;
 }
 /* phones: a portrait stage, columns two by two */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .ft-top {
     left: 60px;
     right: 60px;

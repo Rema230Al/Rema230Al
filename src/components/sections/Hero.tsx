@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
 import { loopCenter, loopPath, type Anchor } from "@/lib/loops";
+import { isMobileScreen } from "@/lib/media";
 import { BRAND, HERO } from "@/data/content";
 import s from "./Hero.module.css";
 
@@ -20,16 +21,14 @@ const frame = (W: number, H: number, narrow: boolean): Anchor[][] =>
   narrow
     ? [
         [
-          [-60, H * 0.04, 1, 0.6],
-          [W * 0.05, H * 0.17, 0.05, 1, 1],
-          [W * 0.04, H * 0.84, -0.05, 1, -1],
-          [-50, H * 1.02, -1, 0.4],
+          [W + 40, H * 0.22, -1, -0.3],
+          [W * 0.84, H * 0.11, -0.5, -1, 1],
+          [W * 0.6, -40, -0.3, -1],
         ],
         [
-          [W + 60, H * 0.02, -1, 0.5],
-          [W * 0.95, H * 0.14, -0.05, 1, -1],
-          [W * 0.96, H * 0.86, 0.05, 1, 1],
-          [W + 50, H * 1.02, 1, 0.3],
+          [-40, H * 0.78, 1, 0.3],
+          [W * 0.16, H * 0.9, 0.5, 1, 1],
+          [W * 0.4, H + 40, 0.3, 1],
         ],
       ]
     : [
@@ -82,9 +81,9 @@ export default function Hero() {
 
         const hw = root.current!.clientWidth;
         const hh = root.current!.clientHeight;
-        const narrow = hw <= 760;
+        const narrow = isMobileScreen();
         loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
-        const r = Math.min(hw, hh) * (narrow ? 0.05 : 0.085);
+        const r = Math.min(hw, hh) * (narrow ? 0.075 : 0.085);
         const sides = frame(hw, hh, narrow);
         sides.forEach((anch, i) => paths[i + 1].setAttribute("d", loopPath(anch, r)));
         const [cx, cy] = loopCenter(sides[0].find((a) => a[4])!, r);

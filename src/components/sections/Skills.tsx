@@ -4,6 +4,7 @@ import { useRef, useState, type ComponentType } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { stepPin } from "@/lib/stepPin";
+import { byScreen } from "@/lib/media";
 import { revealOnScroll } from "@/lib/reveal";
 import { box, iso } from "@/lib/iso";
 import { pad2 } from "@/lib/format";
@@ -55,27 +56,48 @@ export default function Skills() {
           .from(q(`${row} .sk-pills li`), { opacity: 0, y: 8, duration: 0.3, stagger: 0.12 }, "<0.2");
       };
 
-      const overflow = () => Math.max(0, stage.current!.offsetTop + stage.current!.offsetHeight + 24 - window.innerHeight);
-      if (stage.current!.offsetHeight + 96 <= window.innerHeight) {
-        const tl = gsap.timeline({
-          scrollTrigger: { ...stepPin(root.current!, SKILLS.groups.length, false, setActive), start: () => `top+=${overflow()} top` },
-        });
-        SKILLS.groups.slice(1).forEach((_, i) => {
-          const step = gsap.timeline({ defaults: { ease: "none" } });
-          open(step, i + 1);
-          tl.add(step.duration(1), i);
-        });
-        return;
-      }
+      return byScreen((mobile) => {
+        if (mobile) {
+          q(".sk-row").forEach((row, i) =>
+            gsap.from([row, ...row.querySelectorAll(".sk-pills li")], {
+              opacity: 0,
+              y: 16,
+              duration: 0.5,
+              stagger: 0.04,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 85%",
+                onEnter: () => setActive(i),
+                onLeaveBack: () => setActive(Math.max(0, i - 1)),
+              },
+            }),
+          );
+          return;
+        }
 
-      SKILLS.groups.forEach((_, i) => {
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: q(`.sk-row[data-i="${i}"]`)[0], start: "top 85%", toggleActions: "play none none reverse" },
-          onStart: () => setActive(i),
-          onReverseComplete: () => setActive(Math.max(0, i - 1)),
+        const overflow = () => Math.max(0, stage.current!.offsetTop + stage.current!.offsetHeight + 24 - window.innerHeight);
+        if (stage.current!.offsetHeight + 96 <= window.innerHeight) {
+          const tl = gsap.timeline({
+            scrollTrigger: { ...stepPin(root.current!, SKILLS.groups.length, false, setActive), start: () => `top+=${overflow()} top` },
+          });
+          SKILLS.groups.slice(1).forEach((_, i) => {
+            const step = gsap.timeline({ defaults: { ease: "none" } });
+            open(step, i + 1);
+            tl.add(step.duration(1), i);
+          });
+          return;
+        }
+
+        SKILLS.groups.forEach((_, i) => {
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: q(`.sk-row[data-i="${i}"]`)[0], start: "top 85%", toggleActions: "play none none reverse" },
+            onStart: () => setActive(i),
+            onReverseComplete: () => setActive(Math.max(0, i - 1)),
+          });
+          open(tl, i);
         });
-        open(tl, i);
       });
     },
     { scope: root },

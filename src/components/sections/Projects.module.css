@@ -315,6 +315,11 @@
     margin: -12px 10px 0;
   }
 }
+@media (max-width: 767px) {
+  .story {
+    margin: 24px 0 0;
+  }
+}
 @media (max-width: 520px) {
   .head {
     flex-direction: column;

@@ -259,3 +259,37 @@
     transition: none;
   }
 }
+
+@media (max-width: 767px) {
+  .about {
+    position: relative;
+    inset: auto;
+    align-content: start;
+    gap: 40px;
+    padding: 72px clamp(24px, 8vw, 140px) 72px;
+  }
+
+  .bio {
+    display: block;
+  }
+
+  .stage {
+    display: grid;
+    gap: 32px;
+    height: auto;
+  }
+
+  .frame,
+  .page {
+    position: relative;
+    inset: auto;
+  }
+
+  .body {
+    padding: 16px;
+  }
+
+  .pills {
+    display: none;
+  }
+}
