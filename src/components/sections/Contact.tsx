@@ -62,6 +62,7 @@ const linkedin = byLabel("LinkedIn");
 const resume = byLabel("Resume");
 const github = byLabel("GitHub");
 const email = byLabel("Email");
+const x = byLabel("X");
 
 type Item = {
   before: string; // words left of the icon
@@ -112,11 +113,10 @@ const ITEMS: Item[] = [
     icon: <path d="M22 20 10 32l12 12M42 20l12 12-12 12M36 14 28 50" />,
   },
   {
-    // no X account in CONTACT yet: the link stays "#" until there is one
     before: "Follow",
     after: "on X",
     label: "Follow me on X",
-    href: "#",
+    href: x?.href ?? "#",
     pill: "Notes on what I’m building and learning.",
     color: "var(--v3-coral)",
     icon: (

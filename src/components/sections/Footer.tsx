@@ -49,7 +49,7 @@ const MENU = [
 const ELSEWHERE = [
   { label: "LinkedIn", href: byLabel("LinkedIn")?.href ?? "#" },
   { label: "GitHub", href: byLabel("GitHub")?.href ?? "#" },
-  { label: "X", href: "#" }, // no X account in CONTACT yet
+  { label: "X", href: byLabel("X")?.href ?? "#" },
   { label: "CV", href: byLabel("Resume")?.href ?? "#" },
 ];
 const isExternal = (href: string) => href.startsWith("http") || href.endsWith(".pdf");
