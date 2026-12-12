@@ -295,8 +295,10 @@ export default function Contact() {
               <span aria-hidden className="ct-rw">
                 {it.after}
               </span>
+              <span aria-hidden className="ct-pill">
+                {it.pill}
+              </span>
             </a>
-            <p className="ct-pill">{it.pill}</p>
           </div>
         ))}
       </div>
