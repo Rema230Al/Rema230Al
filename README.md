@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./skills-keycaps.svg" width="100%" alt="HTML, CSS, JavaScript, Python, Java, Node.js, Express, SQL, MongoDB, Git, GitHub, Postman, Figma" />
+  <img src="./skills-keycaps_1.svg" width="100%" alt="HTML, CSS, JavaScript, Python, Java, Node.js, Express, SQL, MongoDB, Git, GitHub, Postman, Figma" />
 </p>
 
 <p align="center">
