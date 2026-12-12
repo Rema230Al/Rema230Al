@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="./header.svg" width="100%" alt="Remas Alsulami, Software Engineer. Learn it. Try it. Build it." />
+    <img src="./header_2.svg" width="100%" alt="Remas Alsulami, Software Engineer. Learn it. Try it. Build it." />
 </p>
 
 <p align="center">
