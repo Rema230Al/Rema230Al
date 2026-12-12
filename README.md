@@ -1,15 +1,11 @@
 <p align="center">
-  <img src="./header.svg" width="100%" alt="Remas Alsulami, Software Engineering student at the University of Jeddah" />
+  <img src="./header.svg" width="100%" alt="Remas Alsulami, Software Engineer. Learn it. Try it. Build it." />
 </p>
 
 <p align="center">
-  Hi, I'm Remas. I build web applications from the ground up, frontend and backend,<br />
-  and I'm most curious about how the parts of a system come together.
+  <img src="./skills-keycaps.svg" width="100%" alt="HTML, CSS, JavaScript, Python, Java, Node.js, Express, SQL, MongoDB, Git, GitHub, Postman, Figma" />
 </p>
 
-<img src="./skills-stickers.svg" width="100%" alt="HTML, CSS, JavaScript, Python, Java, Node.js, Express, SQL, MongoDB, Git, GitHub, Postman, Figma" />
-
 <p align="center">
-  <a href="PORTFOLIO_URL">Portfolio</a> ·
-  <a href="LINKEDIN_URL">LinkedIn</a>
+  <a href="https://remas-portfolio.remasalsulami.workers.dev/">Portfolio</a>
 </p>
