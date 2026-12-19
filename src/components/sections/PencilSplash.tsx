@@ -31,19 +31,21 @@ export default function PencilSplash() {
   );
 }
 
-export function setupPencilPreview(
+export function setupPencilSplash(
   hero: HTMLElement,
   path: SVGPathElement,
   progress: { p: number },
   paint: () => void,
   reveal: () => void,
   lock: (on: boolean) => void,
+  showReplay: boolean,
 ) {
   const preview = hero.querySelector<HTMLElement>("[data-pencil-preview]")!;
   const scene = preview.querySelector<HTMLElement>("[data-scene]")!;
   const pencil = preview.querySelector<SVGSVGElement>("[data-pencil]")!;
   const figure = pencil.parentElement!;
   const button = preview.querySelector("button")!;
+  button.hidden = !showReplay;
   preview.hidden = false;
 
   // The pencil tip is at (52,584) in the original 305 by 595 illustration.

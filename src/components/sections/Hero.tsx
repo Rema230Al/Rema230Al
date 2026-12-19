@@ -1,6 +1,6 @@
 "use client";
 
-import PencilSplash, { setupPencilPreview } from "./PencilSplash";
+import PencilSplash, { setupPencilSplash } from "./PencilSplash";
 import { Presenter } from "./Character";
 import SplashSamples, { walkColors } from "./SplashSamples";
 import { useRef, useState } from "react";
@@ -115,7 +115,9 @@ export default function Hero() {
       };
       const replay = (event: MouseEvent) => enter(buttons.indexOf(event.currentTarget as HTMLButtonElement));
       if (preview && !reduce) buttons.forEach(button => button.addEventListener("click", replay));
-      const pencilPreview = new URLSearchParams(location.search).get("splash") === "9" && !reduce;
+      const splash = Number(new URLSearchParams(location.search).get("splash"));
+      const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4 + walkColors.length;
+      const usePencil = !reduce && !preview && !showSplash;
       let disposePencil: (() => void) | undefined;
       const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
       const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
@@ -155,8 +157,8 @@ export default function Hero() {
         const narrow = isMobileScreen();
         loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
         const r = Math.min(hw, hh) * (narrow ? 0.075 : 0.085);
-        const sides = frame(hw, hh, narrow && !pencilPreview);
-        if (pencilPreview) {
+        const sides = frame(hw, hh, narrow && !usePencil);
+        if (usePencil) {
           // Let the pencil touch down on screen and keep both loops inside the frame.
           sides[0][0][0] = 4;
           sides[0][1][0] = Math.max(hw * 0.1, 2 * r + 8);
@@ -216,15 +218,13 @@ export default function Hero() {
       });
       document.fonts.ready.then(() => {
         if (!alive) return;
-        const splash = Number(new URLSearchParams(location.search).get("splash"));
-        const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4 + walkColors.length;
-        if (pencilPreview) {
+        if (usePencil) {
           gsap.set(landing.current, { autoAlpha: 0 });
           gsap.set(character, { autoAlpha: 0 });
-          disposePencil = setupPencilPreview(root.current!, paths[1], drawn[1], paint, () => {
+          disposePencil = setupPencilSplash(root.current!, paths[1], drawn[1], paint, () => {
             gsap.set(character, { autoAlpha: 1 });
             enter(1);
-          }, lock);
+          }, lock, splash === 9);
           return;
         }
         if ((!showSplash && !preview) || reduce) return play();
