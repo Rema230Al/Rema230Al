@@ -241,6 +241,13 @@ export default function Contact() {
             start: () => `top+=${section.offsetHeight * firstY / L.h} 62%`,
             end: () => `clamp(top+=${section.offsetHeight * lastY / L.h} 62%)`,
             scrub: 0.35,
+            // Refresh can render the timeline silently when switching breakpoints.
+            // Sync the SVG immediately instead of leaving the old tip on screen.
+            onRefresh: (trigger) => {
+              trigger.getTween()?.progress(1);
+              trigger.animation?.totalProgress(trigger.progress, true);
+              draw();
+            },
           },
           onUpdate: draw,
         });
