@@ -135,7 +135,7 @@ export default function Hero() {
           gsap
             .timeline()
             .set(nav, { autoAlpha: 0 })
-            .to(landing.current, { autoAlpha: 0, duration: 0.5 }, 3.3)
+            .to(landing.current, { autoAlpha: 0, duration: 0.25 }, 0.45)
             .set(nav, { autoAlpha: 1 })
             .call(() => lock(false));
           return;
@@ -152,7 +152,7 @@ export default function Hero() {
           .to(ink.frame, { p: 1, duration: 1, ease: "power2.inOut", stagger: 0.015, onUpdate: paintSheet }, "sheet")
           .to(ink.marks, { p: 1, duration: 0.5, ease: "power2.inOut", onUpdate: paintSheet }, "sheet+=0.8")
           .fromTo(name.current, { clipPath: "inset(0 0 100% 0)", y: 12 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.7, ease: "expo.out" }, "sheet+=0.9")
-          .fromTo(cover.current, { clipPath: "inset(0 0 0% 0)" }, { clipPath: "inset(0 0 100% 0)", duration: 0.85, ease: "power4.inOut" }, "sheet+=3.3")
+          .fromTo(cover.current, { clipPath: "inset(0 0 0% 0)" }, { clipPath: "inset(0 0 100% 0)", duration: 0.5, ease: "power2.inOut" }, "+=0.1")
           .set(landing.current, { autoAlpha: 0 })
           .call(() => lock(false))
           .addLabel("hero", "-=0.3")
