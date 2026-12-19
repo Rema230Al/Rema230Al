@@ -94,7 +94,9 @@ export function setupPencilSplash(
     .fromTo(scene, { "--paper-opacity": 1 }, { "--paper-opacity": 0, duration: .32 }, 1.32)
     .call(reveal, [], 1.4)
     .fromTo(progress, { p: 0 }, { p: 1, duration: 1.3, ease: "sine.inOut" }, 1.74)
-    .to(motion, { exit: 1, duration: .16, ease: "power1.in" });
+    .to(motion, { exit: 1, duration: .16, ease: "power1.in" })
+    // Stretch the complete handoff to five seconds, keeping the pen and ink in sync.
+    .timeScale(0.64);
 
   const replay = () => {
     button.disabled = true;
