@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Walker } from "./Character";
 import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -30,6 +31,23 @@ export default function Projects() {
   const first = useRef(true);
 
   const { contextSafe } = useGSAP(() => revealOnScroll(head.current!), { scope: head });
+
+  useGSAP(() => {
+    if (prefersReducedNow()) return;
+    const walker = head.current!.querySelector(".mascot-projects")!;
+    const walk = gsap.timeline({
+      scrollTrigger: { trigger: head.current, start: "top bottom", end: "center 48%", scrub: 0.35 },
+      defaults: { ease: "none" },
+    });
+    walk.from(walker, { xPercent: -95, opacity: 0, duration: 2 }, 0);
+    for (const [leg, angle] of [["back", 34], ["front", -34]] as const) {
+      walk.fromTo(walker.querySelector(`[data-${leg}-leg]`),
+        { rotation: angle, svgOrigin: "0 0" },
+        { rotation: -angle, duration: 1, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+    }
+    walk.fromTo(walker.querySelector("[data-stride]"), { y: 44 },
+      { y: 0, duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0);
+  }, { scope: head });
 
   const toggle = (id: string) => {
     if (id === open) {
@@ -72,7 +90,7 @@ export default function Projects() {
       <div className={s.paper}>
         <div ref={head} className={s.head}>
           <SectionHeading chapter={PROJECTS.chapter} title={PROJECTS.title} desc={PROJECTS.desc} />
-          <Image className="mascot mascot-projects" src="/mascot/projects.webp" alt="" width={505} height={605} />
+          <Walker />
           <p className={s.count}>{TOTAL} sheets</p>
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Presenter } from "./Character";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -181,7 +181,7 @@ export default function Hero() {
         <path className={s.loop} />
       </svg>
 
-      <Image className="mascot mascot-hero" src="/mascot/hero.webp" alt="" width={595} height={498} loading="eager" />
+      <Presenter />
       <div className={s.content}>
         <div className={s.headline}>
           <h1 className={s.title}>
