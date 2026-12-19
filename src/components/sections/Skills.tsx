@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type ComponentType } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -124,6 +125,7 @@ export default function Skills() {
   return (
     <section ref={root} id="skills" aria-label="Skills section" className="sk-section relative px-[var(--gutter)] py-[16svh]">
       <div ref={stage}>
+        <Image className="mascot mascot-skills" src="/mascot/skills.webp" alt="" width={500} height={600} />
         <SectionHeading chapter={SKILLS.chapter} title={SKILLS.title} desc={SKILLS.desc} />
 
         <div className="sk-body">

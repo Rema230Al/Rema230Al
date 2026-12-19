@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ABOUT } from "@/data/content";
 import TerminalPage from "./about/TerminalPage";
 import AboutIcon from "./about/AboutIcon";
@@ -7,6 +8,7 @@ export default function About({ active }: { active: number }) {
   return (
     <section id="about" aria-labelledby="about-title" className={s.about}>
       <div>
+        <Image className="mascot mascot-about" src="/mascot/about.webp" alt="" width={305} height={595} />
         <p className={s.label}>{ABOUT.chapter}</p>
         <h2 id="about-title" className={s.title}>
           {ABOUT.title}

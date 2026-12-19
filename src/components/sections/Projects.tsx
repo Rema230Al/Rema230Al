@@ -72,6 +72,7 @@ export default function Projects() {
       <div className={s.paper}>
         <div ref={head} className={s.head}>
           <SectionHeading chapter={PROJECTS.chapter} title={PROJECTS.title} desc={PROJECTS.desc} />
+          <Image className="mascot mascot-projects" src="/mascot/projects.webp" alt="" width={505} height={605} />
           <p className={s.count}>{TOTAL} sheets</p>
         </div>
 

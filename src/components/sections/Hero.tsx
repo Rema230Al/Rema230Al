@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -157,6 +158,7 @@ export default function Hero() {
           .addLabel("hero", "-=0.3")
           .to(nav, { autoAlpha: 1, duration: 0.6 }, "hero")
           .to(drawn.slice(1), { p: 1, duration: 1.8, ease: "power2.inOut", stagger: 0.15, onUpdate: paint }, "hero")
+          .from(q(".mascot-hero"), { yPercent: 35, opacity: 0, duration: 1 }, "hero+=0.35")
           .from(q(`.${s.title}`), { yPercent: 18, opacity: 0, duration: 1 }, "hero+=0.2")
           .from(q(`.${s.sticker}`), { scale: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.15 }, "hero+=0.9")
           .from(q(`.${s.lead}`), { opacity: 0, y: 14, duration: 0.7 }, "hero+=1.3");
@@ -179,6 +181,7 @@ export default function Hero() {
         <path className={s.loop} />
       </svg>
 
+      <Image className="mascot mascot-hero" src="/mascot/hero.webp" alt="" width={595} height={498} loading="eager" />
       <div className={s.content}>
         <div className={s.headline}>
           <h1 className={s.title}>

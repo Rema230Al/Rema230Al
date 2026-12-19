@@ -34,11 +34,11 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   height: 100%;
-  padding: 0 var(--gutter);
-  text-align: center;
+  padding: 5vh var(--gutter) 0 9vw;
+  text-align: left;
 }
 
 .headline {
@@ -47,11 +47,10 @@
 
 .title {
   margin: 0;
-  font-size: clamp(51px, 8.55vw, 153px);
+  font-size: min(8vw, 16svh);
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.055em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -78,22 +77,22 @@
 }
 
 .sticker:nth-child(1) {
-  left: -2%;
-  top: -6%;
-  rotate: -8deg;
+  left: 0;
+  bottom: calc(100% + 24px);
+  rotate: -5deg;
 }
 
 .sticker:nth-child(2) {
-  right: -10%;
-  top: 40%;
-  rotate: 6deg;
+  left: max(158px, 13vw);
+  bottom: calc(100% + 24px);
+  rotate: 3deg;
   background: var(--v3-lime);
   color: var(--hero-bg);
 }
 
 
 .lead {
-  max-width: 46ch;
+  max-width: min(40vw, 44ch);
   margin: clamp(36px, 6vh, 64px) 0 0;
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.5;
@@ -154,19 +153,20 @@
     font-size: 12px;
   }
 
-  .sticker:nth-child(1) {
-    left: 0;
-    top: auto;
-    bottom: calc(100% + 16px);
+  .content {
+    justify-content: flex-start;
+    padding: max(124px, 21svh) 0 0 6vw;
   }
-
-  .sticker:nth-child(2) {
-    right: 0;
-    top: calc(100% + 18px);
+  .title {
+    font-size: min(16vw, 9svh);
   }
-
   .lead {
-    margin-top: 76px;
+    max-width: 88vw;
+    margin-top: 18px;
+    font-size: 14px;
+  }
+  .sticker:nth-child(2) {
+    left: 125px;
   }
 }
 
@@ -182,5 +182,14 @@
   .cover {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+.loop:last-child {
+  visibility: hidden;
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero {
+    min-height: 700px;
   }
 }
