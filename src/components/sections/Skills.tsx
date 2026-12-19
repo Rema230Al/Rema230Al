@@ -65,10 +65,13 @@ export default function Skills() {
         // On phones the cards sit below the diagram and enter the viewport later.
         const reveal = (trigger: Element, targets: Element[], x: number) => {
           gsap.fromTo(targets,
-            { autoAlpha: 0, x, y: 36 },
+            { autoAlpha: 0, x, y: 20 },
             {
-              autoAlpha: 1, x: 0, y: 0, ease: "none",
-              scrollTrigger: { trigger, start: "top 85%", end: "top 60%", scrub: true },
+              autoAlpha: 1, x: 0, y: 0,
+              duration: 0.24,
+              stagger: 0.18,
+              ease: "power1.out",
+              scrollTrigger: { trigger, start: "top 94%", end: "top 64%", scrub: true },
             },
           );
         };
