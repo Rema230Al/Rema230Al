@@ -2,7 +2,7 @@
 
 import { Coder } from "./Character";
 import { useRef, useState, type ComponentType } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { byScreen } from "@/lib/media";
 import { box, iso } from "@/lib/iso";
@@ -61,32 +61,40 @@ export default function Skills() {
           .fromTo(q("[data-symbol]"), { y: 0, rotation: 0, svgOrigin: "425 115" },
             { y: -104, rotation: 24, duration: 0.35, repeat: 1, yoyo: true }, 0.3);
 
-        // Keep the trigger stationary while its children follow scroll progress.
-        // On phones the cards sit below the diagram and enter the viewport later.
-        const reveal = (trigger: Element, targets: Element[], x: number) => {
-          gsap.fromTo(targets,
-            { autoAlpha: 0, x, y: 20 },
-            {
-              autoAlpha: 1, x: 0, y: 0,
-              duration: 0.24,
-              stagger: 0.18,
-              ease: "power1.out",
-              scrollTrigger: { trigger, start: "top 94%", end: "top 64%", scrub: true },
+        // Stack the solid faces edge to edge. SVG paint order is bottom-first,
+        // so pair the layers with their rows by group index, not DOM order.
+        let current = -1;
+        const stack = gsap.timeline({
+          defaults: { ease: "power1.inOut" },
+          scrollTrigger: {
+            trigger: q(".sk-body")[0],
+            start: mobile ? "top 58%" : "top 66%",
+            end: mobile ? "top 6%" : "top 23%",
+            scrub: true,
+            onUpdate: ({ progress }) => {
+              const index = Math.min(LAST, Math.floor(progress * LAYERS.length));
+              if (index !== current) {
+                current = index;
+                setActive(index);
+              }
             },
-          );
-        };
-        const body = q(".sk-body")[0];
-        reveal(body, q(".sk-layer"), mobile ? 0 : -32);
-        reveal(mobile ? q(".sk-rows")[0] : body, q(".sk-row"), mobile ? 0 : 32);
+          },
+        });
 
-        // Only the highlight follows individual rows. All skills stay readable.
-        q(".sk-row").forEach((row, i) => {
-          ScrollTrigger.create({
-            trigger: row,
-            start: "top 55%",
-            onEnter: () => setActive(i),
-            onLeaveBack: () => setActive(Math.max(0, i - 1)),
-          });
+        LAYERS.forEach((_, i) => {
+          const layer = q(`.sk-layer[data-i="${i}"]`)[0];
+          const row = q(`.sk-row[data-i="${i}"]`)[0];
+          const shift = (LAST - i - (LAST - 1) / 2) * (GAP - H);
+          stack
+            .fromTo(layer, { y: shift }, { y: 0, duration: 1 }, i)
+            .from(layer.querySelectorAll(".sk-art[pathLength]"), {
+              strokeDashoffset: 1, opacity: 0, duration: 0.75,
+            }, i + 0.2)
+            .from(layer.querySelectorAll(".sk-dash, text"), { opacity: 0, duration: 0.45 }, i + 0.45)
+            .from(row, { autoAlpha: 0, y: 16, duration: 0.7 }, i + 0.1)
+            .from(row.querySelectorAll(".sk-pills li"), {
+              y: 6, opacity: 0, duration: 0.4, stagger: { amount: 0.25 },
+            }, i + 0.35);
         });
       });
     },
