@@ -50,3 +50,19 @@
   .scene strong { font-size: 17vw; }
   .figure { width: min(36vw,20svh); }
 }
+
+.scene strong span { display: block; }
+.walker {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.walker > svg {
+  position: absolute;
+  left: 47%;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  translate: -50% 0;
+}

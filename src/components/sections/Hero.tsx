@@ -224,7 +224,7 @@ export default function Hero() {
           disposePencil = setupPencilSplash(root.current!, paths[1], drawn[1], paint, () => {
             gsap.set(character, { autoAlpha: 1 });
             enter(1);
-          }, lock, splash === 9);
+          }, lock, splash === 9 || splash === 10, splash !== 9);
           return;
         }
         if ((!showSplash && !preview) || reduce) return play();
