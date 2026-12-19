@@ -1,5 +1,6 @@
 "use client";
 
+import PencilSplash, { setupPencilPreview } from "./PencilSplash";
 import { Presenter } from "./Character";
 import SplashSamples, { walkColors } from "./SplashSamples";
 import { useRef, useState } from "react";
@@ -114,6 +115,8 @@ export default function Hero() {
       };
       const replay = (event: MouseEvent) => enter(buttons.indexOf(event.currentTarget as HTMLButtonElement));
       if (preview && !reduce) buttons.forEach(button => button.addEventListener("click", replay));
+      const pencilPreview = new URLSearchParams(location.search).get("splash") === "9" && !reduce;
+      let disposePencil: (() => void) | undefined;
       const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
       const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
       let lengths: number[] = [];
@@ -152,7 +155,12 @@ export default function Hero() {
         const narrow = isMobileScreen();
         loops.current!.setAttribute("viewBox", `0 0 ${hw} ${hh}`);
         const r = Math.min(hw, hh) * (narrow ? 0.075 : 0.085);
-        const sides = frame(hw, hh, narrow);
+        const sides = frame(hw, hh, narrow && !pencilPreview);
+        if (pencilPreview) {
+          // Let the pencil touch down on screen and keep both loops inside the frame.
+          sides[0][0][0] = 4;
+          sides[0][1][0] = Math.max(hw * 0.1, 2 * r + 8);
+        }
         sides.forEach((anch, i) => paths[i + 1].setAttribute("d", loopPath(anch, r)));
         const [cx, cy] = loopCenter(sides[0].find((a) => a[4])!, r);
         Object.assign(paths[1].dataset, { cx: String(cx), cy: String(cy) });
@@ -210,6 +218,15 @@ export default function Hero() {
         if (!alive) return;
         const splash = Number(new URLSearchParams(location.search).get("splash"));
         const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4 + walkColors.length;
+        if (pencilPreview) {
+          gsap.set(landing.current, { autoAlpha: 0 });
+          gsap.set(character, { autoAlpha: 0 });
+          disposePencil = setupPencilPreview(root.current!, paths[1], drawn[1], paint, () => {
+            gsap.set(character, { autoAlpha: 1 });
+            enter(1);
+          }, lock);
+          return;
+        }
         if ((!showSplash && !preview) || reduce) return play();
         gsap.set(landing.current, { autoAlpha: 0 });
         drawn.forEach(mark => { mark.p = 1; });
@@ -229,6 +246,7 @@ export default function Hero() {
 
       return () => {
         alive = false;
+        disposePencil?.();
         buttons.forEach(button => button.removeEventListener("click", replay));
         animations.forEach(animation => animation.cancel());
         stop();
@@ -246,6 +264,7 @@ export default function Hero() {
       </svg>
 
       <Presenter />
+      <PencilSplash />
       {sample.choice > 0 && (
         <SplashSamples run={sample.run} choice={sample.choice}
           replay={choice => {

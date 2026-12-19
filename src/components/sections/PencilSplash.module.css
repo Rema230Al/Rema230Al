@@ -1,0 +1,52 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 72;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  pointer-events: none;
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--v3-cream);
+  opacity: var(--paper-opacity,1);
+  z-index: -1;
+}
+.scene strong {
+  font-size: min(13.2vw,20svh);
+  line-height: .85;
+  letter-spacing: -.075em;
+  font-weight: 880;
+}
+.scene strong svg { width: 100%; margin-top: .1em; }
+.scene strong path {
+  fill: none;
+  stroke: var(--v3-lime);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.figure { position: relative; width: min(23vw,36svh); }
+.figure svg { display: block; width: 100%; }
+.figure .pencil { position: absolute; inset: 0; transform-origin: 17.05% 98.15%; }
+.replay {
+  position: absolute;
+  z-index: 73;
+  top: 18px;
+  right: var(--gutter);
+  border-radius: 30px;
+  padding: 10px 18px;
+  background: var(--hero-bg);
+  color: var(--hero-cream);
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (orientation: portrait) {
+  .scene { flex-direction: column-reverse; }
+  .scene strong { font-size: 17vw; }
+  .figure { width: min(36vw,20svh); }
+}
