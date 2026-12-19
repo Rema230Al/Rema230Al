@@ -82,7 +82,7 @@
   grid-template-columns: 1fr 1.5fr;
   grid-template-areas: "portrait intro" "facts facts";
 }
-.about[data-layout="Poster"] .portrait::before { background: var(--v3-coral); border-radius: 50% 50% 0 0; rotate: -6deg; }
+.about[data-layout="Poster"] .portrait::before { border-radius: 50% 50% 0 0; rotate: -6deg; }
 .about[data-layout="Poster"] h2 { font-size: 9vw; text-transform: uppercase; }
 .about[data-layout="Index"] {
   background: var(--v3-cream);
