@@ -193,3 +193,25 @@
     min-height: 700px;
   }
 }
+
+.samples:not([hidden]) {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: var(--gutter);
+  display: flex;
+  padding: 4px;
+  border-radius: 40px;
+  background: var(--hero-bg);
+  color: var(--hero-cream);
+}
+.samples button {
+  border-radius: inherit;
+  padding: 8px clamp(8px, 1.2vw, 18px);
+  font-size: clamp(12px, 1vw, 16px);
+  cursor: pointer;
+}
+.samples button[aria-pressed="true"] {
+  background: var(--v3-lime);
+  color: var(--hero-bg);
+}

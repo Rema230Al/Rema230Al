@@ -10,7 +10,9 @@ export function Presenter() {
         <clipPath id="jacket"><path d="M0 342H124L178 319H180L373 274Q407 283 428 253L437 272L595 275V498H0Z" /></clipPath>
       </defs>
       <g data-presenter="">
-      <g className={s.hand}><use href="#presenter" clipPath="url(#palm)" /></g>
+      <g data-gesture="" style={{ transformOrigin: "149px 327px" }}>
+        <g className={s.hand}><use href="#presenter" clipPath="url(#palm)" /></g>
+      </g>
       <path d="M374 259L382 296L429 279L423 248Z" fill="white" />
       <use href="#presenter" clipPath="url(#jacket)" />
       <g data-nod="">

@@ -67,12 +67,50 @@ export default function Hero() {
   const line = useRef<SVGPathElement>(null);
   const cover = useRef<HTMLDivElement>(null);
   const sheet = useRef<SVGSVGElement>(null);
+  const samples = useRef<HTMLDivElement>(null);
   const name = useRef<HTMLParagraphElement>(null);
 
   useGSAP(
     (_, contextSafe) => {
       const q = gsap.utils.selector(root);
       const reduce = prefersReducedNow();
+      const panel = samples.current!;
+      const character = root.current!.querySelector<SVGSVGElement>(".mascot-hero")!;
+      const gesture = character.querySelector<SVGGElement>("[data-gesture]")!;
+      const buttons = Array.from(panel.querySelectorAll("button"));
+      const preview = new URLSearchParams(window.location.search).get("motion") === "1";
+      const animations: Animation[] = [];
+      const replay = (event: MouseEvent) => {
+        const index = buttons.indexOf(event.currentTarget as HTMLButtonElement);
+        buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
+        animations.splice(0).forEach(animation => animation.cancel());
+        const entrances: Keyframe[][] = [
+          [
+            { transform: "translateY(105%)" },
+            { transform: "translateY(52%) rotate(-6deg)", offset: 0.33 },
+            { transform: "translateY(52%) rotate(-6deg)", offset: 0.49 },
+            { transform: "translateY(-2%) rotate(2deg)", offset: 0.83 },
+            { transform: "none" },
+          ],
+          [
+            { transform: "translateX(115%) rotate(18deg)", transformOrigin: "bottom right" },
+            { transform: "translateX(-3%) rotate(-4deg)", transformOrigin: "bottom right", offset: 0.68 },
+            { transform: "none", transformOrigin: "bottom right" },
+          ],
+          [
+            { clipPath: "circle(0% at 64% 35%)" },
+            { clipPath: "circle(22% at 64% 35%)", offset: 0.32 },
+            { clipPath: "circle(22% at 64% 35%)", offset: 0.48 },
+            { clipPath: "circle(100% at 64% 35%)" },
+          ],
+        ];
+        animations.push(character.animate(entrances[index], { duration: 1550, easing: "ease-in-out" }));
+        animations.push(gesture.animate(
+          { transform: ["rotate(0deg)", "rotate(16deg)", "rotate(-4deg)", "rotate(9deg)", "rotate(0deg)"] },
+          { delay: 1140, duration: 950, easing: "ease-in-out" },
+        ));
+      };
+      if (preview && !reduce) buttons.forEach(button => button.addEventListener("click", replay));
       const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
       const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
       let lengths: number[] = [];
@@ -163,10 +201,20 @@ export default function Hero() {
           .from(q(`.${s.sticker}`), { scale: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.15 }, "hero+=0.9")
           .from(q(`.${s.lead}`), { opacity: 0, y: 14, duration: 0.7 }, "hero+=1.3");
       });
-      document.fonts.ready.then(play);
+      document.fonts.ready.then(() => {
+        if (!alive) return;
+        if (!preview || reduce) return play();
+        gsap.set(landing.current, { autoAlpha: 0 });
+        drawn.forEach(mark => { mark.p = 1; });
+        paint();
+        panel.hidden = false;
+        buttons[0].click();
+      });
 
       return () => {
         alive = false;
+        buttons.forEach(button => button.removeEventListener("click", replay));
+        animations.forEach(animation => animation.cancel());
         stop();
         lock(false);
       };
@@ -182,6 +230,11 @@ export default function Hero() {
       </svg>
 
       <Presenter />
+      <div ref={samples} hidden className={s.samples} role="group" aria-label="Replay character entrance">
+        <button type="button">01 Peek</button>
+        <button type="button">02 Slide</button>
+        <button type="button">03 Iris</button>
+      </div>
       <div className={s.content}>
         <div className={s.headline}>
           <h1 className={s.title}>
