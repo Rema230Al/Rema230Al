@@ -61,20 +61,20 @@ export default function Skills() {
           .fromTo(q("[data-symbol]"), { y: 0, rotation: 0, svgOrigin: "425 115" },
             { y: -104, rotation: 24, duration: 0.35, repeat: 1, yoyo: true }, 0.3);
 
-        // Both columns enter together, without pinning or waiting for another scroll step.
+        // Keep the trigger stationary while its children follow scroll progress.
+        // On phones the cards sit below the diagram and enter the viewport later.
+        const reveal = (trigger: Element, targets: Element[], x: number) => {
+          gsap.fromTo(targets,
+            { autoAlpha: 0, x, y: 36 },
+            {
+              autoAlpha: 1, x: 0, y: 0, ease: "none",
+              scrollTrigger: { trigger, start: "top 85%", end: "top 60%", scrub: true },
+            },
+          );
+        };
         const body = q(".sk-body")[0];
-        gsap.timeline({
-          defaults: { ease: "power2.out", duration: 0.45 },
-          scrollTrigger: {
-            trigger: body,
-            start: "top 97%",
-            end: "bottom 3%",
-            toggleActions: "play reverse play reverse",
-          },
-        })
-          .from(body, { autoAlpha: 0 }, 0)
-          .from(q(".sk-layer"), { y: (i) => (LAST / 2 - i) * 48 }, 0)
-          .from(q(".sk-row"), { y: 24, x: mobile ? 0 : 24 }, 0);
+        reveal(body, q(".sk-layer"), mobile ? 0 : -32);
+        reveal(mobile ? q(".sk-rows")[0] : body, q(".sk-row"), mobile ? 0 : 32);
 
         // Only the highlight follows individual rows. All skills stay readable.
         q(".sk-row").forEach((row, i) => {
