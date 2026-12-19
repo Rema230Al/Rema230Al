@@ -1,7 +1,8 @@
 "use client";
 
 import { Presenter } from "./Character";
-import { useRef } from "react";
+import SplashSamples from "./SplashSamples";
+import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
@@ -60,6 +61,8 @@ const lock = (on: boolean) => {
 };
 
 export default function Hero() {
+  const [sample, setSample] = useState({ choice: 0, run: 0 });
+  const revealHero = useRef<() => void>(() => {});
   const root = useRef<HTMLElement>(null);
   const loops = useRef<SVGSVGElement>(null);
   const landing = useRef<HTMLDivElement>(null);
@@ -205,10 +208,21 @@ export default function Hero() {
       });
       document.fonts.ready.then(() => {
         if (!alive) return;
-        if (!preview || reduce) return play();
+        const splash = Number(new URLSearchParams(location.search).get("splash"));
+        const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4;
+        if ((!showSplash && !preview) || reduce) return play();
         gsap.set(landing.current, { autoAlpha: 0 });
         drawn.forEach(mark => { mark.p = 1; });
         paint();
+        if (showSplash) {
+          revealHero.current = () => {
+            gsap.set(character, { autoAlpha: 1 });
+            enter(1);
+          };
+          gsap.set(character, { autoAlpha: 0 });
+          setSample({ choice: splash, run: 1 });
+          return;
+        }
         panel.hidden = false;
         enter(1);
       });
@@ -232,6 +246,14 @@ export default function Hero() {
       </svg>
 
       <Presenter />
+      {sample.choice > 0 && (
+        <SplashSamples run={sample.run} choice={sample.choice}
+          replay={choice => {
+            gsap.set(root.current!.querySelector(".mascot-hero"), { autoAlpha: 0 });
+            setSample({ choice, run: sample.run + 1 });
+          }}
+          finish={() => revealHero.current()} />
+      )}
       <div ref={samples} hidden className={s.samples} role="group" aria-label="Replay character entrance">
         <button type="button">01 Peek</button>
         <button type="button">02 Slide</button>

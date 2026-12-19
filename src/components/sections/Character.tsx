@@ -52,12 +52,12 @@ export function Coder() {
   );
 }
 
-export function Walker() {
+export function Walker({ prefix = "projects" }: { prefix?: string }) {
   return (
     <svg className="mascot mascot-projects" aria-hidden="true" viewBox="0 0 505 660">
       <defs>
-        <clipPath id="folder"><path d="M0 0H505V375H355L300 325L285 330L260 350L234 338L0 365Z" /></clipPath>
-        <g id="trouser" stroke="#101010" fill="white" strokeWidth="6" strokeLinejoin="round">
+        <clipPath id={prefix + "-folder"}><path d="M0 0H505V375H355L300 325L285 330L260 350L234 338L0 365Z" /></clipPath>
+        <g id={prefix + "-trouser"} stroke="#101010" fill="white" strokeWidth="6" strokeLinejoin="round">
           <path d="M-24 262L-24 319Q12 326 72 316Q98 299 46 298L17 282V262Z"/>
           <path d="M-39 -10Q-48 128 -56 277Q-4 289 57 277L38 -10Z"/>
           <path d="M-27 83L-29 226L-21 178Z" fill="#111" stroke="none"/>
@@ -66,10 +66,10 @@ export function Walker() {
       <ellipse cx="255" cy="645" rx="185" ry="8" fill="#1b1b1d" opacity=".12"/>
       <g data-stride="">
         <g transform="translate(252 318)">
-          <g data-back-leg="" transform="rotate(34)"><use href="#trouser"/></g>
-          <g data-front-leg="" transform="rotate(-34)"><use href="#trouser"/></g>
+          <g data-back-leg="" transform="rotate(34)"><use href={"#" + prefix + "-trouser"}/></g>
+          <g data-front-leg="" transform="rotate(-34)"><use href={"#" + prefix + "-trouser"}/></g>
         </g>
-        <image href="/mascot/projects.webp" width="505" height="605" clipPath="url(#folder)" />
+        <image href="/mascot/projects.webp" width="505" height="605" clipPath={"url(#" + prefix + "-folder)"} />
       </g>
     </svg>
   );
