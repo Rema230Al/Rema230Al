@@ -8,6 +8,20 @@
   color: var(--hero-bg);
 }
 
+.paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0;
+}
+
 .loops,
 .wipe,
 .sheet {

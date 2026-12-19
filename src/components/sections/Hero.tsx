@@ -255,6 +255,12 @@ export default function Hero() {
         <p className={s.lead}>{HERO.lead}</p>
       </div>
 
+      <svg aria-hidden="true" className={s.paint} viewBox="0 0 1440 900" preserveAspectRatio="none">
+        {["var(--v3-lime)", "var(--v3-bg)"].map(stroke => (
+          <path key={stroke} data-paint="" stroke={stroke} pathLength="1"
+            d="M-180 660 C250 700 1180 480 1110 246 C1040 20 595 360 860 475 S1430 130 1660 250" />
+        ))}
+      </svg>
       <div ref={landing} data-landing aria-hidden className={s.landing}>
         <svg ref={wipeSvg} className={s.wipe}>
           <path ref={line} className={s.line} />

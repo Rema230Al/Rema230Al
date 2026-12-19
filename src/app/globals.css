@@ -806,3 +806,17 @@ html.intro-lock body {
     margin-right: 0;
   }
 }
+
+/* Inset only at the moving edge. Keep the contact path and footer aligned. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#about, #skills, #projects, #contact) {
+    --edge-radius: clamp(28px, 5vw, 84px);
+    --top-round: calc(var(--edge-radius) * var(--enter, 0));
+    --bottom-round: calc(var(--edge-radius) * var(--exit, 0));
+    --side-gap: calc(1.6vw * max(var(--enter, 0), var(--exit, 0)));
+    clip-path: inset(
+      calc(0.7vw * var(--enter, 0)) var(--side-gap) calc(0.7vw * var(--exit, 0))
+      round var(--top-round) var(--top-round) var(--bottom-round) var(--bottom-round)
+    );
+  }
+}
