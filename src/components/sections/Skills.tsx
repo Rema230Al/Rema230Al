@@ -63,20 +63,18 @@ export default function Skills() {
 
         // Both columns enter together, without pinning or waiting for another scroll step.
         const body = q(".sk-body")[0];
-        const entrance = gsap.timeline({
-          defaults: { ease: "power2.out", duration: 1 },
-          scrollTrigger: { trigger: body, start: "top bottom", end: "top 84%", scrub: true },
-        });
-        entrance
-          .from(q(".sk-layer"), { y: (i) => (LAST / 2 - i) * 32 }, 0)
-          .from(q(".sk-row"), { y: 14, x: mobile ? 0 : 18 }, 0);
-
-        // Mirror the entrance when returning from Projects.
-        gsap.to(body, {
-          y: -18,
-          ease: "power2.in",
-          scrollTrigger: { trigger: body, start: "bottom 16%", end: "bottom top", scrub: true },
-        });
+        gsap.timeline({
+          defaults: { ease: "power2.out", duration: 0.45 },
+          scrollTrigger: {
+            trigger: body,
+            start: "top 97%",
+            end: "bottom 3%",
+            toggleActions: "play reverse play reverse",
+          },
+        })
+          .from(body, { autoAlpha: 0 }, 0)
+          .from(q(".sk-layer"), { y: (i) => (LAST / 2 - i) * 48 }, 0)
+          .from(q(".sk-row"), { y: 24, x: mobile ? 0 : 24 }, 0);
 
         // Only the highlight follows individual rows. All skills stay readable.
         q(".sk-row").forEach((row, i) => {
