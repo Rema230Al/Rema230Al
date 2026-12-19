@@ -80,8 +80,7 @@ export default function Hero() {
       const buttons = Array.from(panel.querySelectorAll("button"));
       const preview = new URLSearchParams(window.location.search).get("motion") === "1";
       const animations: Animation[] = [];
-      const replay = (event: MouseEvent) => {
-        const index = buttons.indexOf(event.currentTarget as HTMLButtonElement);
+      const enter = (index: number) => {
         buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
         animations.splice(0).forEach(animation => animation.cancel());
         const entrances: Keyframe[][] = [
@@ -110,6 +109,7 @@ export default function Hero() {
           { delay: 1140, duration: 950, easing: "ease-in-out" },
         ));
       };
+      const replay = (event: MouseEvent) => enter(buttons.indexOf(event.currentTarget as HTMLButtonElement));
       if (preview && !reduce) buttons.forEach(button => button.addEventListener("click", replay));
       const paths = [line.current!, ...q(`.${s.loop}`)] as SVGPathElement[];
       const drawn = paths.map(() => ({ p: reduce ? 1 : 0 }));
@@ -196,7 +196,9 @@ export default function Hero() {
           .addLabel("hero", "-=0.3")
           .to(nav, { autoAlpha: 1, duration: 0.6 }, "hero")
           .to(drawn.slice(1), { p: 1, duration: 1.8, ease: "power2.inOut", stagger: 0.15, onUpdate: paint }, "hero")
-          .from(q(".mascot-hero"), { yPercent: 35, opacity: 0, duration: 1 }, "hero+=0.35")
+          .set(character, { autoAlpha: 0 }, 0)
+          .set(character, { autoAlpha: 1 }, "hero+=0.35")
+          .call(() => enter(1), [], "hero+=0.35")
           .from(q(`.${s.title}`), { yPercent: 18, opacity: 0, duration: 1 }, "hero+=0.2")
           .from(q(`.${s.sticker}`), { scale: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.15 }, "hero+=0.9")
           .from(q(`.${s.lead}`), { opacity: 0, y: 14, duration: 0.7 }, "hero+=1.3");
@@ -208,7 +210,7 @@ export default function Hero() {
         drawn.forEach(mark => { mark.p = 1; });
         paint();
         panel.hidden = false;
-        buttons[0].click();
+        enter(1);
       });
 
       return () => {
