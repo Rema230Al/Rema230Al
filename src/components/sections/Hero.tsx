@@ -1,7 +1,7 @@
 "use client";
 
 import { Presenter } from "./Character";
-import SplashSamples from "./SplashSamples";
+import SplashSamples, { walkColors } from "./SplashSamples";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -209,7 +209,7 @@ export default function Hero() {
       document.fonts.ready.then(() => {
         if (!alive) return;
         const splash = Number(new URLSearchParams(location.search).get("splash"));
-        const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4;
+        const showSplash = Number.isInteger(splash) && splash >= 1 && splash <= 4 + walkColors.length;
         if ((!showSplash && !preview) || reduce) return play();
         gsap.set(landing.current, { autoAlpha: 0 });
         drawn.forEach(mark => { mark.p = 1; });

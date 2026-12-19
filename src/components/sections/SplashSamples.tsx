@@ -4,6 +4,7 @@ import { Walker } from "./Character";
 import s from "./SplashSamples.module.css";
 
 const labels = ["RA", "Code", "Pencil", "Walk"];
+export const walkColors = ["Cream", "Lime", "Coral", "Ink"];
 
 export default function SplashSamples({ choice, run, replay, finish }: {
   run: number;
@@ -11,15 +12,19 @@ export default function SplashSamples({ choice, run, replay, finish }: {
   replay: (choice: number) => void;
   finish: () => void;
 }) {
+  const colors = choice > labels.length;
+  const options = colors ? walkColors : labels;
+  const offset = colors ? labels.length + 1 : 1;
   return (
     <>
       <div className={s.controls} role="group" aria-label="Replay splash screen">
-        {labels.map((label, index) => (
-          <button key={label} type="button" aria-pressed={choice === index + 1}
-            onClick={() => replay(index + 1)}>{index + 1} {label}</button>
+        {options.map((label, index) => (
+          <button key={label} type="button" aria-pressed={choice === index + offset}
+            onClick={() => replay(index + offset)}>{index + 1} {label}</button>
         ))}
       </div>
       <div key={run} className={s.screen} aria-hidden="true" data-choice={choice}
+        data-color={colors ? walkColors[choice - offset] : undefined}
         onAnimationStart={event => { if (event.target === event.currentTarget) finish(); }}>
         {choice === 1 && <>
           <strong className={s.initials}>RA</strong>
@@ -41,7 +46,7 @@ export default function SplashSamples({ choice, run, replay, finish }: {
           </strong>
           <Image loading="eager" src="/mascot/about.webp" width={305} height={595} alt="" />
         </div>}
-        {choice === 4 && <>
+        {choice >= 4 && <>
           <strong className={s.word}>{BRAND.first}</strong>
           <div className={s.walk}><Walker prefix="splash" /></div>
         </>}

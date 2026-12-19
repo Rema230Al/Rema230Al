@@ -76,6 +76,12 @@
   animation: sign .85s .48s ease-in-out both;
 }
 .screen[data-choice="4"] { background: var(--v3-blue); }
+.screen[data-color] { color: var(--hero-bg); }
+.screen[data-color] .word { color: inherit; }
+.screen[data-color="Cream"] { background: var(--bg); }
+.screen[data-color="Lime"] { background: var(--v3-lime); }
+.screen[data-color="Coral"] { background: var(--v3-coral); }
+.screen[data-color="Ink"] { background: var(--v3-bg); color: var(--v3-lime); }
 .word { color: white; font-size: min(24vw, 48svh); text-transform: uppercase; padding-right: .07em; animation: rise .48s both; }
 .walk { position: absolute; inset: 15% 4%; border-bottom: 3px solid; }
 .walk > svg {
