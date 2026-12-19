@@ -42,7 +42,9 @@ export function Coder() {
       <ellipse className={s.shadow} cx="228" cy="566" rx="130" ry="12" fill="#1b1b1d" opacity=".14" />
       <g className={s.float}>
         <use href="#coder" clipPath="url(#body)" />
-        <g className={s.code}><use href="#coder" clipPath="url(#code)" /></g>
+        <g data-symbol="">
+          <g className={s.code}><use href="#coder" clipPath="url(#code)" /></g>
+        </g>
       </g>
     </svg>
   );

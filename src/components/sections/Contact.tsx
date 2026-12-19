@@ -186,15 +186,6 @@ export default function Contact() {
         const path = drawn.current!;
         const LEN = path.getTotalLength();
 
-        // for each length along the line, the lowest point reached so far: the head follows the scroll down
-        const LUT: [number, number][] = [];
-        let ymax = -1e9;
-        for (let i = 0; i <= 600; i++) {
-          const l = (i / 600) * LEN;
-          ymax = Math.max(ymax, path.getPointAtLength(l).y);
-          LUT.push([l, ymax]);
-        }
-
         // place the items on their anchors and find how far along the line each one sits
         const at = items.map((it, i) => {
           const [x, y] = L.anch[L.items[i]];
@@ -227,38 +218,39 @@ export default function Contact() {
         }
 
         path.style.strokeDasharray = `${LEN} ${LEN}`;
-        const head = { y: 0 };
+        const head = { distance: 0 };
         const draw = () => {
-          let len = 0;
-          for (const [l, y] of LUT) {
-            len = l;
-            if (y >= head.y) break;
-          }
-          if (head.y < LUT[0][1]) len = 0; // still above the start
-          len = Math.min(LEN, Math.max(0, len));
+          const len = head.distance;
           path.style.strokeDashoffset = `${LEN - len}`;
-          const p = path.getPointAtLength(Math.max(1, len));
+          const p = path.getPointAtLength(len);
           tip.current!.setAttribute("cx", String(p.x));
           tip.current!.setAttribute("cy", String(p.y));
           tip.current!.style.opacity = len > 4 && len < LEN - 4 ? "1" : "0";
-          if (!mobile) items.forEach((it, i) => it.classList.toggle("is-on", len >= at[i] - 20));
+          items.forEach((it, i) => it.classList.toggle("is-on", len >= at[i] - 20));
         };
         draw();
-        if (mobile) items.forEach((it) => ScrollTrigger.create({ trigger: it, start: "top 85%", toggleClass: "is-on" }));
 
-        // the head sits on the 62% line of the screen: 0 when the section's top reaches it, L.h at its bottom
-        gsap.to(head, {
-          y: L.h,
-          ease: "none",
-          onUpdate: draw,
+        // Each icon marks a scroll checkpoint. Follow arc length between checkpoints
+        // so upward turns and crossings still take their full share of scroll time.
+        const firstY = L.anch[0][1];
+        const lastY = L.anch[L.anch.length - 1][1];
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
           scrollTrigger: {
             trigger: section,
-            start: "top 62%",
-            end: "clamp(bottom 62%)", // reach the end even if the page stops scrolling first
-            scrub: true,
-            invalidateOnRefresh: true,
+            start: () => `top+=${section.offsetHeight * firstY / L.h} 62%`,
+            end: () => `clamp(top+=${section.offsetHeight * lastY / L.h} 62%)`,
+            scrub: 0.35,
           },
+          onUpdate: draw,
         });
+        let previousY = firstY;
+        L.items.forEach((anchor, i) => {
+          const y = L.anch[anchor][1];
+          timeline.to(head, { distance: at[i], duration: y - previousY });
+          previousY = y;
+        });
+        timeline.to(head, { distance: LEN, duration: lastY - previousY });
         return stopFit;
       });
 

@@ -59,6 +59,26 @@ export default function Skills() {
       };
 
       return byScreen((mobile) => {
+        const mascot = q(".mascot-skills")[0];
+        // Keep the flight in the free space beside the heading at every width.
+        const runway = () => Math.min(300, Math.max(0, root.current!.clientWidth * 0.74 - 600));
+        const flight = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current!,
+            start: "top 94%",
+            end: "top 0%",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+          defaults: { ease: "sine.inOut" },
+        });
+        flight
+          .fromTo(mascot, { x: () => mobile ? 18 : -runway(), yPercent: 24, rotation: -9 },
+            { x: 0, yPercent: -22, rotation: 5, duration: 0.58 }, 0)
+          .to(mascot, { xPercent: mobile ? 6 : 16, yPercent: 0, rotation: 0, duration: 0.42 })
+          .fromTo(q("[data-symbol]"), { y: 0, rotation: 0, svgOrigin: "425 115" },
+            { y: -104, rotation: 24, duration: 0.35, repeat: 1, yoyo: true }, 0.3);
+
         if (mobile) {
           q(".sk-row").forEach((row, i) =>
             gsap.from([row, ...row.querySelectorAll(".sk-pills li")], {

@@ -785,6 +785,7 @@ html.intro-lock body {
 }
 
 .mascot-skills {
+  overflow: visible;
   float: right;
   width: clamp(90px, 16vw, 192px);
   margin: 0 6vw 0 12px;
