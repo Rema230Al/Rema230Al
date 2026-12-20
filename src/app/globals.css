@@ -498,7 +498,7 @@ a:focus-visible > .link-underline::after {
   outline: 6px solid var(--v3-ink);
   outline-offset: 8px;
 }
-/* phones: a narrow stage; the line runs 20px from the left, words and a full-width box to its right */
+/* Alternate contact links along the mobile path. */
 @media (max-width: 767px) {
   .ct-stage {
     --title: calc(clamp(28px, 8vw, 40px) / var(--s));
@@ -552,10 +552,19 @@ a:focus-visible > .link-underline::after {
     left: calc(30 * var(--px));
     right: auto;
     top: calc(var(--title) * 1.05 + 14 * var(--px));
-    width: calc((100vw - 70px) / var(--s));
+    width: calc(840px - 30 * var(--px));
     font-size: 34px;
     overflow-wrap: break-word;
     rotate: -2deg;
+  }
+  .ct-item.is-left :is(.ct-lw, .ct-rw, .ct-pill) {
+    left: auto;
+    right: calc(30 * var(--px));
+    text-align: right;
+  }
+  .ct-item.is-left .ct-pill { rotate: 2deg; }
+  .ct-item.is-left:not(.is-on) :is(.ct-lw, .ct-rw) {
+    transform: translateX(40px);
   }
 }
 

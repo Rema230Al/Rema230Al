@@ -27,7 +27,7 @@ export default function Projects() {
   const head = useRef<HTMLDivElement>(null);
   const rows = useRef<Record<string, HTMLButtonElement | null>>({});
   const opening = useRef<{ id: string; top: number } | null>(null);
-  const [open, setOpen] = useState<string>(PROJECTS.items[0].id);
+  const [open, setOpen] = useState("");
   const first = useRef(true);
 
   const { contextSafe } = useGSAP(() => revealOnScroll(head.current!), { scope: head });
