@@ -63,6 +63,8 @@ export const SKILLS = {
 type Link = { label: string; href: string };
 type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
 
+export type ProjectVideo = { src: string; poster: string; width: number; height: number; label: string };
+
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
   award?: string;
@@ -75,6 +77,7 @@ export type ProjectItem = {
   github?: string;
   website?: string;
   image?: { src: string; width: number; height: number };
+  video?: ProjectVideo;
   shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
 };
 
@@ -83,6 +86,21 @@ export const PROJECTS = {
   title: "Projects",
   desc: "Some of the things I’ve built.",
   items: [
+    {
+      id: "bahr-ai",
+      category: "Website Redesign / Company Site",
+      title: "Bahr AI",
+      tags: ["Astro", "TypeScript", "JavaScript scroll motion", "CSS animations", "Arabic + English (RTL)", "Cloudflare", "Google Analytics"],
+      desc: "A full redesign of the website for Bahr AI, a software and AI company in Jeddah. The logo draws itself while the page loads, then a wave wipes into the hero. As you scroll, waves carry you between sections, cards tilt into place and the client work stacks up. The site runs in Arabic and English.",
+      website: "https://bybahr.com",
+      video: {
+        src: "/assets/bahr-demo.mp4",
+        poster: "/assets/bahr-poster.webp",
+        width: 1280,
+        height: 800,
+        label: "Screen recording of the Bahr AI website: loading animation, wave transitions and a full scroll through the homepage",
+      },
+    },
     {
       id: "tuwaiq-survey",
       role: "Programming Track Co-Leader · 2026–2027",

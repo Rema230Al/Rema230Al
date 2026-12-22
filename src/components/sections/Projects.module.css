@@ -144,7 +144,8 @@
 .shot {
   background: var(--hero-cream);
 }
-.shot img {
+.shot img,
+.shot video {
   display: block;
   width: 100%;
   height: auto;

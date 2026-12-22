@@ -9,6 +9,7 @@ import { revealOnScroll } from "@/lib/reveal";
 import { pad2 } from "@/lib/format";
 import { PROJECTS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ProjectDemo from "./ProjectDemo";
 import s from "./Projects.module.css";
 
 const TOTAL = pad2(PROJECTS.items.length);
@@ -132,6 +133,7 @@ export default function Projects() {
                           sizes="(max-width: 900px) 100vw, 60vw"
                         />
                       )}
+                      {p.video && <ProjectDemo video={p.video} active={isOpen} />}
                       {p.shots && (
                         <div className={s.collage}>
                           {p.shots.map((m) => (
