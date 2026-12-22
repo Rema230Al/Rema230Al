@@ -91,7 +91,7 @@ export const PROJECTS = {
       category: "Website Redesign / Company Site",
       title: "Bahr AI",
       tags: ["Astro", "TypeScript", "JavaScript scroll motion", "CSS animations", "Arabic + English (RTL)", "Cloudflare", "Google Analytics"],
-      desc: "I redesigned the full company website for Bahr AI, a software and AI company in Jeddah, and built it with Astro and TypeScript. My work covered the interface design, the responsive layouts, the scroll animations and page transitions, and the Arabic (RTL) and English versions across the homepage, services, products and client work pages.",
+      desc: "I redesigned the full website for Bahr AI, a software company in Jeddah, using Astro and TypeScript.",
       website: "https://bybahr.com",
       video: {
         src: "/assets/bahr-demo.mp4",
