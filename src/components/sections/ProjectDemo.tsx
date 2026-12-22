@@ -23,7 +23,6 @@ export default function ProjectDemo({ video, active }: { video: ProjectVideo; ac
       height={video.height}
       aria-label={video.label}
       preload="none"
-      controls
       muted
       loop
       playsInline

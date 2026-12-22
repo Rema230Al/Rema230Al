@@ -98,7 +98,7 @@ export const PROJECTS = {
         poster: "/assets/bahr-poster.webp",
         width: 1280,
         height: 800,
-        label: "Screen recording of the Bahr AI website: loading animation, wave transitions and a full scroll through the homepage",
+        label: "Screen recording of the Bahr AI website: loading animation, homepage scroll, stacking AI integration cards and footer",
       },
     },
     {
