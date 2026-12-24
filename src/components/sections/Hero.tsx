@@ -6,7 +6,6 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { introSeen, markIntroDone } from "@/lib/intro";
 import { scrollToTarget } from "@/lib/scroll";
-import { CUT_STAR } from "@/lib/star";
 import HeroAurora, { type AuroraClock } from "@/components/ui/HeroAurora";
 import Planet from "@/components/ui/Planet";
 import StarMarks from "@/components/ui/StarMarks";
@@ -82,7 +81,7 @@ export default function Hero() {
             ))}
           </h1>
           <svg data-star viewBox="-50 -50 100 100" aria-hidden className={s.star}>
-            <path d={CUT_STAR} />
+            <path d="M4-49C8-30 13-20 19-16C27-12 38-13 49-12C40-3 27 4 24 12C22 20 28 33 31 45C18 40 9 29 1 28C-8 28-19 39-32 43C-28 30-20 19-22 10C-25 2-39-5-48-15C-35-15-24-13-17-18C-10-23-3-36 4-49Z" />
           </svg>
           <a data-planet href="#projects" aria-label="See my projects" className={s.planet} onClick={toProjects}>
             <Planet className={s.globe} />

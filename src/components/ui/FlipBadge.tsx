@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
-import SkySigns from "./SkySigns";
 import s from "./FlipBadge.module.css";
 
+const SKY = ["saturn", "moon", "jupiter", "mars", "neptune", "eclipse"];
 const SCREENS_PER_FLIP = 0.12;
 const FLIP_SECONDS = 0.45;
 
@@ -45,7 +46,11 @@ export default function FlipBadge() {
       <span data-face className={s.face}>
         RA
       </span>
-      <SkySigns className={s.face} />
+      {SKY.map((name) => (
+        <span key={name} data-face className={s.face}>
+          <Image src={`/assets/sky/${name}.webp`} alt="" width={56} height={56} loading="eager" unoptimized className={s.body} />
+        </span>
+      ))}
     </span>
   );
 }
