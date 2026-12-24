@@ -1,17 +1,23 @@
 "use client";
 
+const SEEN_KEY = "intro-seen";
+
 let introDone = false;
 const doneListeners = new Set<() => void>();
 
-/** Called when the landing leaves, so sections can start their entrance. */
+export const introSeen = () => document.documentElement.classList.contains(SEEN_KEY);
+
 export function markIntroDone() {
   if (introDone) return;
   introDone = true;
+  document.documentElement.classList.remove("intro-lock");
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {}
   doneListeners.forEach((fn) => fn());
   doneListeners.clear();
 }
 
-/** Runs `fn` once the landing has left (immediately if it already has, or was skipped). Returns an unsubscribe. */
 export function onIntroDone(fn: () => void) {
   if (introDone) {
     fn();

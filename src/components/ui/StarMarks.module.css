@@ -1,0 +1,43 @@
+.marks {
+  position: absolute;
+  inset-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-schibsted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: #a3a39e;
+}
+.marks svg {
+  width: auto;
+  height: 12px;
+  overflow: visible;
+  fill: var(--color-ink);
+}
+.marks .line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+.reverse {
+  rotate: 180deg;
+}
+.symbols {
+  display: flex;
+  gap: clamp(20px, 8vw, 130px);
+}
+
+@media (max-width: 760px) {
+  .marks {
+    font-size: 11px;
+  }
+  .marks svg {
+    height: 7px;
+  }
+  .symbols {
+    gap: 12px;
+  }
+}

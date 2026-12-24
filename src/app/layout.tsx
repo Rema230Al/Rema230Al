@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Anybody, Inter_Tight, JetBrains_Mono, Schibsted_Grotesk, Spicy_Rice } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
 import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
 import Starfield from "@/components/ui/Starfield";
-import Landing from "@/components/ui/Landing";
 
-// runs before paint: skip the landing if it was already seen this session (add ?intro to the URL to force it)
+// runs before paint: skip the intro if it was already seen this session (add ?intro to the URL to force it)
 const INTRO_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem("intro-seen")&&location.search.indexOf("intro")<0){d.classList.add("intro-seen");d.classList.remove("intro-lock")}}catch(e){}`;
 
 const display = Inter_Tight({
@@ -26,6 +25,26 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const anybody = Anybody({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-anybody",
+  display: "swap",
+});
+
+const spicyRice = Spicy_Rice({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-spicy",
+  display: "swap",
+});
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-schibsted",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Remas Nafea Alsulami — Software Engineer",
 };
@@ -38,11 +57,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} intro-lock`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} ${spicyRice.variable} ${schibsted.variable} intro-lock`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>
-          <style>{`.landing{display:none}html.intro-lock{overflow:auto}`}</style>
+          <style>{`html.intro-lock,html.intro-lock body{overflow:auto}html.intro-lock :is([data-stage],header){visibility:visible;opacity:1}`}</style>
         </noscript>
       </head>
       <body>
@@ -69,7 +88,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </svg>
         <Starfield />
         <SmoothScroll />
-        <Landing />
         <Nav />
         <main id="main" className="relative z-10">
           {children}

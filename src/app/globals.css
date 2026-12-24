@@ -14,6 +14,7 @@
 
 :root {
   --gutter: clamp(1rem, 3.2vw, 3rem);
+  --nav-height: 84px;
   --fs-mega: clamp(3.25rem, 13vw, 15rem);
   --fs-huge: clamp(2.75rem, 9vw, 9.5rem);
   --fs-xl: clamp(2rem, 5.2vw, 5.5rem);
@@ -21,6 +22,11 @@
   --fs-md: clamp(1.05rem, 1.35vw, 1.35rem);
   --fs-label: clamp(0.625rem, 0.7vw, 0.72rem);
   color-scheme: dark;
+}
+@media (max-width: 760px) {
+  :root {
+    --nav-height: 72px;
+  }
 }
 
 html {
@@ -276,199 +282,12 @@ a:focus-visible > .link-underline::after {
   filter: url(#outline);
 }
 
-/* ---------- Landing (intro screen over the page while the entrance plays) ---------- */
 html.intro-lock,
 html.intro-lock body {
   overflow: hidden;
 }
-html.intro-seen .landing {
-  display: none;
-}
-/* sections focused after the landing (tabindex=-1) aren't controls, so no outline box around them */
 section[tabindex="-1"]:focus {
   outline: none;
-}
-
-.landing {
-  position: fixed;
-  inset: 0;
-  z-index: 55; /* over the nav, under the grain and cursor */
-  overflow: hidden;
-  background: var(--color-void);
-  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
-}
-.landing.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.landing-bar {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem var(--gutter);
-}
-@media (min-width: 768px) {
-  .landing-bar {
-    padding-block: 1.25rem;
-  }
-}
-
-.landing-center {
-  position: relative;
-  padding: 20svh var(--gutter) 0;
-  text-align: center;
-}
-.landing-greet {
-  color: rgb(245 245 240 / 0.55);
-  animation: ln-rise 0.9s var(--ease-out-expo) 0.1s backwards;
-}
-.landing-role {
-  margin-top: 2rem;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  color: rgb(245 245 240 / 0.8);
-  animation: ln-rise 1s var(--ease-out-expo) 2s backwards;
-}
-
-/*
- * The name. Inter Tight has no width axis, so the wide / condensed contrast comes from weight plus a
- * vertical scale (--sy): REMAS is heavy and squashed (reads wide), ALSULAMI is light, outlined and
- * stretched tall (reads condensed). Scaling only Y keeps each letter's layout width, so nothing overlaps.
- * font-stretch is set too, and takes over if a font with a width axis is ever used.
- */
-.landing-name {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.35em;
-  margin-top: 1.75rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 10.5vw, 11rem);
-  line-height: 0.74; /* ~cap height, so a letter's box is its glyph */
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.ln-word {
-  display: inline-block;
-}
-.ln-ch {
-  display: inline-block;
-  transform: scaleY(var(--sy));
-  transform-origin: 50% 100%;
-}
-.ln-remas {
-  --sy: 0.74;
-  font-weight: 800;
-  font-stretch: 150%;
-  letter-spacing: 0.02em;
-}
-.ln-remas .ln-ch {
-  animation: ln-stretch 1s var(--ease-out-expo) backwards;
-  animation-delay: calc(0.35s + var(--i) * 70ms);
-}
-.ln-als {
-  --sy: 1.6;
-  font-size: 0.66em;
-  font-weight: 300;
-  font-stretch: 60%;
-  letter-spacing: 0.01em;
-  color: var(--color-ink);
-  filter: url(#outline); /* see .outline-text */
-  padding-top: calc(0.74em * (var(--sy) - 1)); /* room for the tall letters */
-}
-.ln-als .ln-ch {
-  animation: ln-drop 0.8s var(--ease-out-expo) backwards;
-  animation-delay: calc(1.2s + var(--i) * 50ms);
-}
-@media (max-width: 639px) {
-  .landing-name {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.9rem;
-    font-size: 17vw;
-  }
-  .ln-als {
-    --sy: 1.65;
-    font-size: 18vw; /* fits the width; the vertical scale gives the ~30vw condensed look */
-  }
-}
-
-@keyframes ln-rise {
-  from { opacity: 0; transform: translateY(14px); }
-}
-@keyframes ln-stretch {
-  from { opacity: 0; transform: scaleX(0.5) scaleY(var(--sy)); }
-}
-@keyframes ln-drop {
-  from { opacity: 0; transform: translateY(-0.6em) scaleY(var(--sy)); }
-}
-
-/* horizon arc: the solid line is the progress bar */
-.landing-horizon {
-  position: absolute;
-  inset: auto 0 0;
-  height: 26svh;
-}
-.landing-glow {
-  position: absolute;
-  inset: auto 0 0;
-  height: 46svh;
-  background:
-    radial-gradient(50% 70% at 50% 100%, rgb(90 134 255 / 0.2), transparent 70%),
-    radial-gradient(30% 40% at 50% 85%, rgb(168 240 245 / 0.08), transparent 70%);
-  pointer-events: none;
-}
-.landing-arc {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.ln-track {
-  fill: none;
-  stroke: rgb(245 245 240 / 0.16);
-  stroke-width: 1;
-  stroke-dasharray: 2 6;
-}
-.ln-line,
-.ln-line-glow {
-  fill: none;
-  stroke-linecap: round;
-}
-.ln-line {
-  stroke-width: 1.5;
-}
-.ln-line-glow {
-  stroke-width: 7;
-  opacity: 0.28;
-  filter: blur(3px);
-}
-
-/* the arc's apex sits 100/160 of its height above the bottom */
-.landing-status {
-  position: absolute;
-  left: 50%;
-  bottom: calc(26svh * 100 / 160 + 1.75rem);
-  transform: translateX(-50%);
-  white-space: nowrap;
-  transition: opacity 0.4s ease;
-}
-.landing-status.is-hidden {
-  opacity: 0;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .landing,
-  .landing * {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 .sr-only {
