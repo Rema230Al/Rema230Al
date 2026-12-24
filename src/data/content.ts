@@ -5,7 +5,6 @@ export const NAV_LINKS = [
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
-  { label: "Beyond", id: "beyond" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -46,7 +45,7 @@ type Media = { src: string; width: number; height: number; alt: string; caption?
 
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
-  award?: string; // badge linking to Beyond the Code
+  award?: Link; // badge linking to its certificate
   role?: string; // plain line at the top of the story (no link)
   category: string;
   title: string;
@@ -67,7 +66,7 @@ export const PROJECTS = {
   items: [
     {
       id: "medixa",
-      award: "Best Project Award",
+      award: { label: "Best Project Award", href: "/assets/medixa-certificate.webp" },
       category: "Full Stack / Healthcare",
       title: "Medixa Platform",
       tags: ["HTML · CSS · JS", "Node.js", "Tesseract.js (OCR)", "MySQL", "NodeMailer", "Postman", "WebSockets"],
@@ -129,57 +128,8 @@ export const PROJECTS = {
   ] satisfies ProjectItem[],
 };
 
-export type BeyondItem = {
-  tab: string; // short name on the tab pill
-  kind: string;
-  date: string;
-  title: string;
-  text: string;
-  image: Media; // shown large; opens in the lightbox
-  link?: Link; // in-page link (filled button)
-  openLabel?: string; // outlined button that opens the image in the lightbox
-  project?: string; // id of a project row to open when following `link`
-};
-
-export const BEYOND = {
-  chapter: "Chapter-05",
-  title: "Beyond the Code",
-  items: [
-    {
-      tab: "Award",
-      kind: "Award",
-      date: "May 2026",
-      title: "Best Project Award — Medixa",
-      text: "Our team's healthcare platform, built for our web development course, received the Best Project certificate from the Department Chair.",
-      link: { label: "View project", href: "#medixa" },
-      project: "medixa",
-      openLabel: "View certificate",
-      image: { src: "/assets/medixa-certificate.webp", width: 1170, height: 843, alt: "Best Project certificate for Medixa" },
-    },
-    {
-      tab: "Leadership",
-      kind: "Leadership",
-      date: "2026–2027",
-      title: "Programming Track Co-Leader — Tuwaiq Club, UJ",
-      text: "I co-lead the Programming Track and plan its activities with the track lead, around what our members actually want to learn.",
-      link: { label: "See the survey I built", href: "#tuwaiq-survey" },
-      project: "tuwaiq-survey",
-      image: { src: "/assets/survey-programming.webp", width: 1200, height: 641, alt: "Programming Track survey screenshot" },
-    },
-    {
-      tab: "Hackathon",
-      kind: "Hackathon",
-      date: "Dec 2025",
-      title: "Finalist — Absher Tuwaiq Hackathon",
-      text: "Our team reached the final stage of the Absher Tuwaiq Hackathon.",
-      openLabel: "View badge",
-      image: { src: "/assets/hackathon.webp", width: 898, height: 1600, alt: "Absher Tuwaiq Hackathon participant badge" },
-    },
-  ] satisfies BeyondItem[],
-};
-
 export const CONTACT = {
-  chapter: "Chapter-06",
+  chapter: "Chapter-05",
   title: "Let's build something",
   desc: "Have a project, opportunity, or idea? I'd love to hear about it",
   links: [

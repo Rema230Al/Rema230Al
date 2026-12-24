@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
-import { scrollToTarget } from "@/lib/scroll";
-import { onOpenProject } from "@/lib/projects";
 import { PROJECTS } from "@/data/content";
 import type { PlanetSlug } from "@/data/planets";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -40,9 +38,6 @@ export default function Projects() {
   const first = useRef(true);
 
   useGSAP(() => revealOnScroll(head.current!), { scope: head });
-
-  // links elsewhere (Beyond the Code) can open a row
-  useEffect(() => onOpenProject(setOpen), []);
 
   // the list's height changes when a row opens or closes: re-measure the scroll triggers below it
   useEffect(() => {
@@ -135,15 +130,8 @@ export default function Projects() {
                 <div className={s.story}>
                   {p.role && <p className={s.award}>{p.role}</p>}
                   {p.award && (
-                    <a
-                      href="#beyond"
-                      className={s.award}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToTarget("#beyond", 2);
-                      }}
-                    >
-                      {p.award}
+                    <a href={p.award.href} target="_blank" rel="noopener noreferrer" className={s.award}>
+                      {p.award.label}
                     </a>
                   )}
                   <p className={s.summary}>{p.desc}</p>
