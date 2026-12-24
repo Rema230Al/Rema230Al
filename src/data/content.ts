@@ -18,11 +18,10 @@ export const MISSIONS = [
 export const ABOUT = {
   chapter: "Chapter-02",
   title: "About Me",
-  lead: "I'm a Software Engineering student at the University of Jeddah, and I build web applications from the ground up.",
-  rest: "I work across frontend and backend. The backend interests me most, and so does understanding how the parts of a system come together.",
-  study: [
-    { label: "Started", value: "2023" },
-    { label: "Graduating", value: "2027" },
+  lead: "I'm a software engineer working on both frontend and backend.",
+  roles: [
+    { title: "Software Engineering student", place: "University of Jeddah", years: "2023 – 2027" },
+    { title: "Programming Track Co-Leader", place: "Tuwaiq Club", years: "2026 – 2027" },
   ],
 };
 
