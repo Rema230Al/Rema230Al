@@ -80,7 +80,7 @@ export const PROJECTS = {
         height: 800,
         label: "Screen recording of the Bahr AI website: loading animation, homepage scroll, stacking AI integration cards and footer",
       },
-      planet: "saturn",
+      planet: "mars",
     },
     {
       id: "tuwaiq-survey",

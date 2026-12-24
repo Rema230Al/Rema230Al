@@ -1,169 +1,154 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import Image from "next/image";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { prefersReducedNow } from "@/lib/hooks";
 import { onIntroDone } from "@/lib/intro";
+import { PLANET_COLOR } from "@/lib/planets";
 import { scrollToTarget } from "@/lib/scroll";
-import { HERO } from "@/data/content";
+import { HERO, PROJECTS } from "@/data/content";
 import Aurora from "@/components/ui/Aurora";
 import s from "./Hero.module.css";
 
-const FIRST = HERO.name[0].trim().toUpperCase();
-const LAST = HERO.name[1].trim().toUpperCase();
+const TURN = Math.PI * 2;
+const FRONT = Math.PI / 2;
+const SECONDS_PER_TURN = 40;
 
-function Letters({ word }: { word: string }) {
-  return [...word].map((ch, i) => (
-    <span key={i} className={s.char} style={{ "--i": i } as CSSProperties}>
-      {ch}
-    </span>
-  ));
-}
+const MOONS = PROJECTS.items.map((p, i) => ({
+  id: p.id,
+  title: p.title,
+  src: p.image?.src ?? p.video?.poster ?? p.shots![0].src,
+  color: PLANET_COLOR[p.planet],
+  offset: FRONT - (i / PROJECTS.items.length) * TURN,
+}));
 
-/** Three tilted orbit rings with satellites. Rendered twice: far half behind the name, near half in front. */
-function Orbits({ half }: { half: "far" | "near" }) {
-  return (
-    <div className={`${s.orbitWrap} ${half === "far" ? s.orbitFar : s.orbitNear}`}>
-      <div className={s.orbitPlane}>
-        <span className={`${s.ring} ${s.ringOuter}`} />
-        <span className={`${s.ring} ${s.ringMid}`} />
-        <span className={`${s.ring} ${s.ringInner}`} />
-        <span className={`${s.arm} ${s.armOuter}`}>
-          <span className={s.sat} />
-        </span>
-        <span className={`${s.arm} ${s.armMid}`}>
-          <span className={`${s.sat} ${s.satCoral}`} />
-        </span>
-        <span className={`${s.arm} ${s.armInner}`}>
-          <span className={`${s.sat} ${s.satSmall}`} />
-        </span>
-      </div>
-    </div>
-  );
-}
+const openProject = (id: string) => (e: MouseEvent) => {
+  e.preventDefault();
+  document.querySelector<HTMLButtonElement>(`#${id} button[aria-expanded="false"]`)?.click();
+  requestAnimationFrame(() => scrollToTarget(`#${id}`, 2));
+};
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-
-/** Full-viewport hero: the name inside a set of orbits that follow the scroll and the pointer. */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const orbit = useRef({ angle: 0, speed: 1, reach: 1, scroll: 0 });
+  const [front, setFront] = useState(0);
 
-  useEffect(() => {
-    const el = root.current!;
-    const html = document.documentElement;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let p = 0;
-    let mx = 0;
-    let my = 0;
-    let tx = 0;
-    let ty = 0;
-    let raf = 0;
+  const { contextSafe } = useGSAP(
+    () => {
+      const o = orbit.current;
+      const moons = gsap.utils.toArray<HTMLElement>("[data-moon]");
+      const place = () => {
+        const depths = MOONS.map(({ offset }) => Math.sin(o.angle + offset));
+        moons.forEach((moon, i) => {
+          moon.style.setProperty("--x", (Math.cos(o.angle + MOONS[i].offset) * o.reach * (1 + o.scroll)).toFixed(4));
+          moon.style.setProperty("--y", (depths[i] * o.reach).toFixed(4));
+          moon.style.setProperty("--depth", ((depths[i] + 1) / 2).toFixed(4));
+          moon.style.zIndex = depths[i] > 0 ? "3" : "1";
+        });
+        setFront(depths.indexOf(Math.max(...depths)));
+      };
+      const reduce = prefersReducedNow();
+      gsap.ticker.add(place);
+      if (reduce) return () => gsap.ticker.remove(place);
 
-    const sync = () => {
-      const r = el.getBoundingClientRect();
-      p = clamp01(-r.top / Math.max(1, r.height));
-      if (!reduce) {
-        mx += (tx - mx) * 0.08;
-        my += (ty - my) * 0.08;
-        el.style.setProperty("--p", p.toFixed(4));
-        el.style.setProperty("--mx", mx.toFixed(4));
-        el.style.setProperty("--my", my.toFixed(4));
-      }
-      html.style.setProperty("--starfield", (0.75 + 0.25 * p).toFixed(3));
-    };
-    const loop = () => {
-      sync();
-      raf = requestAnimationFrame(loop);
-    };
+      const turn = (_time: number, delta: number) => {
+        o.angle += (delta / 1000 / SECONDS_PER_TURN) * TURN * o.speed;
+      };
+      gsap.ticker.add(turn);
 
-    // run only while the hero is on screen; pause its CSS loops too
-    const io = new IntersectionObserver(([e]) => {
-      el.toggleAttribute("data-paused", !e.isIntersecting);
-      cancelAnimationFrame(raf);
-      if (e.isIntersecting) raf = requestAnimationFrame(loop);
-      else sync();
-    });
-    io.observe(el);
+      gsap.to(o, {
+        scroll: 0.9,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+      });
 
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      tx = (e.clientX / window.innerWidth) * 2 - 1;
-      ty = (e.clientY / window.innerHeight) * 2 - 1;
-    };
-    if (!reduce) window.addEventListener("pointermove", onPointer, { passive: true });
+      const entrance = gsap
+        .timeline({ paused: true })
+        .from("[data-letter]", { yPercent: 110, duration: 1.2, stagger: 0.04, ease: "expo.out" })
+        .fromTo(o, { reach: 0 }, { reach: 1, duration: 1.8, ease: "expo.out" }, 0.5)
+        .from("[data-foot]", { opacity: 0, y: 16, duration: 0.9, stagger: 0.1, ease: "power3.out" }, 0.9);
+      const off = onIntroDone(() => entrance.play());
 
-    // the entrance starts when the landing leaves
-    const off = onIntroDone(() => el.setAttribute("data-in", ""));
+      return () => {
+        off();
+        gsap.ticker.remove(turn);
+        gsap.ticker.remove(place);
+      };
+    },
+    { scope: root },
+  );
 
-    return () => {
-      off();
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onPointer);
-      html.style.removeProperty("--starfield");
-    };
-  }, []);
+  const hold = contextSafe(() => gsap.to(orbit.current, { speed: 0, duration: 0.4, overwrite: "auto" }));
+  const release = contextSafe(() => gsap.to(orbit.current, { speed: 1, duration: 0.8, overwrite: "auto" }));
+  const bringToFront = contextSafe((i: number) => {
+    const o = orbit.current;
+    const away = gsap.utils.wrap(-Math.PI, Math.PI, FRONT - MOONS[i].offset - o.angle);
+    gsap.to(o, { speed: 0, angle: o.angle + away, duration: prefersReducedNow() ? 0 : 0.9, ease: "power3.out", overwrite: "auto" });
+  });
 
   return (
     <section ref={root} id="hero" aria-labelledby="hero-title" className={s.hero}>
-      {/* deep sky: nebula light */}
-      <div className={s.sky} aria-hidden>
-        <span className={`${s.nebula} ${s.nebulaA}`} />
-        <span className={`${s.nebula} ${s.nebulaB}`} />
-        <span className={`${s.nebula} ${s.nebulaC}`} />
-        <span className={`${s.nebula} ${s.nebulaD}`} />
-      </div>
-
       <Aurora horizon={0.12} className="inset-0 h-full" />
 
-      {/* far half of the orbits passes behind the name */}
-      <div className={s.stage} aria-hidden>
-        <Orbits half="far" />
-      </div>
-
-      <div className={s.content}>
-
+      <div className={s.system}>
         <h1 id="hero-title" className={s.name}>
-          <span className="sr-only">{`${HERO.name[0].trim()} ${HERO.name[1].trim()}`}</span>
-          <span className={s.first} aria-hidden>
-            <Letters word={FIRST} />
-          </span>
-          <span className={s.last} aria-hidden>
-            <span className={`${s.lastBody} ${s.lastOutline}`}>
-              <Letters word={LAST} />
+          <span className="sr-only">{HERO.name.join("")}</span>
+          {HERO.name.map((word) => (
+            <span key={word} aria-hidden className={s.word}>
+              {[...word.trim()].map((letter, i) => (
+                <span key={i} data-letter className={s.letter}>
+                  {letter}
+                </span>
+              ))}
             </span>
-            <span className={`${s.lastBody} ${s.lastSweep}`}>
-              <Letters word={LAST} />
-            </span>
-          </span>
+          ))}
         </h1>
 
-        <p className={s.role}>{HERO.role}</p>
-
-        <figure className={s.quote}>
-          <blockquote>
-            <p>{HERO.desc}</p>
-          </blockquote>
-        </figure>
-
+        {MOONS.map((moon) => (
+          <a
+            key={moon.id}
+            href={`#${moon.id}`}
+            data-moon
+            aria-hidden
+            tabIndex={-1}
+            className={s.moon}
+            style={{ "--pc": moon.color } as CSSProperties}
+            onClick={openProject(moon.id)}
+            onPointerEnter={hold}
+            onPointerLeave={release}
+          >
+            <Image src={moon.src} alt="" fill sizes="(max-width: 700px) 40vw, 20vw" loading="eager" />
+          </a>
+        ))}
       </div>
 
-      {/* near half of the orbits passes in front of the name */}
-      <div className={`${s.stage} ${s.stageFront}`} aria-hidden>
-        <Orbits half="near" />
+      <div className={s.foot}>
+        <p data-foot className={s.role}>
+          {HERO.role}
+        </p>
+        <p data-foot className={s.quote}>
+          {HERO.desc}
+        </p>
+        <ul data-foot aria-label="Projects" className={s.index}>
+          {MOONS.map((moon, i) => (
+            <li key={moon.id}>
+              <a
+                href={`#${moon.id}`}
+                data-front={i === front || undefined}
+                style={{ "--pc": moon.color } as CSSProperties}
+                onClick={openProject(moon.id)}
+                onPointerEnter={() => bringToFront(i)}
+                onPointerLeave={release}
+                onFocus={() => bringToFront(i)}
+                onBlur={release}
+              >
+                {moon.title}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      {/* horizon limb rising into About */}
-      <div className={s.limb} aria-hidden />
-      <a
-        className={s.next}
-        href="#about"
-        onClick={(e) => {
-          e.preventDefault();
-          scrollToTarget("#about", 2);
-        }}
-      >
-        <span className={s.nextTrack} aria-hidden />
-        About me
-      </a>
     </section>
   );
 }

@@ -4,18 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
-import { PROJECTS, type PlanetSlug } from "@/data/content";
+import { PLANET_COLOR } from "@/lib/planets";
+import { PROJECTS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectDemo from "./ProjectDemo";
 import s from "./Projects.module.css";
-
-// each project's planet colour (the site's planet colours, as in Contact), by its planet in content.ts
-const PLANET_COLOR: Partial<Record<PlanetSlug, string>> = {
-  neptune: "#5a86ff",
-  mars: "#ff9f7a",
-  saturn: "#f5e3bb",
-  earth: "#a8f0f5",
-};
 
 /** The name as words, so long names can wrap between words on small screens. */
 function Name({ title }: { title: string }) {
@@ -71,7 +64,7 @@ export default function Projects() {
               id={p.id}
               className={s.item}
               data-open={isOpen || undefined}
-              style={{ "--pc": PLANET_COLOR[p.planet] ?? "#a8f0f5", "--em": em } as CSSProperties}
+              style={{ "--pc": PLANET_COLOR[p.planet], "--em": em } as CSSProperties}
             >
               <span aria-hidden className={s.travel} />
               <h3 className={s.rowHeading}>

@@ -86,13 +86,7 @@ export default function Starfield() {
     };
   }, []);
 
-  // --starfield is set by the hero, which keeps its stars slightly dimmer
   return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-0"
-      style={{ opacity: "var(--starfield, 1)" }}
-    />
+    <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0" />
   );
 }
