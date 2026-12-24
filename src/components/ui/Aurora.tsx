@@ -56,7 +56,7 @@ void main(){
 }`;
 
 /** An aurora that crosses the sky above a planet's horizon, leaves it dark, then returns later in another shape. */
-export default function Aurora({ horizon, className }: { horizon: number; className: string }) {
+export default function Aurora({ horizon, className, arrive = false }: { horizon: number; className: string; arrive?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -88,10 +88,10 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
     const uBend = uniform("uBend");
     gl.uniform1f(uniform("uHorizon"), horizon);
 
-    const paint = (seconds: number, pass: number) => {
-      gl.uniform1f(uTime, seconds);
+    const paint = (time: number, seconds: number) => {
+      gl.uniform1f(uTime, time);
       gl.uniform1f(uSeed, Math.floor(seconds / CYCLE) * 4.7);
-      gl.uniform1f(uPass, pass);
+      gl.uniform1f(uPass, Math.min(1, (seconds % CYCLE) / PASS));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -102,19 +102,35 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uBend, (w * w) / (2 * Math.max(w, 800) * h));
-      if (reduce) paint(PASS / 2, 0.5);
+      if (reduce) paint(PASS / 2, PASS / 2);
+    };
+
+    const scrolled = () => {
+      const { scrollHeight, clientHeight } = document.documentElement;
+      const left = scrollHeight - clientHeight - window.scrollY;
+      return 1 - left / (scrollHeight - window.scrollY - canvas.getBoundingClientRect().top);
     };
 
     let raf = 0;
-    let start = 0;
     let last = 0;
+    let time = 0;
+    let seconds = arrive ? 0 : -DELAY;
+    let arrived = !arrive;
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
       if (now - last < 32) return;
+      const step = last && (now - last) / 1000;
       last = now;
-      start ||= now + DELAY * 1000;
-      const seconds = Math.max(0, (now - start) / 1000);
-      paint(seconds, Math.min(1, (seconds % CYCLE) / PASS));
+      time += step;
+      seconds += step;
+      if (!arrived) {
+        const middle = PASS / 2;
+        const progress = scrolled();
+        seconds += Math.max(0, progress * middle - seconds) * Math.min(1, step * 4);
+        seconds = Math.min(seconds, middle);
+        arrived = progress > 0.98 && seconds > middle * 0.95;
+      }
+      paint(time, Math.max(0, seconds));
     };
 
     const size = new ResizeObserver(resize);
@@ -123,8 +139,13 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       ([entry]) => {
         cancelAnimationFrame(raf);
         if (entry.isIntersecting) raf = requestAnimationFrame(draw);
+        else if (arrive) {
+          last = 0;
+          seconds = 0;
+          arrived = false;
+        }
       },
-      { threshold: 0.35 },
+      { threshold: arrive ? 0 : 0.35 },
     );
     const off = reduce ? undefined : onIntroDone(() => view.observe(canvas));
 
@@ -134,7 +155,7 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       view.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [horizon]);
+  }, [horizon, arrive]);
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute w-full ${className}`} />;
 }
