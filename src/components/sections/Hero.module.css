@@ -59,50 +59,6 @@
   pointer-events: none;
   transform: translate3d(calc(var(--mx) * -10px), calc(var(--p) * 22vh), 0);
 }
-.nebula {
-  position: absolute;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  animation:
-    fadeIn 2.2s ease-out backwards,
-    nebulaDrift var(--drift-dur, 40s) ease-in-out infinite alternate;
-}
-.nebulaA {
-  --drift-dur: 46s;
-  width: 75vmax;
-  height: 60vmax;
-  left: -6%;
-  top: -34%;
-  background: radial-gradient(closest-side, rgb(90 134 255 / 0.26), rgb(90 134 255 / 0) 72%);
-}
-.nebulaB {
-  --drift-dur: 58s;
-  width: 62vmax;
-  height: 48vmax;
-  left: -30%;
-  top: 38%;
-  background: radial-gradient(closest-side, rgb(255 159 122 / 0.13), rgb(255 159 122 / 0) 70%);
-  animation-delay: 0s, -12s;
-}
-.nebulaC {
-  --drift-dur: 52s;
-  width: 46vmax;
-  height: 38vmax;
-  right: -20%;
-  top: -6%;
-  background: radial-gradient(closest-side, rgb(168 240 245 / 0.11), rgb(168 240 245 / 0) 70%);
-  animation-delay: 0.3s, -20s;
-}
-.nebulaD {
-  --drift-dur: 64s;
-  width: 42vmax;
-  height: 30vmax;
-  right: 2%;
-  bottom: -8%;
-  background: radial-gradient(closest-side, rgb(245 227 187 / 0.1), rgb(245 227 187 / 0) 70%);
-  animation-delay: 0.5s, -30s;
-}
-
 /* drifting objects: outer = parallax by depth, inner = float loop */
 .drift {
   position: absolute;
@@ -598,9 +554,6 @@
 @keyframes float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -14px; }
-}
-@keyframes nebulaDrift {
-  to { translate: 4vw -3vh; scale: 1.12; }
 }
 @keyframes orbitOpen {
   from { opacity: 0; scale: 0.82; }

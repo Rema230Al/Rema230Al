@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
 import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
+import Aurora from "@/components/ui/Aurora";
 import Starfield from "@/components/ui/Starfield";
 import Space from "@/components/three/Space";
 import Landing from "@/components/ui/Landing";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020204",
+  themeColor: "#04141b",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <feComposite in2="ring" operator="in" />
           </filter>
         </svg>
+        <Aurora />
         <Starfield />
         <Space />
         <SmoothScroll />

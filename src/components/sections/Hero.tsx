@@ -84,7 +84,7 @@ export default function Hero() {
         el.style.setProperty("--mx", mx.toFixed(4));
         el.style.setProperty("--my", my.toFixed(4));
       }
-      html.style.setProperty("--starfield", clamp01(p * 2.5).toFixed(3)); // no star field behind the hero
+      html.style.setProperty("--starfield", (0.75 + 0.25 * p).toFixed(3));
 
       const f = spot.getBoundingClientRect();
       const w = window.innerWidth;
@@ -135,12 +135,8 @@ export default function Hero() {
 
   return (
     <section ref={root} id="hero" aria-labelledby="hero-title" className={s.hero}>
-      {/* deep sky: nebula light and a few small objects at different depths */}
+      {/* a few small objects at different depths */}
       <div className={s.sky} aria-hidden>
-        <span className={`${s.nebula} ${s.nebulaA}`} />
-        <span className={`${s.nebula} ${s.nebulaB}`} />
-        <span className={`${s.nebula} ${s.nebulaC}`} />
-        <span className={`${s.nebula} ${s.nebulaD}`} />
         <span className={`${s.drift} ${s.driftLens}`} style={{ "--depth": 0.6 } as CSSProperties}>
           <span className={s.lens} />
         </span>

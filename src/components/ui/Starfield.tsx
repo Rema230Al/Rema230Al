@@ -53,7 +53,7 @@ export default function Starfield() {
           if (s.x < -2) s.x = w + 2;
         }
         const twinkle = reduce ? 1 : 0.65 + 0.35 * Math.sin(time * s.tw + s.ph);
-        ctx.globalAlpha = Math.min(1, s.a * twinkle * 0.55);
+        ctx.globalAlpha = Math.min(1, s.a * twinkle * 0.95);
         const r = s.r;
         if (r < 0.9) {
           ctx.fillRect(s.x - r, s.y - r, r * 2, r * 2); // tiny stars: a square is indistinguishable and far cheaper
@@ -87,7 +87,7 @@ export default function Starfield() {
     };
   }, []);
 
-  // --starfield is set by the hero, which keeps its own sky star-free and lets the stars in as it scrolls away
+  // --starfield is set by the hero, which keeps its stars slightly dimmer
   return (
     <canvas
       ref={ref}

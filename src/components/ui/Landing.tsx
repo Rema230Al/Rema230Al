@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { getLenis } from "@/lib/scroll";
 import { markIntroDone, subscribeLoad } from "@/lib/intro";
 import { HERO } from "@/data/content";
+import Aurora from "@/components/ui/Aurora";
+import Starfield from "@/components/ui/Starfield";
 
 const REVEAL_MS = 2600; // the name reveal always plays out before the landing leaves
 const GIVE_UP_MS = 12000; // slow network / no WebGL: let the visitor in anyway
@@ -139,7 +141,8 @@ export default function Landing() {
       role="region"
       aria-label="Intro"
     >
-      <div aria-hidden className="landing-glow" />
+      <Aurora />
+      <Starfield />
 
       <div className="landing-bar">
         <span aria-hidden className="font-display text-[15px] font-semibold tracking-[0.32em]">

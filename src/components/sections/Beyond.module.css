@@ -56,7 +56,7 @@
 }
 /* keeps a light planet colour visible on the filled (light) pill */
 .tab[aria-selected="true"] .dot {
-  box-shadow: 0 0 0 1.5px rgb(2 2 4 / 0.55), 0 0 8px color-mix(in srgb, var(--c) 70%, transparent);
+  box-shadow: 0 0 0 1.5px rgb(from var(--color-void) r g b / 0.55), 0 0 8px color-mix(in srgb, var(--c) 70%, transparent);
 }
 .tabDate {
   font-weight: 400;
@@ -196,7 +196,7 @@
   max-width: 100%;
   max-height: min(58svh, 520px);
   border-radius: 14px;
-  background: #05070f;
+  background: var(--color-void);
 }
 
 @keyframes textIn {
