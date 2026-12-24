@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { pad2 } from "@/lib/format";
@@ -10,10 +10,10 @@ import { SKILL_ICONS } from "@/data/skillIcons";
 export type Star = { x: number; y: number; side: "left" | "right" };
 export type Shape = { stars: Star[]; edges: [number, number][] };
 
-type Props = { index: number; title: string; items: string[]; shape: Shape; tint: string };
+type Props = { index: number; title: string; items: string[]; shape: Shape };
 
 /** One constellation: lines draw star to star on scroll while each skill circle lights up in turn. */
-export default function Constellation({ index, title, items, shape, tint }: Props) {
+export default function Constellation({ index, title, items, shape }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -39,7 +39,7 @@ export default function Constellation({ index, title, items, shape, tint }: Prop
   );
 
   return (
-    <div ref={root} style={{ "--tint": tint } as CSSProperties}>
+    <div ref={root}>
       <p className="label">
         Const. {pad2(index + 1)} · {title}
       </p>
@@ -56,7 +56,7 @@ export default function Constellation({ index, title, items, shape, tint }: Prop
               x2={shape.stars[b].x}
               y2={shape.stars[b].y}
               pathLength={1}
-              stroke="rgb(245 245 240 / 0.28)"
+              stroke="rgb(255 206 145 / 0.65)"
               strokeWidth={0.25}
             />
           ))}
