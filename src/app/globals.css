@@ -316,7 +316,7 @@ a:focus-visible > .link-underline::after {
   filter: url(#outline);
 }
 
-/* ---------- Landing (intro screen over the page while the 3D Earth loads) ---------- */
+/* ---------- Landing (intro screen over the page while the entrance plays) ---------- */
 html.intro-lock,
 html.intro-lock body {
   overflow: hidden;

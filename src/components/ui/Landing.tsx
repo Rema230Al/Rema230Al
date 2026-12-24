@@ -2,13 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { getLenis } from "@/lib/scroll";
-import { markIntroDone, subscribeLoad } from "@/lib/intro";
+import { markIntroDone } from "@/lib/intro";
 import { HERO } from "@/data/content";
 import Aurora from "@/components/ui/Aurora";
 import Starfield from "@/components/ui/Starfield";
 
 const REVEAL_MS = 2600; // the name reveal always plays out before the landing leaves
-const GIVE_UP_MS = 12000; // slow network / no WebGL: let the visitor in anyway
 const HOLD_MS = 450; // a beat with the arc fully lit before fading
 const LEAVE_MS = 900;
 const SEEN_KEY = "intro-seen";
@@ -24,10 +23,7 @@ const letters = (word: string, cls: string) =>
 
 type Phase = "intro" | "ready" | "leaving" | "gone";
 
-/**
- * Intro screen shown over the page while the hero's 3D Earth loads underneath.
- * The hero (and the canvas) mount straight away; this only covers them.
- */
+/** Intro screen: the name reveal plays over the page while the arc fills. */
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
   const clip = useRef<SVGRectElement>(null);
@@ -60,45 +56,25 @@ export default function Landing() {
     };
   }, [open]);
 
-  // progress: ease the shown value toward the loader's real value; leave once loaded and revealed
+  // the arc fills over the name reveal, then the landing leaves
   useEffect(() => {
     if (phase !== "intro") return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
-    const minMs = reduce ? 0 : REVEAL_MS;
-    let target = 0;
-    let failed = false;
-    let shown = 0;
     let lastSr = -1;
     let raf = 0;
 
-    const unsub = subscribeLoad((l) => {
-      target = l.progress;
-      failed = l.error;
-    });
-
     const tick = (now: number) => {
-      shown = reduce ? target : shown + (target - shown) * 0.08;
-      if (target - shown < 0.3) shown = target;
-      const n = Math.round(shown);
+      const shown = reduce ? 100 : Math.min(100, Math.max(0, ((now - start) / REVEAL_MS) * 100));
       clip.current?.setAttribute("width", String((shown / 100) * 1040));
-      if (pct.current) pct.current.textContent = String(n);
-      const step = Math.floor(n / 25) * 25; // screen readers hear 0/25/50/75/100, not every frame
+      if (pct.current) pct.current.textContent = String(Math.round(shown));
+      const step = Math.floor(shown / 25) * 25; // screen readers hear 0/25/50/75/100, not every frame
       if (step !== lastSr) setSrPct((lastSr = step));
-
-      const elapsed = now - start;
-      const loaded = shown >= 100;
-      if ((loaded && elapsed >= minMs) || ((failed || elapsed >= GIVE_UP_MS) && elapsed >= minMs)) {
-        setPhase("ready");
-        return;
-      }
-      raf = requestAnimationFrame(tick);
+      if (shown >= 100) setPhase("ready");
+      else raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      unsub();
-    };
+    return () => cancelAnimationFrame(raf);
   }, [phase]);
 
   const leave = useCallback(() => {
@@ -192,9 +168,9 @@ export default function Landing() {
             <span ref={pct} className="text-ink/85">
               0
             </span>
-            % loading the 3D Earth
+            % loading
           </span>
-          <span className="sr-only">{phase === "intro" ? `${srPct}% loading the 3D Earth` : "Ready"}</span>
+          <span className="sr-only">{phase === "intro" ? `${srPct}% loading` : "Ready"}</span>
         </div>
 
       </div>

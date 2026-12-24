@@ -4,8 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
-import { PROJECTS } from "@/data/content";
-import type { PlanetSlug } from "@/data/planets";
+import { PROJECTS, type PlanetSlug } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
 import s from "./Projects.module.css";
 

@@ -1,4 +1,4 @@
-import type { PlanetSlug } from "./planets";
+export type PlanetSlug = "earth" | "neptune" | "mars" | "saturn";
 
 export const NAV_LINKS = [
   { label: "Home", id: "hero" },
@@ -13,7 +13,6 @@ export const HERO = {
   name: ["Remas ", "Alsulami"],
   role: "Full-Stack Software Engineer",
   desc: "The important thing is not to stop questioning.",
-  cta: { label: "Explore my work", href: "https://github.com/Rema230Al?tab=repositories" },
 };
 
 export const ABOUT = {

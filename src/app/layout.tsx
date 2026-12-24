@@ -7,7 +7,6 @@ import Cursor from "@/components/ui/Cursor";
 import Grain from "@/components/ui/Grain";
 import Aurora from "@/components/ui/Aurora";
 import Starfield from "@/components/ui/Starfield";
-import Space from "@/components/three/Space";
 import Landing from "@/components/ui/Landing";
 
 // runs before paint: skip the landing if it was already seen this session (add ?intro to the URL to force it)
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </svg>
         <Aurora />
         <Starfield />
-        <Space />
         <SmoothScroll />
         <Landing />
         <Nav />

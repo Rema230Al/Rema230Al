@@ -1,10 +1,9 @@
 /* =====================================================================
-   Hero — adapted from components/_reference/CosmicHero, with the site's colours and fonts,
-   and the shared 3D Earth as the focal object instead of the CSS eclipse.
+   Hero — adapted from components/_reference/CosmicHero, with the site's colours and fonts.
    Driven by three custom properties set in Hero.tsx every frame:
      --p   scroll progress through the hero (0 → 1)
      --mx  / --my  eased mouse position (-1 → 1)
-   The section is transparent: the Earth renders in the fixed canvas behind <main>.
+   The section is transparent: the aurora renders in the fixed canvas behind <main>.
 
    Inter Tight has no width axis, so wide / condensed type comes from weight plus a vertical
    scale (--sy) on each letter: REMAS is heavy and squashed (reads wide), ALSULAMI light, outlined
@@ -12,18 +11,16 @@
    ===================================================================== */
 
 .hero {
-  /* the site's planet colours (Contact) + Earth's atmosphere */
+  /* the site's planet colours (Contact) */
   --mars: #ff9f7a;
   --neptune: #5a86ff;
   --ice: #a8f0f5;
   --saturn: #f5e3bb;
-  --earth: #4f93ff;
   --ink: var(--color-ink);
   --ink-dim: rgb(245 245 240 / 0.72);
 
   --nav-offset: clamp(5rem, 11vh, 7rem);
-  --eclipse: clamp(12rem, 27vw, 30rem); /* the Earth's diameter */
-  --orbit-size: calc(var(--eclipse) * 2.7);
+  --orbit-size: calc(clamp(12rem, 27vw, 30rem) * 2.7);
   --orbit-x: calc(74deg - var(--p) * 22deg + var(--my) * 3deg);
   --orbit-tilt: calc(-13deg + var(--mx) * 2.5deg);
   --limb-h: clamp(3.5rem, 11vh, 8rem);
@@ -122,7 +119,7 @@
   animation: float 21s ease-in-out infinite, spin 60s linear infinite;
 }
 
-/* ---------- focal stage: Earth placeholder + orbits ---------- */
+/* ---------- orbits ---------- */
 .stage {
   position: absolute;
   left: 60%;
@@ -138,15 +135,6 @@
   z-index: 3;
 }
 
-/* invisible: the 3D Earth is drawn on this box (see Hero.tsx) */
-.focal {
-  position: absolute;
-  width: var(--eclipse);
-  aspect-ratio: 1;
-  left: calc(var(--eclipse) / -2);
-  top: calc(var(--eclipse) / -2);
-}
-
 .orbitWrap {
   position: absolute;
   width: var(--orbit-size);
@@ -156,12 +144,9 @@
   perspective: 1800px;
   transform: rotate(var(--orbit-tilt));
 }
-/* far half = top half of the tilted plane, near half = bottom. The Earth is in the canvas behind
-   all of this, so the far half also gets a hole where the planet is: it passes behind it. */
+/* far half = top half of the tilted plane, near half = bottom */
 .orbitFar {
   clip-path: inset(0 0 50% 0);
-  -webkit-mask: radial-gradient(circle, transparent calc(var(--eclipse) * 0.53), #000 calc(var(--eclipse) * 0.53 + 1px));
-  mask: radial-gradient(circle, transparent calc(var(--eclipse) * 0.53), #000 calc(var(--eclipse) * 0.53 + 1px));
 }
 .orbitNear {
   clip-path: inset(50% 0 0 0);
@@ -310,7 +295,7 @@
   transform: translateX(calc(var(--p) * -14vw));
 }
 .first .char {
-  /* letters cool progressively toward the Earth, as if lit by it */
+  /* letters cool progressively across the word */
   color: color-mix(in oklab, var(--ink), var(--ice) calc(var(--i) * 11%));
   animation: stretchIn 1.5s calc(0.75s + var(--i) * 0.07s) cubic-bezier(0.16, 0.8, 0.12, 1) backwards;
 }
@@ -383,86 +368,6 @@
   font-style: italic;
   font-weight: 300;
   line-height: 1.55;
-}
-
-/* CTA: a docking ring */
-.cta {
-  --size: clamp(7.75rem, 10vw, 9.25rem);
-  grid-column: 3;
-  grid-row: 6;
-  justify-self: end;
-  align-self: end;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--size);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  text-align: center;
-  isolation: isolate;
-  animation: rise 1s 2s var(--ease) backwards;
-  transition: transform 0.5s var(--ease);
-}
-.cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  border: 1px solid rgb(245 245 240 / 0.35);
-  background: radial-gradient(circle at 50% 120%, rgb(90 134 255 / 0.4), rgb(90 134 255 / 0.06) 60%, transparent 75%);
-  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
-}
-.ctaOrbit {
-  position: absolute;
-  inset: -1px;
-  border-radius: 50%;
-  animation: spin 14s linear infinite;
-}
-.ctaOrbit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0 55%, var(--ice) 80%, var(--neptune) 92%, transparent);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
-  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px) 100%, transparent calc(100% + 0.5px));
-}
-.ctaSat {
-  position: absolute;
-  top: -4px;
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 12px 3px rgb(168 240 245 / 0.8);
-  transform: rotate(-38deg);
-  transform-origin: 4px calc(var(--size) / 2 + 4px);
-}
-.ctaLabel {
-  max-width: 9ch;
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
-  font-weight: 600;
-  line-height: 1.12;
-}
-.cta:hover {
-  transform: scale(1.05);
-}
-.cta:hover::before,
-.cta:focus-visible::before {
-  border-color: rgb(168 240 245 / 0.7);
-  background: radial-gradient(circle at 50% 50%, rgb(90 134 255 / 0.45), rgb(90 134 255 / 0.18) 60%, rgb(168 240 245 / 0.06) 75%);
-  box-shadow: 0 0 40px -4px rgb(90 134 255 / 0.7);
-}
-.cta:hover .ctaOrbit {
-  animation-duration: 3.5s;
-}
-.cta:focus-visible {
-  outline: 2px solid var(--ice);
-  outline-offset: 6px;
-  border-radius: 50%;
 }
 
 /* ---------- horizon limb → About ---------- */
@@ -580,7 +485,7 @@
 /* ---------- tablet ---------- */
 @media (max-width: 1024px) {
   .hero {
-    --eclipse: clamp(13rem, 40vw, 24rem);
+    --orbit-size: calc(clamp(13rem, 40vw, 24rem) * 2.7);
   }
   .stage {
     left: 62%;
@@ -609,17 +514,12 @@
     grid-column: 1;
     grid-row: 7;
   }
-  .cta {
-    grid-column: 2;
-    grid-row: 7;
-  }
 }
 
 /* ---------- phone ---------- */
 @media (max-width: 640px) {
   .hero {
-    --eclipse: 58vw;
-    --orbit-size: calc(var(--eclipse) * 2.3);
+    --orbit-size: 133vw;
     --limb-h: 5.75rem;
   }
   .stage {
@@ -628,13 +528,12 @@
   }
   .content {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr auto auto;
+    grid-template-rows: 1fr auto auto auto auto 1fr auto;
   }
   .first,
   .last,
   .role,
-  .quote,
-  .cta {
+  .quote {
     grid-column: 1 / -1;
   }
   .first {
@@ -650,12 +549,6 @@
   }
   .quote {
     grid-row: 7;
-    margin-bottom: 1.5rem;
-  }
-  .cta {
-    --size: 7.25rem;
-    grid-row: 8;
-    justify-self: start;
   }
   .next {
     bottom: 0.4rem;

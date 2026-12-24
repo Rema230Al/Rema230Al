@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { stage, trackNear } from "@/lib/stage";
 import { onIntroDone } from "@/lib/intro";
 import { scrollToTarget } from "@/lib/scroll";
 import { HERO } from "@/data/content";
@@ -42,31 +40,15 @@ function Orbits({ half }: { half: "far" | "near" }) {
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (a: number, b: number, v: number) => {
-  const t = clamp01((v - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
-/**
- * Full-viewport hero. The focal object is the shared 3D Earth (SpaceCanvas): an invisible DOM
- * placeholder (.focal) sits where the reference's eclipse was, and every frame the Earth is placed
- * on it, so it follows the same scroll parallax, scale and pointer tilt as the orbit rings.
- */
+/** Full-viewport hero: the name inside a set of orbits that follow the scroll and the pointer. */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const focal = useRef<HTMLDivElement>(null);
-
-  // keeps the Earth mounted (its textures load) while the hero is within a screen of the viewport
-  useGSAP(() => trackNear("earth", root.current!), { scope: root });
 
   useEffect(() => {
     const el = root.current!;
-    const spot = focal.current!;
     const html = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const earth = stage.earth;
-    // a sliver of opacity under the landing makes the GPU upload the textures before the reveal
-    const fade = { intro: 0 };
     let p = 0;
     let mx = 0;
     let my = 0;
@@ -85,15 +67,6 @@ export default function Hero() {
         el.style.setProperty("--my", my.toFixed(4));
       }
       html.style.setProperty("--starfield", (0.75 + 0.25 * p).toFixed(3));
-
-      const f = spot.getBoundingClientRect();
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      earth.x = ((f.left + f.width / 2) / w) * 2 - 1;
-      earth.y = -(((f.top + f.height / 2) / h) * 2 - 1);
-      earth.size = f.width / h;
-      earth.opacity = (0.02 + 0.98 * fade.intro) * (1 - smooth(0.5, 0.92, p));
-      earth.spin = 1.5 * p;
     };
     const loop = () => {
       sync();
@@ -117,19 +90,14 @@ export default function Hero() {
     if (!reduce) window.addEventListener("pointermove", onPointer, { passive: true });
 
     // the entrance starts when the landing leaves
-    const off = onIntroDone(() => {
-      el.setAttribute("data-in", "");
-      gsap.to(fade, { intro: 1, duration: reduce ? 0 : 1.8, delay: reduce ? 0 : 0.15, ease: "power2.out" });
-    });
+    const off = onIntroDone(() => el.setAttribute("data-in", ""));
 
     return () => {
       off();
       io.disconnect();
       cancelAnimationFrame(raf);
-      gsap.killTweensOf(fade);
       window.removeEventListener("pointermove", onPointer);
       html.style.removeProperty("--starfield");
-      earth.opacity = 0;
     };
   }, []);
 
@@ -150,10 +118,9 @@ export default function Hero() {
         </span>
       </div>
 
-      {/* focal stage: far half of the orbits + the Earth's placeholder */}
+      {/* far half of the orbits passes behind the name */}
       <div className={s.stage} aria-hidden>
         <Orbits half="far" />
-        <div ref={focal} className={s.focal} />
       </div>
 
       <div className={s.content}>
@@ -181,18 +148,6 @@ export default function Hero() {
           </blockquote>
         </figure>
 
-        <a
-          className={s.cta}
-          href={HERO.cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Explore my work on GitHub, opens in new tab"
-        >
-          <span className={s.ctaOrbit} aria-hidden>
-            <span className={s.ctaSat} />
-          </span>
-          <span className={s.ctaLabel}>{HERO.cta.label}</span>
-        </a>
       </div>
 
       {/* near half of the orbits passes in front of the name */}
