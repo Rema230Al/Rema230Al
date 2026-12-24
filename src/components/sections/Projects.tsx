@@ -6,6 +6,7 @@ import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
 import { PROJECTS, type PlanetSlug } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ProjectDemo from "./ProjectDemo";
 import s from "./Projects.module.css";
 
 // each project's planet colour (the site's planet colours, as in Contact), by its planet in content.ts
@@ -29,7 +30,7 @@ function Name({ title }: { title: string }) {
 
 /**
  * Editorial index: one project per row with its name set huge. One project is open at a time;
- * its row unfolds into an exhibit (screenshot in a planetary-atmosphere frame + the story).
+ * its row unfolds into an exhibit (screenshot + the story).
  */
 export default function Projects() {
   const head = useRef<HTMLDivElement>(null);
@@ -113,6 +114,7 @@ export default function Projects() {
                         sizes="(max-width: 900px) 100vw, 50vw"
                       />
                     )}
+                    {p.video && <ProjectDemo video={p.video} />}
                     {p.shots && (
                       // several screenshots overlapped, like the device mockups of the other projects
                       <div className={s.collage}>

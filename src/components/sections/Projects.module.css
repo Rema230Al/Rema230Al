@@ -253,50 +253,20 @@
   display: none;
 }
 
-/* screenshot frame: a planetary atmosphere, a thin border blending the planet colours, slowly turning */
 .frame {
-  position: relative;
-  isolation: isolate;
   grid-column: 1 / 7;
   grid-row: 1;
   /* inset from the left edge like the rest of the content (no bleed), rounded all round */
   margin-left: clamp(0rem, 2vw, 2rem);
-  padding: 2px;
-  border-radius: 16px;
-  background: conic-gradient(
-    from var(--pj-a),
-    #ff9f7a,
-    #5a86ff 25%,
-    #a8f0f5 50%,
-    #f5e3bb 75%,
-    #ff9f7a
-  );
-  box-shadow:
-    0 0 28px -6px rgb(90 134 255 / 0.45),
-    0 0 50px -14px rgb(255 159 122 / 0.35),
-    0 0 70px -20px rgb(168 240 245 / 0.3);
-  animation: atmosphere 20s linear infinite;
-}
-/* the project's own glow under its screenshot */
-.frame::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 8%;
-  right: 8%;
-  bottom: -14%;
-  height: 45%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 55%, transparent), transparent);
-  filter: blur(24px);
-  pointer-events: none;
 }
 .shot {
   overflow: hidden;
+  border: 1px solid rgb(245 245 240 / 0.12);
   border-radius: 14px;
   background: #05070f;
 }
-.shot img {
+.shot img,
+.shot video {
   display: block;
   width: 100%;
   height: auto;
@@ -428,9 +398,6 @@
 /* ---------- keyframes ---------- */
 @keyframes unfold {
   from { opacity: 0; translate: 0 -0.75rem; }
-}
-@keyframes atmosphere {
-  to { --pj-a: 360deg; }
 }
 @keyframes travel {
   from { left: 0; opacity: 0; }

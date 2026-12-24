@@ -42,6 +42,8 @@ export const SKILLS = {
 type Link = { label: string; href: string };
 type Media = { src: string; width: number; height: number; alt: string; caption?: string; link?: Link };
 
+export type ProjectVideo = { src: string; poster: string; width: number; height: number; label: string };
+
 export type ProjectItem = {
   id: string; // anchor, e.g. #medixa
   award?: Link; // badge linking to its certificate
@@ -55,6 +57,7 @@ export type ProjectItem = {
   website?: string;
   image?: { src: string; width: number; height: number };
   shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
+  video?: ProjectVideo;
   planet: PlanetSlug;
 };
 
@@ -63,6 +66,50 @@ export const PROJECTS = {
   title: "Projects",
   desc: "Some of the things I’ve built.",
   items: [
+    {
+      id: "bahr-ai",
+      category: "Website Redesign / Company Site",
+      title: "Bahr AI",
+      tags: ["Astro", "TypeScript", "JavaScript scroll motion", "CSS animations", "Arabic + English (RTL)", "Cloudflare", "Google Analytics"],
+      desc: "A company website for Bahr AI, a software company in Jeddah. Visitors can explore its services, products and client work in Arabic or English, and get in touch to discuss a project. I redesigned the full site.",
+      website: "https://bybahr.com",
+      video: {
+        src: "/assets/bahr-demo.mp4",
+        poster: "/assets/bahr-poster.webp",
+        width: 1280,
+        height: 800,
+        label: "Screen recording of the Bahr AI website: loading animation, homepage scroll, stacking AI integration cards and footer",
+      },
+      planet: "saturn",
+    },
+    {
+      id: "tuwaiq-survey",
+      role: "Programming Track Co-Leader · 2026–2027",
+      category: "Leadership / Tuwaiq Club, UJ",
+      title: "Tuwaiq Survey",
+      tags: [],
+      stats: ["29/29 responded", "2 tracks"],
+      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
+      shots: [
+        {
+          src: "/assets/survey-programming.webp",
+          width: 1200,
+          height: 641,
+          alt: "Programming Track survey screenshot",
+          caption: "Programming Track",
+          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
+        },
+        {
+          src: "/assets/survey-3d.webp",
+          width: 1200,
+          height: 637,
+          alt: "3D Printing Track survey screenshot",
+          caption: "3D Printing Track",
+          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
+        },
+      ],
+      planet: "earth",
+    },
     {
       id: "medixa",
       award: { label: "Best Project Award", href: "/assets/medixa-certificate.webp" },
@@ -95,34 +142,6 @@ export const PROJECTS = {
       github: "https://github.com/Rema230Al/Atelier",
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
       planet: "saturn",
-    },
-    {
-      id: "tuwaiq-survey",
-      role: "Programming Track Co-Leader · 2026–2027",
-      category: "Leadership / Tuwaiq Club, UJ",
-      title: "Tuwaiq Survey",
-      tags: [],
-      stats: ["29/29 responded", "2 tracks"],
-      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
-      shots: [
-        {
-          src: "/assets/survey-programming.webp",
-          width: 1200,
-          height: 641,
-          alt: "Programming Track survey screenshot",
-          caption: "Programming Track",
-          link: { label: "Programming survey", href: "https://6c643436.tuwaiq-init.pages.dev/" },
-        },
-        {
-          src: "/assets/survey-3d.webp",
-          width: 1200,
-          height: 637,
-          alt: "3D Printing Track survey screenshot",
-          caption: "3D Printing Track",
-          link: { label: "3D Printing survey", href: "https://preview.tuwaiq-3d-track.pages.dev/" },
-        },
-      ],
-      planet: "earth",
     },
   ] satisfies ProjectItem[],
 };

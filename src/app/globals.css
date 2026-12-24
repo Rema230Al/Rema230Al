@@ -303,13 +303,6 @@ a:focus-visible > .link-underline::after {
   50% { opacity: 1; }
 }
 
-/* Projects: the screenshot frame's atmosphere gradient turns by animating this angle */
-@property --pj-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 /* ---------- Outlined display type ----------
    Inter Tight is a variable font whose glyphs have overlapping contours (the A's crossbar), so
    -webkit-text-stroke draws lines inside letters. Instead the text is filled and an SVG filter
