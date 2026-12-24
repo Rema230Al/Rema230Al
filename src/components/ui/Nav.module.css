@@ -1,6 +1,6 @@
 .header {
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
-  --coral: #ff9f7a;
+  --pill: #d2d2ce;
   --paper-ink: #0b0b0d;
   font-family: var(--font-display);
   font-size: 16px;
@@ -52,13 +52,13 @@
   transition: color 0.2s, background-color 0.2s;
 }
 .links a:hover {
-  color: var(--coral);
+  color: #ff9f7a;
 }
 .links a:last-child,
 .menu {
   padding: 10px 20px;
   border-radius: 22px;
-  background: var(--coral);
+  background: var(--pill);
   color: var(--paper-ink);
 }
 .links a:last-child:hover {
