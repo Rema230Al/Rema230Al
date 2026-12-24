@@ -24,9 +24,8 @@
 }
 
 .lockup {
-  --width: min(56vw, (100svh - 330px) / 0.334);
-  --first: calc(var(--width) * 0.67 / 4.235);
-  --last: calc(var(--width) / 4.29);
+  --width: min(56vw, (100svh - 330px) / 0.3);
+  --size: calc(var(--width) / 6.073);
   --gap: calc(var(--width) * 0.06);
   --side: calc(var(--width) * 0.235);
   position: relative;
@@ -41,33 +40,24 @@
 }
 .line {
   display: block;
-}
-.line:nth-of-type(2) {
-  --cap: 0.675;
-  --drop: 0.06em;
   font-family: var(--font-anybody);
-  font-size: var(--first);
+  font-size: var(--size);
   font-stretch: 110%;
   font-weight: 900;
 }
-.line:nth-of-type(3) {
-  --cap: 0.715;
-  --drop: 0.0275em;
+.line + .line {
   margin-top: var(--gap);
-  font-family: var(--font-spicy);
-  font-size: var(--last);
-  font-weight: 400;
 }
 .word {
   display: block;
   width: max-content;
-  height: calc(var(--cap) * 1em);
-  line-height: var(--cap);
+  height: 0.675em;
+  line-height: 0.675;
   clip-path: inset(-60% -12% -12%);
 }
 .letter {
   position: relative;
-  top: var(--drop);
+  top: 0.06em;
   display: inline-block;
 }
 
@@ -75,7 +65,7 @@
   --star: max(24px, var(--width) * 0.066);
   position: absolute;
   left: calc(var(--width) + var(--star) * 0.08);
-  top: calc(var(--first) * 0.675 + var(--gap) + var(--last) * 0.715 - var(--star) * 0.95);
+  top: calc(var(--size) * 1.35 + var(--gap) - var(--star) * 0.95);
   width: var(--star);
   height: var(--star);
   overflow: visible;
@@ -84,7 +74,7 @@
 .planet {
   position: absolute;
   z-index: -1;
-  top: calc(var(--first) * 0.3375 - var(--side) * 0.54);
+  top: calc(var(--size) * 0.3375 - var(--side) * 0.54);
   right: calc(var(--side) * 0.06);
   width: var(--side);
   height: var(--side);
@@ -102,13 +92,12 @@
 
 @media (max-width: 760px) {
   .lockup {
-    --width: min(70vw, (100svh - 330px) / 1.25);
-    --first: calc(var(--width) / 4.235);
+    --width: min(76vw, (100svh - 330px) / 1.2);
     --side: calc(var(--width) * 0.72);
     padding-bottom: calc(var(--side) * 1.2);
   }
   .planet {
-    top: calc(var(--first) * 0.675 + var(--gap) + var(--last) * 0.715 + var(--side) * 0.14);
+    top: calc(var(--size) * 1.35 + var(--gap) + var(--side) * 0.14);
     right: calc((var(--width) - var(--side)) / 2);
   }
 }

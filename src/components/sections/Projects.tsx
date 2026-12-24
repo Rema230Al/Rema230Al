@@ -27,7 +27,7 @@ function Name({ title }: { title: string }) {
  */
 export default function Projects() {
   const head = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<string>(PROJECTS.items[0].id);
+  const [open, setOpen] = useState("");
   const first = useRef(true);
 
   useGSAP(() => revealOnScroll(head.current!), { scope: head });

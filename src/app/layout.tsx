@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Inter_Tight, JetBrains_Mono, Schibsted_Grotesk, Spicy_Rice } from "next/font/google";
+import { Anybody, Inter_Tight, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
@@ -32,13 +32,6 @@ const anybody = Anybody({
   display: "swap",
 });
 
-const spicyRice = Spicy_Rice({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-spicy",
-  display: "swap",
-});
-
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-schibsted",
@@ -57,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} ${spicyRice.variable} ${schibsted.variable} intro-lock`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} ${schibsted.variable} intro-lock`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>

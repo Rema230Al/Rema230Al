@@ -7,7 +7,8 @@ import { onIntroDone } from "@/lib/intro";
 import { createShader } from "@/lib/shader";
 
 const PASS = 9;
-const CYCLE = 18;
+const CYCLE = 7.5;
+const START = 2.4;
 
 const FRAGMENT = `${AURORA_GLSL}
 uniform float uSeed, uPass, uHorizon;
@@ -39,7 +40,7 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
     const paint = (time: number, seconds: number) => {
       shader.set("uTime", time);
       shader.set("uSeed", Math.floor(seconds / CYCLE) * 4.7);
-      shader.set("uPass", Math.min(1, (seconds % CYCLE) / PASS));
+      shader.set("uPass", (seconds % CYCLE) / PASS);
       shader.draw();
     };
 
@@ -51,17 +52,10 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       if (reduce) paint(PASS / 2, PASS / 2);
     };
 
-    const scrolled = () => {
-      const { scrollHeight, clientHeight } = document.documentElement;
-      const left = scrollHeight - clientHeight - window.scrollY;
-      return 1 - left / (scrollHeight - window.scrollY - canvas.getBoundingClientRect().top);
-    };
-
     let raf = 0;
     let last = 0;
     let time = 0;
-    let seconds = 0;
-    let arrived = false;
+    let seconds = START;
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
       if (now - last < 32) return;
@@ -69,13 +63,6 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       last = now;
       time += step;
       seconds += step;
-      if (!arrived) {
-        const middle = PASS / 2;
-        const progress = scrolled();
-        seconds += Math.max(0, progress * middle - seconds) * Math.min(1, step * 4);
-        seconds = Math.min(seconds, middle);
-        arrived = progress > 0.98 && seconds > middle * 0.95;
-      }
       paint(time, seconds);
     };
 
@@ -86,8 +73,7 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
       if (entry.isIntersecting) raf = requestAnimationFrame(draw);
       else {
         last = 0;
-        seconds = 0;
-        arrived = false;
+        seconds = START;
       }
     });
     const off = reduce ? undefined : onIntroDone(() => view.observe(canvas));
@@ -100,5 +86,5 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
     };
   }, [horizon]);
 
-  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute w-full ${className}`} />;
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none w-full ${className}`} />;
 }
