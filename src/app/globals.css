@@ -138,44 +138,9 @@ a:focus-visible > .link-underline::after {
   100% { transform: translate(0, 0); }
 }
 
-/* ---------- About: "Rosewood ring grid" ----------
-   Rings radiate from the top-right corner. The first layer fades the hero's dark horizon into the
-   rosewood so there's no hard band where the sections meet; the second does the same into Skills. */
-.about-bg {
-  background-color: #2b1a1f;
-  background-image:
-    linear-gradient(to bottom, var(--color-void), rgb(43 26 31 / 0) min(22svh, 180px)),
-    linear-gradient(to top, var(--color-void), rgb(43 26 31 / 0) min(18svh, 140px)),
-    radial-gradient(60% 60% at 100% 0%, rgba(210, 130, 145, 0.24), transparent 70%),
-    repeating-radial-gradient(circle at 100% 0%, transparent 0 63px, rgba(255, 220, 228, 0.08) 63px 64px),
-    repeating-conic-gradient(from 180deg at 100% 0%, rgba(255, 220, 228, 0.06) 0deg 0.25deg, transparent 0.25deg 7.5deg);
-}
-/* the mono labels' grey (#8a8a8a) drops below 4.5:1 on rosewood and over the aurora */
-.about-bg .label,
+/* the mono labels' grey (#8a8a8a) drops below 4.5:1 over the aurora */
 .ch-info .label {
   color: rgb(245 245 240 / 0.72);
-}
-
-/* About timeline: a dot travels between the first and last year (--tl-dist is measured in About.tsx) */
-.tl-track {
-  width: 1px;
-  height: var(--tl-dist, 0px);
-  background: linear-gradient(to bottom, rgb(255 220 228 / 0.45), rgb(255 220 228 / 0.2), rgb(255 220 228 / 0.45));
-}
-.tl-pulse {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 10px 3px rgb(255 220 228 / 0.75), 0 0 24px 6px rgb(210 130 145 / 0.45);
-  animation: tl-travel 4s ease-in-out infinite alternate;
-}
-@keyframes tl-travel {
-  to { translate: 0 var(--tl-dist, 0px); }
 }
 
 /* ---------- Skills star chart ---------- */
@@ -524,9 +489,6 @@ section[tabindex="-1"]:focus {
   }
   .skill-orb {
     transition: none;
-  }
-  .tl-pulse {
-    display: none;
   }
   .signal i {
     animation: none;

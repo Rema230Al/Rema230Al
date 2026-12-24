@@ -18,10 +18,11 @@ export const HERO = {
 export const ABOUT = {
   chapter: "Chapter-02",
   title: "About Me",
-  desc: "I'm a Software Engineering student at the University of Jeddah, graduating in 2027. I enjoy building web applications from the ground up, working across both frontend and backend.Through projects involving OCR, real-time communication, and database-driven systems, I've gained hands-on experience turning ideas into working applications. I'm especially interested in backend development and understanding how different parts of a system come together",
-  timeline: [
-    { label: "Started My Study", year: "2023", subtitle: "Software Engineering" },
-    { label: "Expected Graduation", year: "2027", subtitle: "Bachelor’s Degree — Class of 2027" },
+  lead: "I'm a Software Engineering student at the University of Jeddah, and I build web applications from the ground up.",
+  rest: "I work across frontend and backend. The backend interests me most, and so does understanding how the parts of a system come together.",
+  study: [
+    { label: "Started", value: "2023" },
+    { label: "Graduating", value: "2027" },
   ],
 };
 

@@ -1,58 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@/lib/gsap";
+import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
 import { ABOUT } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
-  const list = useRef<HTMLOListElement>(null);
-  useGSAP(() => revealOnScroll(root.current!), { scope: root });
-
-  // the timeline dot travels from the first year down to the end of the line: measure that distance
-  // (from the first dot, ~6px below the first item's top, to the list's bottom; it changes with width)
-  useEffect(() => {
-    const ol = list.current!;
-    const measure = () => {
-      const first = ol.querySelector<HTMLLIElement>(":scope > li")!;
-      const dist = ol.clientHeight - first.offsetTop - 6;
-      ol.style.setProperty("--tl-dist", `${dist}px`);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(ol);
-    return () => ro.disconnect();
-  }, []);
+  useGSAP(
+    () => {
+      if (!prefersReducedNow()) revealOnScroll(root.current!);
+    },
+    { scope: root },
+  );
 
   return (
     <section
       ref={root}
       id="about"
       aria-label="About me section"
-      className="about-bg relative grid gap-16 px-[var(--gutter)] py-[16svh] md:grid-cols-12"
+      className="grid gap-x-8 gap-y-14 px-[var(--gutter)] py-[20svh] md:grid-cols-12"
     >
-      <div className="md:col-span-6">
-        <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} desc={ABOUT.desc} />
+      <div className="md:col-span-4">
+        <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} />
       </div>
-
-      <ol ref={list} aria-label="Study timeline" className="relative space-y-14 border-l border-line pl-8 md:col-span-5 md:col-start-8 md:self-center md:pl-12">
-        {ABOUT.timeline.map((t, i) => (
-          <li key={t.year} className="rv-fade relative">
-            {i === 0 && (
-              // lit line from the first year to the end of the timeline, with a dot travelling up and down it
-              <span aria-hidden className="tl-track absolute -left-[calc(2rem+1px)] top-[calc(0.25rem+2px)] md:-left-[calc(3rem+1px)]">
-                <span className="tl-pulse" />
-              </span>
-            )}
-            <span aria-hidden className="absolute -left-[calc(2rem+3px)] top-1 z-[1] h-[5px] w-[5px] rounded-full bg-ink md:-left-[calc(3rem+3px)]" />
-            <p className="label">{t.label}</p>
-            <p className="display mt-3 text-[length:var(--fs-huge)]">{t.year}</p>
-            <p className="mt-4 font-light text-ink/70">{t.subtitle}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="md:col-span-8">
+        <p className="rv-fade text-[length:var(--fs-lg)] leading-[1.2] tracking-[-0.03em]">
+          {ABOUT.lead} <span className="text-ink/55">{ABOUT.rest}</span>
+        </p>
+        <dl className="rv-fade mt-20 grid grid-cols-2 gap-x-8 border-t border-ink/20 pt-5">
+          {ABOUT.study.map(({ label, value }) => (
+            <div key={label} className="flex flex-wrap gap-x-3">
+              <dt className="text-ink/55">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

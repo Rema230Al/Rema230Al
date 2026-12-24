@@ -1,5 +1,5 @@
 import Hero from "@/components/sections/Hero";
-import AboutSamples from "@/components/about/AboutSamples";
+import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AboutSamples />
+      <About />
       <Skills />
       <Projects />
       {/* clips Contact's planet horizon, which can sink into the footer and below the page bottom */}
