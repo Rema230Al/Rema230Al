@@ -12,10 +12,10 @@ import Constellation, { type Shape } from "./Constellation";
 const SHAPES: Shape[] = [
   {
     stars: [
-      { x: 10, y: 18, side: "right" },
-      { x: 42, y: 40, side: "right" },
-      { x: 16, y: 72, side: "right" },
-      { x: 72, y: 82, side: "left" },
+      { x: 10, y: 18 },
+      { x: 42, y: 40 },
+      { x: 16, y: 72 },
+      { x: 72, y: 82 },
     ],
     edges: [
       [0, 1],
@@ -25,13 +25,13 @@ const SHAPES: Shape[] = [
   },
   {
     stars: [
-      { x: 6, y: 8, side: "right" },
-      { x: 30, y: 26, side: "right" },
-      { x: 10, y: 48, side: "right" },
-      { x: 56, y: 50, side: "right" },
-      { x: 92, y: 14, side: "left" },
-      { x: 86, y: 76, side: "left" },
-      { x: 34, y: 92, side: "right" },
+      { x: 6, y: 8 },
+      { x: 30, y: 26 },
+      { x: 10, y: 48 },
+      { x: 56, y: 50 },
+      { x: 92, y: 14 },
+      { x: 86, y: 76 },
+      { x: 34, y: 92 },
     ],
     edges: [
       [0, 1],
@@ -44,11 +44,11 @@ const SHAPES: Shape[] = [
   },
   {
     stars: [
-      { x: 8, y: 26, side: "right" },
-      { x: 26, y: 62, side: "right" },
-      { x: 50, y: 36, side: "right" },
-      { x: 66, y: 74, side: "right" },
-      { x: 92, y: 8, side: "left" },
+      { x: 8, y: 26 },
+      { x: 26, y: 62 },
+      { x: 50, y: 36 },
+      { x: 66, y: 74 },
+      { x: 92, y: 8 },
     ],
     edges: [
       [0, 1],
