@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { onIntroDone } from "@/lib/intro";
 import { scrollToTarget } from "@/lib/scroll";
 import { HERO } from "@/data/content";
+import Aurora from "@/components/ui/Aurora";
 import s from "./Hero.module.css";
 
 const FIRST = HERO.name[0].trim().toUpperCase();
@@ -103,20 +104,15 @@ export default function Hero() {
 
   return (
     <section ref={root} id="hero" aria-labelledby="hero-title" className={s.hero}>
-      {/* a few small objects at different depths */}
+      {/* deep sky: nebula light */}
       <div className={s.sky} aria-hidden>
-        <span className={`${s.drift} ${s.driftLens}`} style={{ "--depth": 0.6 } as CSSProperties}>
-          <span className={s.lens} />
-        </span>
-        <span className={`${s.drift} ${s.driftMoon}`} style={{ "--depth": 1.4 } as CSSProperties}>
-          <span className={s.moonRing} />
-        </span>
-        <span className={`${s.drift} ${s.driftSolid}`} style={{ "--depth": 1 } as CSSProperties}>
-          <svg className={s.solid} viewBox="0 0 100 100" fill="none">
-            <path d="M50 4 L92 50 L50 96 L8 50 Z M50 4 L62 50 L50 96 L38 50 Z M8 50 H92" />
-          </svg>
-        </span>
+        <span className={`${s.nebula} ${s.nebulaA}`} />
+        <span className={`${s.nebula} ${s.nebulaB}`} />
+        <span className={`${s.nebula} ${s.nebulaC}`} />
+        <span className={`${s.nebula} ${s.nebulaD}`} />
       </div>
+
+      <Aurora horizon={0.12} className="inset-0 h-full" />
 
       {/* far half of the orbits passes behind the name */}
       <div className={s.stage} aria-hidden>

@@ -50,6 +50,7 @@ export default function Projects() {
 
   return (
     <section id="projects" aria-label="Projects section" className={s.projects}>
+      <div aria-hidden className={s.nebula} />
       <svg aria-hidden className={s.orbit} viewBox="0 0 1000 600" preserveAspectRatio="none">
         <ellipse cx="500" cy="300" rx="590" ry="170" transform="rotate(-14 500 300)" vectorEffect="non-scaling-stroke" />
       </svg>

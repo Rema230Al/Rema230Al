@@ -6,6 +6,7 @@ import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
 import { pad2 } from "@/lib/format";
 import { CONTACT } from "@/data/content";
+import Aurora from "@/components/ui/Aurora";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 // Planet colour per channel, in CONTACT.links order
@@ -59,6 +60,7 @@ export default function Contact() {
       aria-label="Contact section"
       className="relative px-[var(--gutter)] pb-[36svh] pt-[16svh]"
     >
+      <Aurora horizon={0.26} className="bottom-0 left-0 h-svh" />
       <div aria-hidden className="horizon-rise pointer-events-none absolute inset-0">
         <div className="horizon" />
       </div>

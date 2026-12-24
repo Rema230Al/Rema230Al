@@ -3,7 +3,7 @@
    Driven by three custom properties set in Hero.tsx every frame:
      --p   scroll progress through the hero (0 → 1)
      --mx  / --my  eased mouse position (-1 → 1)
-   The section is transparent: the aurora renders in the fixed canvas behind <main>.
+   The section is transparent: the star field shows through.
 
    Inter Tight has no width axis, so wide / condensed type comes from weight plus a vertical
    scale (--sy) on each letter: REMAS is heavy and squashed (reads wide), ALSULAMI light, outlined
@@ -56,67 +56,48 @@
   pointer-events: none;
   transform: translate3d(calc(var(--mx) * -10px), calc(var(--p) * 22vh), 0);
 }
-/* drifting objects: outer = parallax by depth, inner = float loop */
-.drift {
+.nebula {
   position: absolute;
-  transform: translate3d(
-    calc(var(--mx) * var(--depth) * 18px),
-    calc(var(--my) * var(--depth) * 12px + var(--p) * var(--depth) * -26vh),
-    0
-  );
-  animation: fadeIn 1.6s 1.6s ease-out backwards;
-}
-.drift > * {
-  display: block;
-  animation: float var(--float-dur, 14s) ease-in-out infinite;
-}
-.driftLens {
-  left: 30%;
-  bottom: 18%;
-  --float-dur: 17s;
-}
-.lens {
-  width: clamp(3.5rem, 6vw, 6rem);
-  aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 70% 30%, rgb(168 240 245 / 0.5), rgb(90 134 255 / 0.16) 45%, transparent 70%);
-  box-shadow: inset -1px 1px 0 rgb(245 245 240 / 0.35);
-  transform: rotate(-20deg) scaleY(0.55);
+  mix-blend-mode: screen;
+  animation:
+    fadeIn 2.2s ease-out backwards,
+    nebulaDrift var(--drift-dur, 40s) ease-in-out infinite alternate;
 }
-.driftMoon {
-  right: 9%;
-  top: 19%;
-  --float-dur: 11s;
+.nebulaA {
+  --drift-dur: 46s;
+  width: 75vmax;
+  height: 60vmax;
+  left: -6%;
+  top: -34%;
+  background: radial-gradient(closest-side, rgb(90 134 255 / 0.26), rgb(90 134 255 / 0) 72%);
 }
-.moonRing {
-  position: relative;
-  width: clamp(2.2rem, 3.4vw, 3.4rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgb(245 245 240 / 0.35);
+.nebulaB {
+  --drift-dur: 58s;
+  width: 62vmax;
+  height: 48vmax;
+  left: -30%;
+  top: 38%;
+  background: radial-gradient(closest-side, rgb(255 159 122 / 0.13), rgb(255 159 122 / 0) 70%);
+  animation-delay: 0s, -12s;
 }
-.moonRing::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  top: -4px;
-  left: 60%;
-  border-radius: 50%;
-  background: var(--mars);
-  box-shadow: 0 0 12px 2px rgb(255 159 122 / 0.7);
+.nebulaC {
+  --drift-dur: 52s;
+  width: 46vmax;
+  height: 38vmax;
+  right: -20%;
+  top: -6%;
+  background: radial-gradient(closest-side, rgb(168 240 245 / 0.11), rgb(168 240 245 / 0) 70%);
+  animation-delay: 0.3s, -20s;
 }
-.driftSolid {
-  left: 44%;
-  bottom: 27%;
-  --float-dur: 21s;
-}
-.solid {
-  width: clamp(1.8rem, 2.6vw, 2.6rem);
-  stroke: rgb(245 245 240 / 0.4);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  animation: float 21s ease-in-out infinite, spin 60s linear infinite;
+.nebulaD {
+  --drift-dur: 64s;
+  width: 42vmax;
+  height: 30vmax;
+  right: 2%;
+  bottom: -8%;
+  background: radial-gradient(closest-side, rgb(245 227 187 / 0.1), rgb(245 227 187 / 0) 70%);
+  animation-delay: 0.5s, -30s;
 }
 
 /* ---------- orbits ---------- */
@@ -456,9 +437,8 @@
   from { transform: rotateZ(0deg) rotateX(calc(-1 * var(--orbit-x))); }
   to { transform: rotateZ(-360deg) rotateX(calc(-1 * var(--orbit-x))); }
 }
-@keyframes float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -14px; }
+@keyframes nebulaDrift {
+  to { translate: 4vw -3vh; scale: 1.12; }
 }
 @keyframes orbitOpen {
   from { opacity: 0; scale: 0.82; }
@@ -557,13 +537,6 @@
   }
   .nextTrack {
     height: 1.4rem;
-  }
-  .driftSolid,
-  .driftLens {
-    display: none;
-  }
-  .driftMoon {
-    top: 14%;
   }
 }
 
