@@ -38,11 +38,11 @@ export default function Constellation({ index, title, items, shape }: Props) {
   );
 
   return (
-    <div ref={root} className="min-w-0">
+    <div ref={root} className="flex h-full min-w-0 flex-col">
       <p className="label">
         Const. {pad2(index + 1)} · {title}
       </p>
-      <div className="relative mt-8 w-full aspect-square min-h-[420px]">
+      <div className="relative mt-8 w-full aspect-square min-h-[420px] lg:aspect-auto lg:min-h-0 lg:flex-1">
         {/* inset by half a circle, so every circle stays inside the chart */}
         <div className="skill-chart absolute">
           <svg

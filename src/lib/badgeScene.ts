@@ -12,7 +12,7 @@ const CLIP_Y = 1.93;
 const STRAP_HALF = 0.125;
 const STRAP_ROWS = 48;
 const MOBILE_TOP = 116;
-const MOBILE_TEXT = 460;
+const MOBILE_TEXT = 414;
 const SETTLED = 60;
 const SUN = new THREE.Vector3(-3.6, 4.6, 8);
 

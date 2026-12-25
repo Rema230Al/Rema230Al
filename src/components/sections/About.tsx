@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, type ScrollTrigger } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import type { BadgeMotion } from "@/lib/badgeScene";
 import { ABOUT } from "@/data/content";
@@ -9,21 +9,9 @@ import Badge from "@/components/ui/Badge";
 import s from "./About.module.css";
 
 const ENTRY = 1.6;
-const HOLD = 1;
-const STRIDE = HOLD + 1;
-const STORY = (ABOUT.steps.length - 1) * STRIDE + HOLD;
+const STORY = ABOUT.steps.length - 1;
 const LENGTH = ENTRY + STORY + ENTRY;
-
-const snapToStep = (progress: number, self?: ScrollTrigger) => {
-  const time = progress * LENGTH;
-  const forward = self?.direction === 1;
-  if (time < ENTRY) return forward ? ENTRY / LENGTH : 0;
-  if (time > ENTRY + STORY) return forward ? 1 : (ENTRY + STORY) / LENGTH;
-  const start = ENTRY + Math.floor((time - ENTRY) / STRIDE) * STRIDE;
-  const flip = time - start - HOLD;
-  if (flip <= 0) return progress;
-  return (start + (flip < 0.5 ? HOLD : STRIDE)) / LENGTH;
-};
+const STOPS = [0, ...ABOUT.steps.map((_, i) => ENTRY + i), LENGTH].map((time) => time / LENGTH);
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -43,7 +31,7 @@ export default function About() {
           start: "top top",
           end: "bottom bottom",
           scrub: still || 0.3,
-          snap: still ? undefined : { snapTo: snapToStep, duration: { min: 0.5, max: 0.9 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
+          snap: still ? undefined : { snapTo: STOPS, duration: { min: 0.5, max: 0.9 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
         },
       });
 
@@ -61,18 +49,13 @@ export default function About() {
       }
 
       steps.slice(1).forEach((step, i) => {
-        const flip = ENTRY + i * STRIDE + HOLD;
+        const flip = ENTRY + i;
         story
           .to(motion.current, { step: i + 1, duration: 1, ease: "sine.inOut" }, flip)
           .to(steps[i], { opacity: 0, y: -slide, duration: 0.35 }, flip + 0.05)
           .to(root.current, { "--accent": ABOUT.steps[i + 1].accent, duration: 0.7 }, flip + 0.15)
           .fromTo(step, { opacity: 0, y: slide }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, flip + 0.6);
         if (still) story.fromTo("[data-badge]", { opacity: 1 }, { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1, immediateRender: false }, flip);
-      });
-      gsap.utils.toArray<HTMLElement>("[data-fill]").forEach((fill, i) => {
-        const from = Math.max(0, i * STRIDE - 0.5);
-        const to = Math.min(STORY, (i + 1) * STRIDE - 0.5);
-        story.from(fill, { scaleX: 0, duration: to - from }, ENTRY + from);
       });
       story.set({}, {}, LENGTH);
     },
@@ -100,16 +83,6 @@ export default function About() {
                     {paragraph}
                   </p>
                 ))}
-              </div>
-            ))}
-          </div>
-          <div aria-hidden className={s.tabs}>
-            {ABOUT.steps.map(({ id, tab }) => (
-              <div key={id}>
-                <span className={s.track}>
-                  <span data-fill className={s.fill} />
-                </span>
-                {tab}
               </div>
             ))}
           </div>

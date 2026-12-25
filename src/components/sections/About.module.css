@@ -1,7 +1,7 @@
 .about {
   --accent: #45c98f;
   position: relative;
-  height: 610svh;
+  height: 425svh;
   margin-top: -100svh;
   scroll-margin-top: -100svh;
   pointer-events: none;
@@ -62,27 +62,6 @@
   margin-top: 16px;
   color: rgb(245 245 240 / 0.68);
 }
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  max-width: 38rem;
-  margin-top: clamp(32px, 7svh, 72px);
-  font-size: 0.9rem;
-  color: rgb(245 245 240 / 0.68);
-}
-.track {
-  display: block;
-  height: 2px;
-  margin-bottom: 12px;
-  background: rgb(245 245 240 / 0.16);
-}
-.fill {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left;
-}
 
 @media (max-width: 760px) {
   .glow {
@@ -109,12 +88,5 @@
   }
   .text + .text {
     margin-top: 8px;
-  }
-  .tabs {
-    margin-top: 18px;
-    font-size: 0.8rem;
-  }
-  .track {
-    margin-bottom: 8px;
   }
 }

@@ -21,7 +21,6 @@ export type BadgeStep = {
   logo: string;
   title: string[]; // printed large on the badge
   small: string[]; // printed under the title
-  tab: string;
   heading: string;
   meta: string;
   text: string[];
@@ -37,7 +36,6 @@ export const ABOUT = {
       logo: "/assets/badge/uj-logo.svg",
       title: ["REMAS", "ALSULAMI"],
       small: ["Software engineer"],
-      tab: "Student",
       heading: "Full-stack developer",
       meta: "Software Engineering · University of Jeddah · 2023–2027",
       text: [
@@ -51,7 +49,6 @@ export const ABOUT = {
       logo: "/assets/badge/tuwaiq-logo.webp",
       title: ["Co-Leader"],
       small: ["Tuwaiq Club", "Programming track"],
-      tab: "Co-Leader",
       heading: "Programming Track Co-Leader",
       meta: "Tuwaiq Club · University of Jeddah · 2026–2027",
       text: [
@@ -65,7 +62,6 @@ export const ABOUT = {
       logo: "/assets/badge/bahr-logo.webp",
       title: ["Bahr"],
       small: ["Remote"],
-      tab: "Bahr",
       heading: "Building at Bahr",
       meta: "Bahr · Remote",
       text: [

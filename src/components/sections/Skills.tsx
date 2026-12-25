@@ -65,11 +65,17 @@ export default function Skills() {
     () => {
       revealOnScroll(root.current!);
       const wide = gsap.matchMedia();
-      wide.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      wide.add("(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to("[data-group]", {
           y: (i) => [-30, -100, -60][i],
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "bottom 85%", end: "bottom top", scrub: 0.3 },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.3,
+            snap: { snapTo: [0, 1], duration: { min: 0.5, max: 0.9 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
+          },
         });
       });
     },
@@ -77,12 +83,12 @@ export default function Skills() {
   );
 
   return (
-    <section ref={root} id="skills" aria-label="Skills section" className="relative -mt-[100svh] rounded-t-[2.5rem] border-t border-ink/15 px-[var(--gutter)] pb-[6svh] pt-[16svh]">
+    <section ref={root} id="skills" aria-label="Skills section" className="relative -mt-[100svh] rounded-t-[2.5rem] border-t border-ink/15 px-[var(--gutter)] pb-[6svh] pt-[16svh] lg:flex lg:h-svh lg:min-h-[620px] lg:flex-col lg:pt-[13svh]">
       <SectionHeading chapter={SKILLS.chapter} title={SKILLS.title} desc={SKILLS.desc} />
 
-      <div className="relative mt-20">
+      <div className="relative mt-20 lg:mt-[5svh] lg:min-h-0 lg:flex-1">
         <div aria-hidden className="star-grid pointer-events-none absolute -inset-x-[var(--gutter)] -inset-y-16" />
-        <div className="relative mx-auto grid max-w-sm gap-20 lg:max-w-none lg:grid-cols-3 lg:gap-12">
+        <div className="relative mx-auto grid max-w-sm gap-20 lg:h-full lg:max-w-none lg:grid-cols-3 lg:gap-12">
           {SKILLS.groups.map((g, i) => (
             <div key={g.title} data-group className="min-w-0">
               <Constellation index={i} title={g.title} items={g.items} shape={SHAPES[i]} />
