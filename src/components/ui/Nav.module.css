@@ -7,7 +7,7 @@
   font-weight: 500;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.3s ease;
 }
 :global(html.intro-lock) .header {
   visibility: hidden;
@@ -37,8 +37,8 @@
 .bar[data-small] {
   top: 14px;
   width: min(640px, 100% - 32px);
-  height: 62px;
-  padding: 0 10px 0 18px;
+  height: 48px;
+  padding: 0 6px 0 16px;
   background: #17171b;
 }
 
@@ -56,7 +56,7 @@
 }
 .links a:last-child,
 .menu {
-  padding: 10px 20px;
+  padding: 6px 18px;
   border-radius: 22px;
   background: var(--pill);
   color: var(--paper-ink);
@@ -68,7 +68,6 @@
   display: none;
   text-transform: inherit;
   letter-spacing: inherit;
-  min-height: 44px;
 }
 
 .sheet {
