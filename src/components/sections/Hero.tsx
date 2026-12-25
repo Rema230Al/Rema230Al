@@ -25,6 +25,21 @@ export default function Hero() {
   useGSAP(
     () => {
       gsap.set("[data-stage]", { visibility: "visible" });
+      gsap.to("[data-aurora]", {
+        "--fade": "35%",
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 65%", scrub: true },
+      });
+      if (!prefersReducedNow()) {
+        gsap
+          .timeline({
+            defaults: { ease: "power1.in" },
+            scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 20%", scrub: 0.3 },
+          })
+          .to("[data-line]", { x: (i) => (i ? 1 : -1) * window.innerWidth * 0.55 }, 0)
+          .to("[data-planet]", { scale: 0.4 }, 0)
+          .to("[data-star]", { scale: 0, duration: 0.12, ease: "none" }, 0);
+      }
       if (prefersReducedNow() || introSeen()) {
         markIntroDone();
         return;
@@ -62,14 +77,16 @@ export default function Hero() {
 
   return (
     <section ref={root} id="hero" aria-labelledby="hero-title" className={s.hero}>
-      <HeroAurora clock={clock} className={s.aurora} />
+      <div data-aurora className={s.aurora}>
+        <HeroAurora clock={clock} className="h-full w-full" />
+      </div>
       <div data-stage className={s.stage}>
         <StarMarks style={{ top: "calc(var(--nav-height) + 14px)" }} />
         <div data-lockup className={s.lockup}>
           <h1 id="hero-title" className={s.name}>
             <span className="sr-only">{HERO.name.join(" ")}</span>
             {HERO.name.map((word) => (
-              <span key={word} aria-hidden className={s.line}>
+              <span key={word} data-line aria-hidden className={s.line}>
                 <span data-word className={s.word}>
                   {[...word].map((letter, i) => (
                     <span key={i} data-letter className={s.letter}>

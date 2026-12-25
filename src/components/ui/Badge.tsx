@@ -23,11 +23,14 @@ export default function Badge({ steps, motion }: BadgeProps) {
       const [{ createBadge }, prints] = await Promise.all([import("@/lib/badgeScene"), printBadge(steps)]);
       if (!mounted) return;
       const badge = createBadge(canvas, prints, still);
+      cleanup = badge.dispose;
+      await badge.ready;
+      if (!mounted) return;
 
       let last = 0;
       const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
-        badge.render(motion.current, still || !last ? 0 : Math.min(0.033, (now - last) / 1000));
+        if (motion.current.fall > 0) badge.render(motion.current, still || !last ? 0 : Math.min(0.033, (now - last) / 1000));
         last = now;
       };
       const size = new ResizeObserver(() => {

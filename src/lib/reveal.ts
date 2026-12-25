@@ -5,17 +5,16 @@ export function revealOnScroll(trigger: HTMLElement) {
   const q = gsap.utils.selector(trigger);
   gsap.from(q(".rv-title .mask-inner"), {
     yPercent: 115,
-    stagger: 0.08,
-    duration: 1.4,
-    ease: "expo.out",
-    scrollTrigger: { trigger, start: "top 70%", toggleActions: "play none none reverse" },
+    stagger: 0.15,
+    ease: "power2.out",
+    scrollTrigger: { trigger, start: "top 95%", end: "top 45%", scrub: 0.3 },
   });
   gsap.from(q(".rv-fade"), {
     opacity: 0,
     y: 20,
-    stagger: 0.08,
-    duration: 1.2,
+    stagger: 0.05,
+    duration: 0.6,
     ease: "power3.out",
-    scrollTrigger: { trigger, start: "top 60%", toggleActions: "play none none reverse" },
+    scrollTrigger: { trigger, start: "top 75%", toggleActions: "play none none reverse" },
   });
 }

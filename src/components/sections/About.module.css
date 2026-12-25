@@ -1,7 +1,10 @@
 .about {
   --accent: #45c98f;
   position: relative;
-  height: 410svh;
+  height: 610svh;
+  margin-top: -100svh;
+  scroll-margin-top: -100svh;
+  pointer-events: none;
 }
 .stage {
   position: sticky;
@@ -23,7 +26,6 @@
 .badge {
   position: absolute;
   inset: 0;
-  pointer-events: none;
 }
 .talk {
   position: absolute;

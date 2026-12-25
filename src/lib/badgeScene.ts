@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { badgeDrop } from "./badgeDrop";
 import { createCanvas, type BadgeFonts, type BadgePrints } from "./badgeFaces";
 
-export type BadgeMotion = { drop: number; step: number };
+export type BadgeMotion = { fall: number; step: number };
 
 const WIDTH = 2.1;
 const HEIGHT = 3;
@@ -13,6 +13,7 @@ const STRAP_HALF = 0.125;
 const STRAP_ROWS = 48;
 const MOBILE_TOP = 116;
 const MOBILE_TEXT = 460;
+const SETTLED = 60;
 const SUN = new THREE.Vector3(-3.6, 4.6, 8);
 
 const roundedRect = <T extends THREE.Path>(path: T, width: number, height: number, radius: number, y = 0) => {
@@ -102,7 +103,7 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+  const camera = new THREE.PerspectiveCamera(26, 1, 5, 60);
   const studio = createStudio(renderer);
   scene.environment = studio.texture;
   scene.environmentIntensity = 0.8;
@@ -191,6 +192,8 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
   const across = new THREE.Vector3();
   let dropHeight = 0;
   let time = 0;
+  let sinceCatch = SETTLED;
+  let caught = still;
   let lastYaw = 0;
   let sway = 0;
   let swaySpeed = 0;
@@ -214,12 +217,14 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     mesh.geometry.computeVertexNormals();
   };
 
-  const render = ({ drop, step }: BadgeMotion, delta: number) => {
+  const render = ({ fall, step }: BadgeMotion, delta: number) => {
     const from = Math.min(Math.floor(step), faces.length - 2);
     sides[from % 2].map = prints[from];
     sides[(from + 1) % 2].map = prints[from + 1];
 
     time += delta;
+    sinceCatch = fall === 1 && !caught ? 0 : sinceCatch + delta;
+    caught = fall === 1;
     const yaw = still ? Math.round(step) * Math.PI : step * Math.PI;
     if (delta) {
       const push = THREE.MathUtils.clamp((yaw - lastYaw) / delta, -9, 9);
@@ -228,7 +233,7 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     }
     lastYaw = yaw;
 
-    const { y, swing, roll, pitch } = badgeDrop(drop, dropHeight);
+    const { y, swing, roll, pitch } = badgeDrop(fall, sinceCatch, dropHeight);
     const angle = swing + Math.sin(time * 0.6) * 0.012 + sway * 0.12;
     const reach = anchor.y - home.y - CLIP_Y;
     rig.position.set(home.x + Math.sin(angle) * reach, home.y + y + Math.sin(time * 0.8) * 0.025, 0);
@@ -249,13 +254,13 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 2 : 1.75));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const cardHeight = THREE.MathUtils.clamp(height - MOBILE_TEXT, 150, 330);
+    const cardHeight = THREE.MathUtils.clamp(height - MOBILE_TEXT, 100, 330);
     const view = wide ? Math.max(5.35, 7.9 / camera.aspect) : (HEIGHT * height) / cardHeight;
     camera.position.z = view / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     camera.updateProjectionMatrix();
     home.set(wide ? -view * camera.aspect * 0.21 : 0, wide ? -0.45 : view * (0.5 - MOBILE_TOP / height) - HEIGHT / 2, 0);
     anchor.set(home.x, view / 2 + 1.2, 0);
-    dropHeight = view / 2 - home.y + 2.2;
+    dropHeight = view / 2 - home.y + 1.7;
   };
 
   const dispose = () => {
@@ -268,5 +273,7 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     renderer.dispose();
   };
 
-  return { render, resize, dispose };
+  const ready = renderer.compileAsync(scene, camera);
+
+  return { ready, render, resize, dispose };
 }

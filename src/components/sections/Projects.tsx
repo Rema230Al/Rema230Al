@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
 import { PLANET_COLOR } from "@/lib/planets";
 import { PROJECTS } from "@/data/content";
@@ -27,10 +28,26 @@ function Name({ title }: { title: string }) {
  */
 export default function Projects() {
   const head = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState("");
   const first = useRef(true);
 
   useGSAP(() => revealOnScroll(head.current!), { scope: head });
+
+  useGSAP(
+    () => {
+      if (prefersReducedNow()) return;
+      gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row, i) => {
+        gsap.from(row, {
+          x: (i % 2 ? 1 : -1) * window.innerWidth * 0.3,
+          opacity: 0,
+          ease: "power2.out",
+          scrollTrigger: { trigger: row.parentElement, start: "top bottom", end: "top 70%", scrub: 0.3 },
+        });
+      });
+    },
+    { scope: list },
+  );
 
   // the list's height changes when a row opens or closes: re-measure the scroll triggers below it
   useEffect(() => {
@@ -53,7 +70,7 @@ export default function Projects() {
         <SectionHeading chapter={PROJECTS.chapter} title={PROJECTS.title} desc={PROJECTS.desc} />
       </div>
 
-      <ul className={s.list}>
+      <ul ref={list} className={s.list}>
         {PROJECTS.items.map((p) => {
           const isOpen = p.id === open;
           // the longest word, in ems at the open (heavy) weight: lets phones size the name to fit
@@ -70,6 +87,7 @@ export default function Projects() {
               <h3 className={s.rowHeading}>
                 <button
                   type="button"
+                  data-row
                   className={s.row}
                   aria-expanded={isOpen}
                   aria-controls={`exhibit-${p.id}`}

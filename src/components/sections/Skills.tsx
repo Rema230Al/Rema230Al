@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { revealOnScroll } from "@/lib/reveal";
 import { SKILLS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -61,17 +61,32 @@ const SHAPES: Shape[] = [
 
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(() => revealOnScroll(root.current!), { scope: root });
+  useGSAP(
+    () => {
+      revealOnScroll(root.current!);
+      const wide = gsap.matchMedia();
+      wide.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.to("[data-group]", {
+          y: (i) => [-30, -100, -60][i],
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "bottom 85%", end: "bottom top", scrub: 0.3 },
+        });
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <section ref={root} id="skills" aria-label="Skills section" className="relative px-[var(--gutter)] py-[16svh]">
+    <section ref={root} id="skills" aria-label="Skills section" className="relative -mt-[100svh] rounded-t-[2.5rem] border-t border-ink/15 px-[var(--gutter)] pb-[6svh] pt-[16svh]">
       <SectionHeading chapter={SKILLS.chapter} title={SKILLS.title} desc={SKILLS.desc} />
 
       <div className="relative mt-20">
         <div aria-hidden className="star-grid pointer-events-none absolute -inset-x-[var(--gutter)] -inset-y-16" />
         <div className="relative mx-auto grid max-w-sm gap-20 lg:max-w-none lg:grid-cols-3 lg:gap-12">
           {SKILLS.groups.map((g, i) => (
-            <Constellation key={g.title} index={i} title={g.title} items={g.items} shape={SHAPES[i]} />
+            <div key={g.title} data-group className="min-w-0">
+              <Constellation index={i} title={g.title} items={g.items} shape={SHAPES[i]} />
+            </div>
           ))}
         </div>
       </div>

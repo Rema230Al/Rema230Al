@@ -12,7 +12,7 @@ export type Shape = { stars: Star[]; edges: [number, number][] };
 
 type Props = { index: number; title: string; items: string[]; shape: Shape };
 
-/** One constellation: lines draw star to star on scroll while each icon lights up in turn. */
+/** One constellation: the icons pop in together and the lines draw between them. */
 export default function Constellation({ index, title, items, shape }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -24,26 +24,15 @@ export default function Constellation({ index, title, items, shape }: Props) {
       const q = gsap.utils.selector(root);
       const stars = q(".cn-star");
       const lines = q(".cn-line");
-      const tl = gsap.timeline({
-        defaults: { ease: "power2.out" },
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top 75%",
-          toggleActions: "play none none reverse",
-        },
-      });
-      const unlit = { opacity: 0.15, scale: 0.5, duration: 0.35 };
-
-      // edges form a tree: the first edge's start lights first, then each edge reaches one new star
-      tl.from(stars[shape.edges[0][0]], unlit);
-      shape.edges.forEach(([, to], i) => {
-        tl.fromTo(
-          lines[i],
+      gsap
+        .timeline({ scrollTrigger: { trigger: root.current, start: "top 90%", toggleActions: "play none none reverse" } })
+        .from(stars, { opacity: 0, scale: 0.4, duration: 0.5, stagger: 0.05, ease: "back.out(1.8)" })
+        .fromTo(
+          lines,
           { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 0.4, ease: "none" },
+          { strokeDashoffset: 0, duration: 0.45, stagger: 0.05, ease: "power2.out" },
+          0.15,
         );
-        tl.from(stars[to], unlit, "-=0.05");
-      });
     },
     { scope: root },
   );
