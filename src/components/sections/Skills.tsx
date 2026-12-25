@@ -59,14 +59,34 @@ const SHAPES: Shape[] = [
   },
 ];
 
+const BEAT = 0.14;
+
+const drawInOrder = (groups: HTMLElement[]) => {
+  const timeline = gsap.timeline({
+    scrollTrigger: { trigger: groups[0], start: "top 60%", toggleActions: "play none none reverse" },
+  });
+  let beat = 0;
+  groups.forEach((group) => {
+    const lines = group.querySelectorAll(".cn-line");
+    group.querySelectorAll(".cn-star").forEach((star, i) => {
+      const at = beat++ * BEAT;
+      timeline.from(star, { opacity: 0, scale: 0.4, duration: 0.4, ease: "back.out(1.8)" }, at);
+      if (i) timeline.fromTo(lines[i - 1], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2 }, at - 0.08);
+    });
+  });
+};
+
 export default function Skills() {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
       revealOnScroll(root.current!);
-      const wide = gsap.matchMedia();
-      wide.add("(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.to("[data-group]", {
+      const groups = gsap.utils.toArray<HTMLElement>("[data-group]");
+      const media = gsap.matchMedia();
+      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => drawInOrder(groups));
+      media.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => groups.forEach((group) => drawInOrder([group])));
+      media.add("(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.to(groups, {
           y: (i) => [-30, -100, -60][i],
           ease: "none",
           scrollTrigger: {

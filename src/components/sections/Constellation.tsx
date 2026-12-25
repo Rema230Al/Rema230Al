@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { prefersReducedNow } from "@/lib/hooks";
+import { useState } from "react";
 import { pad2 } from "@/lib/format";
 import { SKILL_ICONS } from "@/data/skillIcons";
 
@@ -12,33 +10,11 @@ export type Shape = { stars: Star[]; edges: [number, number][] };
 
 type Props = { index: number; title: string; items: string[]; shape: Shape };
 
-/** One constellation: the icons pop in together and the lines draw between them. */
 export default function Constellation({ index, title, items, shape }: Props) {
-  const root = useRef<HTMLDivElement>(null);
-
   const [active, setActive] = useState<number | null>(null);
 
-  useGSAP(
-    () => {
-      if (prefersReducedNow()) return; // markup default is the final, fully drawn state
-      const q = gsap.utils.selector(root);
-      const stars = q(".cn-star");
-      const lines = q(".cn-line");
-      gsap
-        .timeline({ scrollTrigger: { trigger: root.current, start: "top 90%", toggleActions: "play none none reverse" } })
-        .from(stars, { opacity: 0, scale: 0.4, duration: 0.5, stagger: 0.05, ease: "back.out(1.8)" })
-        .fromTo(
-          lines,
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 0.45, stagger: 0.05, ease: "power2.out" },
-          0.15,
-        );
-    },
-    { scope: root },
-  );
-
   return (
-    <div ref={root} className="flex h-full min-w-0 flex-col">
+    <div className="flex h-full min-w-0 flex-col">
       <p className="label">
         Const. {pad2(index + 1)} · {title}
       </p>
