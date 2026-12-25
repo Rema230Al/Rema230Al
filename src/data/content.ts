@@ -208,9 +208,9 @@ export const CONTACT = {
   links: [
     {
       label: "Email",
-      value: "remasalsulami962@gmail.com",
+      value: "remasnalsulami@gmail.com",
       sub: "Response within 24 hrs",
-      href: "mailto:remasalsulami962@gmail.com",
+      href: "mailto:remasnalsulami@gmail.com",
     },
     {
       label: "LinkedIn",
