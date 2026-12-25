@@ -12,6 +12,7 @@ import StarMarks from "@/components/ui/StarMarks";
 import s from "./Hero.module.css";
 
 const RUSH = 8;
+const PACE = 0.6;
 
 const toProjects = (e: MouseEvent) => {
   e.preventDefault();
@@ -64,7 +65,7 @@ export default function Hero() {
       window.addEventListener("keydown", skip, { once: true });
       let mounted = true;
       document.fonts.ready.then(() => {
-        if (mounted) intro.play();
+        if (mounted) intro.timeScale(PACE).play();
       });
 
       return () => {
