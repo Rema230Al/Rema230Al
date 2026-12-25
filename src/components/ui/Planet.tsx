@@ -122,22 +122,24 @@ export default function Planet({ className }: { className: string }) {
       return image;
     });
 
+    const face = contextSafe((side: number) => gsap.to(spin, { turn: side, duration: 1.3, ease: "power2.inOut" }));
     const turnTo = contextSafe((side: number) => {
-      gsap.to(spin, { turn: side, duration: 1.3, ease: "power2.inOut" });
       if (side % SIDES) {
         film.pause();
+        face(side);
         gsap.delayedCall(STILL_SECONDS, turnTo, [side + 1]);
         return;
       }
       film.currentTime = 0;
-      film.play().catch(() => gsap.delayedCall(STILL_SECONDS, turnTo, [side + 1]));
+      film.play().then(
+        () => face(side),
+        () => gsap.delayedCall(STILL_SECONDS, turnTo, [side + 1]),
+      );
     });
 
     film.muted = true;
     film.playsInline = true;
-    film.preload = "auto";
     film.onended = () => turnTo(Math.round(spin.turn) + 1);
-    if (!reduce) film.src = FILM.src;
 
     const size = new ResizeObserver(() => {
       const width = canvas.clientWidth * 2;
@@ -151,7 +153,12 @@ export default function Planet({ className }: { className: string }) {
       if (window.scrollY < window.innerHeight) paint(time);
     };
     if (!reduce) gsap.ticker.add(tick);
-    const off = reduce ? undefined : onIntroDone(contextSafe(() => gsap.delayedCall(STILL_SECONDS, turnTo, [2])));
+    const off = reduce
+      ? undefined
+      : onIntroDone(() => {
+          film.src = FILM.src;
+          turnTo(0);
+        });
 
     return () => {
       off?.();
