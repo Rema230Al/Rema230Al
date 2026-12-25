@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { HERO } from "@/data/content";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
@@ -25,7 +25,6 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      gsap.set("[data-stage]", { visibility: "visible" });
       gsap.to("[data-aurora]", {
         "--fade": "35%",
         ease: "none",
@@ -49,22 +48,21 @@ export default function Hero() {
       const [first] = gsap.utils.toArray<HTMLElement>("[data-word]");
       const intro = gsap
         .timeline({ paused: true })
-        .set(document.querySelector("header"), { visibility: "visible", opacity: 1 }, 0.45)
-        .from("[data-letter]", { yPercent: 190, duration: 0.5, stagger: 0.03, ease: "back.out(1.7)" }, 0)
-        .from("[data-mark]", { opacity: 0, duration: 0.4, stagger: 0.03 }, 0.45)
-        .fromTo(clock.current, { speed: RUSH }, { speed: 1, duration: 1, ease: "sine.inOut" }, 0.7)
-        .from("[data-planet]", { y: () => -window.innerHeight * 1.1, rotation: -12, duration: 0.8, ease: "power4.out" }, 0.6)
-        .from("[data-star]", { x: () => window.innerWidth * 0.42, y: () => -window.innerHeight * 0.46, rotation: 150, duration: 0.6, ease: "power2.out" }, 0.6)
-        .from("[data-planet], [data-star]", { autoAlpha: 0, duration: 0.07 }, 0.6)
-        .from("[data-lockup]", { scale: 0.4, duration: 0.8, ease: "power4.inOut" }, 0.85)
-        .from(first, { x: () => (first.parentElement!.offsetWidth - first.offsetWidth) / 2, duration: 0.7, ease: "power2.inOut" }, 1.1)
-        .call(markIntroDone, [], 1.8);
+        .set(document.querySelector("header"), { visibility: "visible", opacity: 1 }, 0.25)
+        .fromTo("[data-mark]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, stagger: 0.03 }, 0.25)
+        .fromTo(clock.current, { speed: RUSH }, { speed: 1, duration: 1, ease: "sine.inOut" }, 0.5)
+        .from("[data-planet]", { y: () => -window.innerHeight * 1.1, rotation: -12, duration: 0.8, ease: "power4.out" }, 0.4)
+        .from("[data-star]", { x: () => window.innerWidth * 0.42, y: () => -window.innerHeight * 0.46, rotation: 150, duration: 0.6, ease: "power2.out" }, 0.4)
+        .fromTo("[data-planet], [data-star]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07 }, 0.4)
+        .fromTo("[data-lockup]", { scale: 0.4 }, { scale: 1, duration: 0.8, ease: "power4.inOut" }, 0.65)
+        .fromTo(first, { x: () => (first.parentElement!.offsetWidth - first.offsetWidth) / 2 }, { x: 0, duration: 0.7, ease: "power2.inOut" }, 0.9)
+        .call(markIntroDone, [], 1.6);
 
       const skip = () => intro.progress(1);
       window.addEventListener("pointerdown", skip, { once: true });
       window.addEventListener("keydown", skip, { once: true });
       let mounted = true;
-      document.fonts.ready.then(() => {
+      document.fonts.load(`900 1em ${getComputedStyle(first).fontFamily}`).then(() => {
         if (mounted) intro.timeScale(PACE).play();
       });
 
@@ -82,16 +80,16 @@ export default function Hero() {
       <div data-aurora className={s.aurora}>
         <HeroAurora clock={clock} className="h-full w-full" />
       </div>
-      <div data-stage className={s.stage}>
+      <div className={s.stage}>
         <StarMarks style={{ top: "calc(var(--nav-height) + 14px)" }} />
         <div data-lockup className={s.lockup}>
           <h1 id="hero-title" className={s.name}>
             <span className="sr-only">{HERO.name.join(" ")}</span>
-            {HERO.name.map((word) => (
+            {HERO.name.map((word, line) => (
               <span key={word} data-line aria-hidden className={s.line}>
                 <span data-word className={s.word}>
                   {[...word].map((letter, i) => (
-                    <span key={i} data-letter className={s.letter}>
+                    <span key={i} className={s.letter} style={{ "--i": line * HERO.name[0].length + i } as CSSProperties}>
                       {letter}
                     </span>
                   ))}

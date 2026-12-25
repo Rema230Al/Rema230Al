@@ -8,12 +8,11 @@ import Grain from "@/components/ui/Grain";
 import Starfield from "@/components/ui/Starfield";
 
 // runs before paint: skip the intro if it was already seen this session (add ?intro to the URL to force it)
-const INTRO_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem("intro-seen")&&location.search.indexOf("intro")<0){d.classList.add("intro-seen");d.classList.remove("intro-lock")}}catch(e){}`;
+const INTRO_SCRIPT = `try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion:reduce)").matches||sessionStorage.getItem("intro-seen")&&location.search.indexOf("intro")<0){d.classList.add("intro-seen");d.classList.remove("intro-lock")}}catch(e){}`;
 
 const display = Inter_Tight({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "800"],
-  style: ["normal", "italic"],
   variable: "--font-inter-tight",
   display: "swap",
 });
@@ -23,19 +22,21 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 const anybody = Anybody({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-anybody",
-  display: "swap",
+  display: "block",
 });
 
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-schibsted",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#020204",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>
-          <style>{`html.intro-lock,html.intro-lock body{overflow:auto}html.intro-lock :is([data-stage],header){visibility:visible;opacity:1}`}</style>
+          <style>{`html.intro-lock,html.intro-lock body{overflow:auto}html.intro-lock :is([data-mark],[data-star],[data-planet],header){visibility:visible;opacity:1}html.intro-lock [data-lockup]{scale:1}`}</style>
         </noscript>
       </head>
       <body>

@@ -23,6 +23,7 @@ export default function About() {
       const slide = still ? 0 : 28;
       const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
       gsap.set(steps.slice(1), { opacity: 0 });
+      gsap.set("[data-stage]", { visibility: "visible" });
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
@@ -70,7 +71,7 @@ export default function About() {
 
   return (
     <section ref={root} id="about" aria-label="About me section" className={s.about}>
-      <div className={s.stage}>
+      <div data-stage className={s.stage}>
         <div data-glow aria-hidden className={s.glow} />
         <div data-badge className={s.badge}>
           <Badge steps={ABOUT.steps} motion={motion} />

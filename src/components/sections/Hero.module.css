@@ -19,8 +19,22 @@
   display: grid;
   place-items: center;
 }
-:global(html.intro-lock) .stage {
+:global(html.intro-lock) :is([data-mark], [data-star], [data-planet]) {
   visibility: hidden;
+}
+:global(html.intro-lock) .lockup {
+  scale: 0.4;
+}
+:global(html.intro-lock .sr-only) + .line .word {
+  translate: calc((var(--width) - 100%) / 2);
+}
+:global(html.intro-lock) .letter {
+  animation: rise 0.8s calc(var(--i) * 0.05s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(190%);
+  }
 }
 
 .lockup {

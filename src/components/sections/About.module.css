@@ -12,6 +12,7 @@
   height: 100svh;
   min-height: 540px;
   overflow: clip;
+  visibility: hidden;
 }
 .glow {
   position: absolute;

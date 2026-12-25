@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // hide the Next.js dev-mode badge (only ever shown by `next dev`)
   devIndicators: false,
+  experimental: { inlineCss: true },
 };
 
 export default nextConfig;
