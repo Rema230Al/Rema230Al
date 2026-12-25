@@ -57,6 +57,12 @@ export default function About() {
           .fromTo(step, { opacity: 0, y: slide }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, flip + 0.6);
         if (still) story.fromTo("[data-badge]", { opacity: 1 }, { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1, immediateRender: false }, flip);
       });
+      gsap.utils.toArray<HTMLElement>("[data-tab]").forEach((tab, i) => {
+        const arrival = ENTRY + i - 0.6;
+        story
+          .from(tab, { opacity: 0, y: slide / 2, duration: 0.3 }, arrival)
+          .from(tab.firstElementChild!.firstElementChild, { scaleX: 0, duration: 0.6 }, arrival);
+      });
       story.set({}, {}, LENGTH);
     },
     { scope: root },
@@ -83,6 +89,16 @@ export default function About() {
                     {paragraph}
                   </p>
                 ))}
+              </div>
+            ))}
+          </div>
+          <div aria-hidden className={s.tabs}>
+            {ABOUT.steps.map(({ id, tab }) => (
+              <div key={id} data-tab>
+                <span className={s.track}>
+                  <span className={s.fill} />
+                </span>
+                {tab}
               </div>
             ))}
           </div>
