@@ -15,14 +15,55 @@ export const MISSIONS = [
   { code: "AX-2", title: "Ax-2, 2023: the first Saudi woman in space" },
 ];
 
+export type BadgeStep = {
+  id: string; // also the scene image: /assets/badge/<id>.webp
+  accent: string;
+  title: string[]; // printed large on the badge
+  small: string[]; // printed under the title
+  logo?: { name: string; src?: string }; // without src the badge shows a labelled placeholder
+  heading: string;
+  text: string;
+};
+
 export const ABOUT = {
   chapter: "Chapter-02",
   title: "About Me",
-  lead: "I'm a software engineer working on both frontend and backend.",
-  roles: [
-    { title: "Software Engineering student", place: "University of Jeddah", years: "2023 – 2027" },
-    { title: "Programming Track Co-Leader", place: "Tuwaiq Club", years: "2026 – 2027" },
-  ],
+  steps: [
+    {
+      id: "name",
+      accent: "#45c98f",
+      title: ["REMAS", "ALSULAMI"],
+      small: ["Software engineer"],
+      heading: "Software engineer",
+      text: "[About me: text to add]",
+    },
+    {
+      id: "stack",
+      accent: "#45c98f",
+      title: ["Frontend /", "Backend"],
+      small: [],
+      heading: "Frontend / Backend",
+      text: "[Frontend / Backend skills: text to add]",
+    },
+    {
+      id: "tuwaiq",
+      accent: "#9a6bea",
+      title: ["Co-Leader"],
+      small: ["Tuwaiq Club", "Programming track"],
+      logo: { name: "Tuwaiq Club" },
+      heading: "Co-Leader, Tuwaiq Club",
+      text: "[Tuwaiq Club role: text to add]",
+    },
+    {
+      id: "bahr",
+      accent: "#3b86f0",
+      title: ["Bahr"],
+      small: ["Remote"],
+      logo: { name: "Bahr" },
+      heading: "Bahr, Remote",
+      text: "[Bahr job title, start date and what I do: text to add]",
+    },
+  ] satisfies BadgeStep[],
 };
 
 export const SKILLS = {

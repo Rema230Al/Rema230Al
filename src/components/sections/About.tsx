@@ -1,42 +1,100 @@
 "use client";
 
 import { useRef } from "react";
-import { useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
-import { revealOnScroll } from "@/lib/reveal";
+import { pad2 } from "@/lib/format";
+import { DROP_SECONDS } from "@/lib/badgeDrop";
+import type { BadgeMotion } from "@/lib/badgeScene";
 import { ABOUT } from "@/data/content";
+import Badge from "@/components/ui/Badge";
 import SectionHeading from "@/components/ui/SectionHeading";
+import s from "./About.module.css";
+
+const HOLD = 0.7;
+const STRIDE = HOLD + 1;
+const LENGTH = (ABOUT.steps.length - 1) * STRIDE + HOLD;
+
+const snapToStep = (progress: number) => {
+  const step = Math.floor((progress * LENGTH) / STRIDE);
+  const flip = progress * LENGTH - step * STRIDE - HOLD;
+  if (flip <= 0) return progress;
+  return (step * STRIDE + (flip < 0.5 ? HOLD : STRIDE)) / LENGTH;
+};
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
+  const motion = useRef<BadgeMotion>({ drop: 0, step: 0 });
+
   useGSAP(
     () => {
-      if (!prefersReducedNow()) revealOnScroll(root.current!);
+      const still = prefersReducedNow();
+      const slide = still ? 0 : 28;
+      const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
+      gsap.set(steps.slice(1), { opacity: 0 });
+
+      const entrance = gsap.timeline({ paused: true });
+      if (still) {
+        motion.current.drop = DROP_SECONDS;
+        entrance.from("[data-scene]", { opacity: 0, duration: 0.6 });
+      } else {
+        entrance
+          .fromTo(motion.current, { drop: 0 }, { drop: DROP_SECONDS, duration: DROP_SECONDS, ease: "none" })
+          .from("[data-glow]", { opacity: 0, duration: 1 }, 0.7)
+          .from("[data-talk]", { opacity: 0, y: slide, duration: 0.9, ease: "power3.out" }, 0.8);
+      }
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: "top 15%",
+        onEnter: () => entrance.timeScale(1).play(),
+        onLeaveBack: () => entrance.timeScale(2.5).reverse(),
+      });
+
+      const story = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: still || 0.5,
+          snap: still ? undefined : { snapTo: snapToStep, duration: { min: 0.3, max: 0.8 }, delay: 0.12, inertia: false },
+        },
+      });
+      steps.slice(1).forEach((step, i) => {
+        const flip = i * STRIDE + HOLD;
+        story
+          .to(motion.current, { step: i + 1, duration: 1, ease: "sine.inOut" }, flip)
+          .to(steps[i], { opacity: 0, y: -slide, duration: 0.35 }, flip + 0.05)
+          .to(root.current, { "--accent": ABOUT.steps[i + 1].accent, duration: 0.7 }, flip + 0.15)
+          .fromTo(step, { opacity: 0, y: slide }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, flip + 0.6);
+        if (still) story.to("[data-badge]", { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1 }, flip);
+      });
+      story.to({}, { duration: HOLD });
     },
     { scope: root },
   );
 
   return (
-    <section
-      ref={root}
-      id="about"
-      aria-label="About me section"
-      className="grid gap-x-8 gap-y-14 px-[var(--gutter)] py-[20svh] md:grid-cols-12"
-    >
-      <div className="md:col-span-4">
-        <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} />
-      </div>
-      <div className="md:col-span-8">
-        <p className="rv-fade text-[clamp(1.25rem,1.7vw,1.75rem)] leading-[1.35] tracking-[-0.02em]">{ABOUT.lead}</p>
-        <ul className="rv-fade mt-12 border-b border-ink/20">
-          {ABOUT.roles.map(({ title, place, years }) => (
-            <li key={title} className="grid gap-x-8 gap-y-1 border-t border-ink/20 py-5 md:grid-cols-[3fr_2fr_auto]">
-              <span>{title}</span>
-              <span className="text-ink/55">{place}</span>
-              <span className="text-ink/55 tabular-nums">{years}</span>
-            </li>
-          ))}
-        </ul>
+    <section ref={root} id="about" aria-label="About me section" className={s.about}>
+      <div data-scene className={s.stage}>
+        <div data-glow aria-hidden className={s.glow} />
+        <div data-badge className={s.badge}>
+          <Badge steps={ABOUT.steps} motion={motion} />
+        </div>
+        <div data-talk className={s.talk}>
+          <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} />
+          <div className={s.steps}>
+            {ABOUT.steps.map(({ id, heading, text }, i) => (
+              <div key={id} data-step className={s.step}>
+                <p aria-hidden className={`label ${s.count}`}>
+                  {pad2(i + 1)} / {pad2(ABOUT.steps.length)}
+                </p>
+                <h3 className={s.heading}>{heading}</h3>
+                <p className={s.text}>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
