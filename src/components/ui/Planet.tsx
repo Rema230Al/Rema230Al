@@ -81,7 +81,7 @@ export default function Planet({ className }: { className: string }) {
     if (!shader || !contextSafe) return;
     const { gl } = shader;
     const reduce = prefersReducedNow();
-    const spin = { turn: 0 };
+    const spin = { turn: 1 };
     const square = document.createElement("canvas").getContext("2d")!;
     square.canvas.width = square.canvas.height = TEXTURE;
 
@@ -151,7 +151,7 @@ export default function Planet({ className }: { className: string }) {
       if (window.scrollY < window.innerHeight) paint(time);
     };
     if (!reduce) gsap.ticker.add(tick);
-    const off = reduce ? undefined : onIntroDone(() => turnTo(0));
+    const off = reduce ? undefined : onIntroDone(contextSafe(() => gsap.delayedCall(STILL_SECONDS, turnTo, [2])));
 
     return () => {
       off?.();

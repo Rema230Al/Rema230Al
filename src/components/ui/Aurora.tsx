@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AURORA_GLSL, AURORA_SCALE, auroraBend } from "@/lib/aurora";
 import { prefersReducedNow } from "@/lib/hooks";
 import { onIntroDone } from "@/lib/intro";
@@ -30,9 +30,13 @@ void main(){
 export default function Aurora({ horizon, className }: { horizon: number; className: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => onIntroDone(() => setReady(true)), []);
+
   useEffect(() => {
     const canvas = ref.current!;
-    const shader = createShader(canvas, FRAGMENT);
+    const shader = ready && createShader(canvas, FRAGMENT);
     if (!shader) return;
     const reduce = prefersReducedNow();
     shader.set("uHorizon", horizon);
@@ -76,15 +80,14 @@ export default function Aurora({ horizon, className }: { horizon: number; classN
         seconds = START;
       }
     });
-    const off = reduce ? undefined : onIntroDone(() => view.observe(canvas));
+    if (!reduce) view.observe(canvas);
 
     return () => {
-      off?.();
       size.disconnect();
       view.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [horizon]);
+  }, [horizon, ready]);
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none w-full ${className}`} />;
 }

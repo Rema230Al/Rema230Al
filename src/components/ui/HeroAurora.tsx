@@ -16,19 +16,19 @@ const FRAGMENT = `${AURORA_GLSL}
 uniform vec2 uSeed;
 uniform float uLeft, uRight;
 
-vec3 sheet(vec2 uv, float p, float middle, float level, float seed){
-  float away = (uv.x - middle) / .3;
-  float glow = exp(-away * away) * smoothstep(0., .16, p) * smoothstep(1., .74, p);
-  if (glow < .004) return vec3(0.);
-  float off = uv.x - .5;
-  float base = level - .4 * uBend * off * off;
-  return glow * (curtain(uv, seed, base, .24, glow) + .5 * curtain(uv, seed + 4.6, base - .15, .24, glow));
-}
-
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec3 light = sheet(uv, uLeft, mix(.14, .36, uLeft), mix(-.12, .78, uLeft), 1.7 + uSeed.x)
-             + sheet(uv, uRight, mix(.64, .86, uRight), mix(.78, -.12, uRight), 9.2 + uSeed.y);
+  float off = uv.x - .5;
+  vec3 light = vec3(0.);
+  for (int i = 0; i < 4; i++) {
+    float side = floor(float(i) / 2.), back = mod(float(i), 2.);
+    float p = mix(uLeft, uRight, side);
+    float away = (uv.x - mix(.14, .36, p) - .5 * side) / .3;
+    float glow = exp(-away * away) * smoothstep(0., .16, p) * smoothstep(1., .74, p);
+    float base = mix(mix(-.12, .78, p), mix(.78, -.12, p), side) - .4 * uBend * off * off - .15 * back;
+    float seed = mix(1.7 + uSeed.x, 9.2 + uSeed.y, side) + 4.6 * back;
+    if (glow >= .004) light += glow * (1. - .5 * back) * curtain(uv, seed, base, .24, glow);
+  }
   light *= smoothstep(1.02, .72, uv.y);
   light += (hash(gl_FragCoord.xy) - .5) * .012 * light.g;
   light = clamp(light, 0., 1.);

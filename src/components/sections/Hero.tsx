@@ -48,15 +48,16 @@ export default function Hero() {
       const [first] = gsap.utils.toArray<HTMLElement>("[data-word]");
       const intro = gsap
         .timeline({ paused: true })
-        .from("[data-letter]", { yPercent: 190, duration: 0.6, stagger: 0.04, ease: "back.out(1.7)" }, 0)
-        .fromTo(clock.current, { speed: RUSH }, { speed: 1, duration: 1.4, ease: "sine.inOut" }, 1.2)
-        .from("[data-lockup]", { scale: 0.4, duration: 1, ease: "power4.inOut" }, 1.5)
-        .from(first, { x: () => (first.parentElement!.offsetWidth - first.offsetWidth) / 2, duration: 0.95, ease: "power2.inOut" }, 2)
-        .from("[data-planet]", { y: () => -window.innerHeight * 1.1, rotation: -12, duration: 1.15, ease: "power4.out" }, 2.6)
-        .from("[data-star]", { x: () => window.innerWidth * 0.42, y: () => -window.innerHeight * 0.46, rotation: 150, duration: 0.8, ease: "power2.out" }, 2.6)
-        .from("[data-planet], [data-star]", { autoAlpha: 0, duration: 0.07 }, 2.6)
-        .call(markIntroDone, [], 3.4)
-        .from("[data-mark]", { opacity: 0, duration: 0.8, stagger: 0.09 }, 3.5);
+        .set(document.querySelector("header"), { visibility: "visible", opacity: 1 }, 0.45)
+        .from("[data-letter]", { yPercent: 190, duration: 0.5, stagger: 0.03, ease: "back.out(1.7)" }, 0)
+        .from("[data-mark]", { opacity: 0, duration: 0.4, stagger: 0.03 }, 0.45)
+        .fromTo(clock.current, { speed: RUSH }, { speed: 1, duration: 1, ease: "sine.inOut" }, 0.7)
+        .from("[data-planet]", { y: () => -window.innerHeight * 1.1, rotation: -12, duration: 0.8, ease: "power4.out" }, 0.6)
+        .from("[data-star]", { x: () => window.innerWidth * 0.42, y: () => -window.innerHeight * 0.46, rotation: 150, duration: 0.6, ease: "power2.out" }, 0.6)
+        .from("[data-planet], [data-star]", { autoAlpha: 0, duration: 0.07 }, 0.6)
+        .from("[data-lockup]", { scale: 0.4, duration: 0.8, ease: "power4.inOut" }, 0.85)
+        .from(first, { x: () => (first.parentElement!.offsetWidth - first.offsetWidth) / 2, duration: 0.7, ease: "power2.inOut" }, 1.1)
+        .call(markIntroDone, [], 1.8);
 
       const skip = () => intro.progress(1);
       window.addEventListener("pointerdown", skip, { once: true });
