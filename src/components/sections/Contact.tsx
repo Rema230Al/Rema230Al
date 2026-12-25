@@ -10,7 +10,7 @@ import Aurora from "@/components/ui/Aurora";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 // Planet colour per channel, in CONTACT.links order
-const COLORS = ["#ff9f7a", "#5a86ff", "#a8f0f5", "#f5e3bb"];
+const COLORS = ["#ff9f7a", "#5a86ff", "#a8f0f5", "#b79cff", "#f5e3bb"];
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);

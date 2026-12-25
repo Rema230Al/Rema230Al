@@ -218,6 +218,7 @@ export const CONTACT = {
       href: "https://www.linkedin.com/in/remas-alsulami-859569380/",
     },
     { label: "GitHub", value: "github.remas-alsulami", href: "https://github.com/Rema230Al" },
+    { label: "X", value: "x.com/iire_s", href: "https://x.com/iire_s" },
     {
       label: "Resume",
       value: "Available as PDF",
