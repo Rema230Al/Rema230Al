@@ -18,11 +18,13 @@ export const MISSIONS = [
 export type BadgeStep = {
   id: string; // also the scene image: /assets/badge/<id>.webp
   accent: string;
+  logo: string;
   title: string[]; // printed large on the badge
   small: string[]; // printed under the title
-  logo?: { name: string; src?: string }; // without src the badge shows a labelled placeholder
+  tab: string;
   heading: string;
-  text: string;
+  meta: string;
+  text: string[];
 };
 
 export const ABOUT = {
@@ -32,36 +34,44 @@ export const ABOUT = {
     {
       id: "name",
       accent: "#45c98f",
+      logo: "/assets/badge/uj-logo.svg",
       title: ["REMAS", "ALSULAMI"],
       small: ["Software engineer"],
-      heading: "Software engineer",
-      text: "[About me: text to add]",
-    },
-    {
-      id: "stack",
-      accent: "#45c98f",
-      title: ["Frontend /", "Backend"],
-      small: [],
-      heading: "Frontend / Backend",
-      text: "[Frontend / Backend skills: text to add]",
+      tab: "Student",
+      heading: "Full-stack developer",
+      meta: "Software Engineering · University of Jeddah · 2023–2027",
+      text: [
+        "I'm Remas, a software engineering student at the University of Jeddah. I build web apps from both sides, frontend and backend.",
+        "My projects include Medixa, a healthcare platform that checks drug interactions, and ReceiptVault, an app that scans receipts and saves their details.",
+      ],
     },
     {
       id: "tuwaiq",
-      accent: "#9a6bea",
+      accent: "#9c75ff",
+      logo: "/assets/badge/tuwaiq-logo.webp",
       title: ["Co-Leader"],
       small: ["Tuwaiq Club", "Programming track"],
-      logo: { name: "Tuwaiq Club" },
-      heading: "Co-Leader, Tuwaiq Club",
-      text: "[Tuwaiq Club role: text to add]",
+      tab: "Co-Leader",
+      heading: "Programming Track Co-Leader",
+      meta: "Tuwaiq Club · University of Jeddah · 2026–2027",
+      text: [
+        "I work with the track lead to build the track's plan and choose activities that match what members want to learn. I also look for ways to keep the members active.",
+        "To hear from them, I built an interactive survey instead of a normal form, and all 29 members answered.",
+      ],
     },
     {
       id: "bahr",
-      accent: "#3b86f0",
+      accent: "#3992db",
+      logo: "/assets/badge/bahr-logo.webp",
       title: ["Bahr"],
       small: ["Remote"],
-      logo: { name: "Bahr" },
-      heading: "Bahr, Remote",
-      text: "[Bahr job title, start date and what I do: text to add]",
+      tab: "Bahr",
+      heading: "Building at Bahr",
+      meta: "Bahr · Remote",
+      text: [
+        "I build web and app projects, so I'm not limited to one type of work. I also redesigned the company's full website.",
+        "It's flexible, so I get to try different things and learn while I build. One example is a benchmark I've been working on.",
+      ],
     },
   ] satisfies BadgeStep[],
 };

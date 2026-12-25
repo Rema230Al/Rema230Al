@@ -4,7 +4,7 @@ const WIDTH = 1470;
 const HEIGHT = 2100;
 const LEFT = 95;
 const INK = "#f5f5f0";
-const LOGO = { x: LEFT, y: 330, width: 620, height: 300 };
+const LOGO = { y: 290, width: 620, height: 350 };
 
 const loadImage = async (src: string) => {
   const image = new Image();
@@ -16,11 +16,10 @@ const loadImage = async (src: string) => {
 const fontFamily = (variable: string) => getComputedStyle(document.documentElement).getPropertyValue(variable);
 
 async function loadFonts() {
-  const fonts = { name: fontFamily("--font-anybody"), text: fontFamily("--font-inter-tight"), label: fontFamily("--font-jetbrains") };
+  const fonts = { name: fontFamily("--font-anybody"), text: fontFamily("--font-inter-tight") };
   await Promise.all([
     document.fonts.load(`900 100px ${fonts.name}`),
     document.fonts.load(`500 100px ${fonts.text}`),
-    document.fonts.load(`500 100px ${fonts.label}`),
   ]);
   return fonts;
 }
@@ -35,34 +34,15 @@ export function createCanvas(width: number, height: number, draw: (ctx: CanvasRe
   return canvas;
 }
 
-function drawLogo(ctx: CanvasRenderingContext2D, name: string, image: HTMLImageElement | undefined, fonts: BadgeFonts) {
-  const { x, y, width, height } = LOGO;
-  if (image) {
-    const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
-    ctx.drawImage(image, x, y, image.naturalWidth * scale, image.naturalHeight * scale);
-    return;
-  }
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 4;
-  ctx.setLineDash([22, 16]);
-  ctx.strokeRect(x, y, width, height);
-  ctx.textAlign = "center";
-  ctx.font = `500 56px ${fonts.label}`;
-  ctx.fillText(name, x + width / 2, y + height / 2 - 14);
-  ctx.fillText("logo to add", x + width / 2, y + height / 2 + 62);
-  ctx.textAlign = "left";
-}
-
 async function drawFace({ id, title, small, logo }: BadgeStep, fonts: BadgeFonts) {
-  const [scene, logoImage] = await Promise.all([
-    loadImage(`/assets/badge/${id}.webp`),
-    logo?.src ? loadImage(logo.src) : undefined,
-  ]);
+  const [scene, mark] = await Promise.all([loadImage(`/assets/badge/${id}.webp`), loadImage(logo)]);
 
   return createCanvas(WIDTH, HEIGHT, (ctx) => {
     ctx.drawImage(scene, 0, 0, WIDTH, HEIGHT);
+    const scale = Math.min(LOGO.width / mark.naturalWidth, LOGO.height / mark.naturalHeight);
+    ctx.drawImage(mark, LEFT, LOGO.y, mark.naturalWidth * scale, mark.naturalHeight * scale);
+
     ctx.fillStyle = INK;
-    if (logo) drawLogo(ctx, logo.name, logoImage, fonts);
 
     let y = HEIGHT - 105;
     ctx.font = `500 84px ${fonts.text}`;

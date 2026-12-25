@@ -3,15 +3,13 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
-import { pad2 } from "@/lib/format";
 import { DROP_SECONDS } from "@/lib/badgeDrop";
 import type { BadgeMotion } from "@/lib/badgeScene";
 import { ABOUT } from "@/data/content";
 import Badge from "@/components/ui/Badge";
-import SectionHeading from "@/components/ui/SectionHeading";
 import s from "./About.module.css";
 
-const HOLD = 0.7;
+const HOLD = 1;
 const STRIDE = HOLD + 1;
 const LENGTH = (ABOUT.steps.length - 1) * STRIDE + HOLD;
 
@@ -69,7 +67,11 @@ export default function About() {
           .fromTo(step, { opacity: 0, y: slide }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, flip + 0.6);
         if (still) story.to("[data-badge]", { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1 }, flip);
       });
-      story.to({}, { duration: HOLD });
+      gsap.utils.toArray<HTMLElement>("[data-fill]").forEach((fill, i) => {
+        const from = Math.max(0, i * STRIDE - 0.5);
+        const to = Math.min(LENGTH, (i + 1) * STRIDE - 0.5);
+        story.from(fill, { scaleX: 0, duration: to - from }, from);
+      });
     },
     { scope: root },
   );
@@ -82,15 +84,29 @@ export default function About() {
           <Badge steps={ABOUT.steps} motion={motion} />
         </div>
         <div data-talk className={s.talk}>
-          <SectionHeading chapter={ABOUT.chapter} title={ABOUT.title} />
+          <h2 className="label">
+            {ABOUT.chapter} / {ABOUT.title}
+          </h2>
           <div className={s.steps}>
-            {ABOUT.steps.map(({ id, heading, text }, i) => (
+            {ABOUT.steps.map(({ id, heading, meta, text }) => (
               <div key={id} data-step className={s.step}>
-                <p aria-hidden className={`label ${s.count}`}>
-                  {pad2(i + 1)} / {pad2(ABOUT.steps.length)}
-                </p>
-                <h3 className={s.heading}>{heading}</h3>
-                <p className={s.text}>{text}</p>
+                <h3 className={`display ${s.heading}`}>{heading}</h3>
+                <p className={s.meta}>{meta}</p>
+                {text.map((paragraph) => (
+                  <p key={paragraph} className={s.text}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div aria-hidden className={s.tabs}>
+            {ABOUT.steps.map(({ id, tab }) => (
+              <div key={id}>
+                <span className={s.track}>
+                  <span data-fill className={s.fill} />
+                </span>
+                {tab}
               </div>
             ))}
           </div>

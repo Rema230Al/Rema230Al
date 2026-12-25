@@ -11,6 +11,8 @@ const BEVEL = 0.012;
 const CLIP_Y = 1.93;
 const STRAP_HALF = 0.125;
 const STRAP_ROWS = 48;
+const MOBILE_TOP = 116;
+const MOBILE_TEXT = 460;
 const SUN = new THREE.Vector3(-3.6, 4.6, 8);
 
 const roundedRect = <T extends THREE.Path>(path: T, width: number, height: number, radius: number, y = 0) => {
@@ -247,10 +249,11 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 2 : 1.75));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const view = wide ? Math.max(5.35, 7.9 / camera.aspect) : Math.max(7.8, 3.6 / camera.aspect);
+    const cardHeight = THREE.MathUtils.clamp(height - MOBILE_TEXT, 150, 330);
+    const view = wide ? Math.max(5.35, 7.9 / camera.aspect) : (HEIGHT * height) / cardHeight;
     camera.position.z = view / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     camera.updateProjectionMatrix();
-    home.set(wide ? -view * camera.aspect * 0.21 : 0, wide ? -0.45 : view * 0.315 - 1.5, 0);
+    home.set(wide ? -view * camera.aspect * 0.21 : 0, wide ? -0.45 : view * (0.5 - MOBILE_TOP / height) - HEIGHT / 2, 0);
     anchor.set(home.x, view / 2 + 1.2, 0);
     dropHeight = view / 2 - home.y + 2.2;
   };
