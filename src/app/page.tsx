@@ -13,7 +13,7 @@ export default function Home() {
       <Skills />
       <Projects />
       {/* clips Contact's planet horizon, which can sink into the footer and below the page bottom */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden rounded-t-[2.5rem] border-t border-ink/15">
         <Contact />
         <Footer />
       </div>

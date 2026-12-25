@@ -11,6 +11,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  min-height: 100svh;
   padding: 16svh var(--gutter) clamp(5rem, 12vh, 9rem);
 }
 

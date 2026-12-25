@@ -87,14 +87,14 @@ export default function Skills() {
       media.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => groups.forEach((group) => drawInOrder([group])));
       media.add("(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.to(groups, {
-          y: (i) => [-30, -100, -60][i],
+          y: (i) => [-8, -24, -16][i],
           ease: "none",
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: "bottom top",
+            end: "+=60%",
+            pin: true,
             scrub: 0.3,
-            snap: { snapTo: [0, 1], duration: { min: 0.5, max: 0.9 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
           },
         });
       });
