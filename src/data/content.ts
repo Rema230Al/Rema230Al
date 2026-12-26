@@ -107,7 +107,6 @@ export type ProjectItem = {
   github?: string;
   website?: string;
   image?: { src: string; width: number; height: number };
-  globe?: [x: number, y: number, size: number];
   shots?: Media[]; // several screenshots, overlapped in one frame, each with its own link
   video?: ProjectVideo;
   planet: PlanetSlug;
@@ -176,7 +175,6 @@ export const PROJECTS = {
       github: "https://github.com/Rema230Al/Medixa",
       website: "https://medixa.onrender.com/",
       image: { src: "/assets/Project2.webp", width: 939, height: 652 },
-      globe: [391, 70, 298],
       planet: "neptune",
     },
     {
@@ -188,7 +186,6 @@ export const PROJECTS = {
       github: "https://github.com/Rema230Al/galleria-art",
       website: "https://receiptvault-7iwg.onrender.com/",
       image: { src: "/assets/mockP3.webp", width: 941, height: 673 },
-      globe: [190, 108, 268],
       planet: "mars",
     },
     {
@@ -199,7 +196,6 @@ export const PROJECTS = {
       desc: ["A full-stack web platform connecting artists and buyers, enabling users to browse, purchase, and request custom artwork. Features include user authentication, a personal wishlist, and a commission system with server-side email handling using NodeMailer — along with a WebAR feature that lets buyers visualize artworks in their real space before purchasing"],
       github: "https://github.com/Rema230Al/Atelier",
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
-      globe: [350, 152, 176],
       planet: "saturn",
     },
   ] satisfies ProjectItem[],

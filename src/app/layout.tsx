@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>
-          <style>{`html.intro-lock,html.intro-lock body{overflow:auto}html.intro-lock :is([data-mark],[data-star],[data-planet],header){visibility:visible;opacity:1}html.intro-lock [data-lockup]{scale:1}`}</style>
+          <style>{`html.intro-lock,html.intro-lock body{overflow:auto}html.intro-lock :is([data-mark],[data-star],header){visibility:visible;opacity:1}html.intro-lock [data-lockup]{scale:1}`}</style>
         </noscript>
       </head>
       <body>

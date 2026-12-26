@@ -43,7 +43,6 @@ export function createShader(canvas: HTMLCanvasElement, fragment: string) {
     gl,
     set: (name: string, x: number, y?: number) =>
       changes.set(name, () => (y === undefined ? gl.uniform1f(locate(name), x) : gl.uniform2f(locate(name), x, y))),
-    setTexture: (name: string, unit: number) => changes.set(name, () => gl.uniform1i(locate(name), unit)),
     resize: (width: number, height: number) => {
       canvas.width = Math.round(width);
       canvas.height = Math.round(height);

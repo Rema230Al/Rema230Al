@@ -19,7 +19,7 @@
   display: grid;
   place-items: center;
 }
-:global(html.intro-lock) :is([data-mark], [data-star], [data-planet]) {
+:global(html.intro-lock) :is([data-mark], [data-star]) {
   visibility: hidden;
 }
 :global(html.intro-lock) .lockup {
@@ -41,7 +41,6 @@
   --width: min(56vw, (100svh - 330px) / 0.3);
   --size: calc(var(--width) / 6.073);
   --gap: calc(var(--width) * 0.06);
-  --side: calc(var(--width) * 0.235);
   position: relative;
   isolation: isolate;
   width: var(--width);
@@ -76,42 +75,18 @@
 }
 
 .star {
-  --star: max(24px, var(--width) * 0.066);
+  --star: calc(var(--width) * 0.15);
   position: absolute;
-  left: calc(var(--width) + var(--star) * 0.08);
-  top: calc(var(--size) * 1.35 + var(--gap) - var(--star) * 0.95);
+  right: calc(var(--width) * 0.1);
+  top: calc(var(--size) * 0.3375 - var(--star) * 0.5);
   width: var(--star);
   height: var(--star);
   overflow: visible;
   fill: var(--color-ink);
 }
-.planet {
-  position: absolute;
-  z-index: -1;
-  top: calc(var(--size) * 0.3375 - var(--side) * 0.54);
-  right: calc(var(--side) * 0.06);
-  width: var(--side);
-  height: var(--side);
-  border-radius: 50%;
-  rotate: 5deg;
-}
-.globe {
-  position: absolute;
-  inset: -39%;
-  width: 178%;
-  max-width: none;
-  height: 178%;
-  pointer-events: none;
-}
 
 @media (max-width: 760px) {
   .lockup {
-    --width: min(76vw, (100svh - 330px) / 1.2);
-    --side: calc(var(--width) * 0.72);
-    padding-bottom: calc(var(--side) * 1.2);
-  }
-  .planet {
-    top: calc(var(--size) * 1.35 + var(--gap) + var(--side) * 0.14);
-    right: calc((var(--width) - var(--side)) / 2);
+    --width: 86vw;
   }
 }
