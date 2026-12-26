@@ -36,8 +36,8 @@ export const ABOUT = {
       heading: "Software Engineering Student",
       meta: "University of Jeddah · 2023–2027",
       text: [
-        "I work across the full stack, with a focus on building products that are clear and easy to use.",
-        "Lately I've been getting into DevOps and infrastructure, the side of software that keeps it running after launch.",
+        "I work across frontend and backend, applying software engineering principles to design products that are easy to use.",
+        "Lately I've been exploring other areas of software beyond web development.",
       ],
     },
     {
@@ -65,7 +65,7 @@ export const ABOUT = {
       meta: "Bahr · Remote",
       text: [
         "I work on web and app projects, handling both the user experience and the development behind it.",
-        "I led the redesign of the company website, and I'm currently developing a benchmark.",
+        "I led the design of the company website, and I'm currently developing a benchmark.",
       ],
     },
   ] satisfies BadgeStep[],
