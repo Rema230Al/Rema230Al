@@ -53,21 +53,11 @@ async function drawFace({ id, title, small, logo }: BadgeStep, fonts: BadgeFonts
     }
     y -= small.length ? 26 : 0;
 
-    let size = 218;
-    if (id === "name") {
-      ctx.letterSpacing = "0px";
-      ctx.fontStretch = "expanded";
-      ctx.font = `900 100px ${fonts.name}`;
-      const widest = Math.max(...title.map((line) => ctx.measureText(line).width));
-      size = (100 * (WIDTH - LEFT * 2)) / widest;
-      ctx.font = `900 ${size}px ${fonts.name}`;
-    } else {
-      ctx.letterSpacing = "-10px";
-      ctx.font = `500 ${size}px ${fonts.text}`;
-    }
+    ctx.letterSpacing = "-10px";
+    ctx.font = `500 218px ${fonts.text}`;
     for (const line of title.toReversed()) {
       ctx.fillText(line, LEFT, y);
-      y -= size * (id === "name" ? 0.84 : 1.02);
+      y -= 222;
     }
   });
 }

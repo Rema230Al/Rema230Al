@@ -30,7 +30,7 @@ export const ABOUT = {
       id: "name",
       accent: "#45c98f",
       logo: "/assets/badge/uj-logo.svg",
-      title: ["REMAS", "ALSULAMI"],
+      title: ["Remas", "Alsulami"],
       small: ["Software engineer"],
       tab: "Student",
       heading: "Software Engineering Student",
