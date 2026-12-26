@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP, type ScrollTrigger } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import type { BadgeMotion } from "@/lib/badgeScene";
 import { ABOUT } from "@/data/content";
@@ -9,9 +9,20 @@ import Badge from "@/components/ui/Badge";
 import s from "./About.module.css";
 
 const ENTRY = 1.6;
-const STORY = ABOUT.steps.length - 1;
+const HOLD = 1;
+const STRIDE = HOLD + 1;
+const STORY = (ABOUT.steps.length - 1) * STRIDE + HOLD;
 const LENGTH = ENTRY + STORY + ENTRY;
-const STOPS = [0, ...ABOUT.steps.map((_, i) => ENTRY + i), LENGTH].map((time) => time / LENGTH);
+
+const snapToStep = (progress: number, self?: ScrollTrigger) => {
+  const time = progress * LENGTH;
+  const forward = self?.direction === 1;
+  if (time < ENTRY) return forward ? ENTRY / LENGTH : 0;
+  if (time > ENTRY + STORY) return forward ? 1 : (ENTRY + STORY) / LENGTH;
+  const start = ENTRY + Math.floor((time - ENTRY) / STRIDE) * STRIDE;
+  if (time - start <= HOLD) return progress;
+  return (start + (forward ? STRIDE : HOLD)) / LENGTH;
+};
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -32,7 +43,7 @@ export default function About() {
           start: "top top",
           end: "bottom bottom",
           scrub: still || 0.3,
-          snap: still ? undefined : { snapTo: STOPS, duration: { min: 0.5, max: 0.9 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
+          snap: still ? undefined : { snapTo: snapToStep, duration: { min: 0.6, max: 1.2 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
         },
       });
 
@@ -50,7 +61,7 @@ export default function About() {
       }
 
       steps.slice(1).forEach((step, i) => {
-        const flip = ENTRY + i;
+        const flip = ENTRY + i * STRIDE + HOLD;
         story
           .to(motion.current, { step: i + 1, duration: 1, ease: "sine.inOut" }, flip)
           .to(steps[i], { opacity: 0, y: -slide, duration: 0.35 }, flip + 0.05)
@@ -59,10 +70,10 @@ export default function About() {
         if (still) story.fromTo("[data-badge]", { opacity: 1 }, { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1, immediateRender: false }, flip);
       });
       gsap.utils.toArray<HTMLElement>("[data-tab]").forEach((tab, i) => {
-        const arrival = ENTRY + i - 0.6;
+        const arrival = ENTRY + i * STRIDE - 0.6;
         story
           .from(tab, { opacity: 0, y: slide / 2, duration: 0.3 }, arrival)
-          .from(tab.firstElementChild!.firstElementChild, { scaleX: 0, duration: 0.6 }, arrival);
+          .from(tab.firstElementChild!.firstElementChild, { scaleX: 0, duration: HOLD + 0.6 }, arrival);
       });
       story.set({}, {}, LENGTH);
     },
