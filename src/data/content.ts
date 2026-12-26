@@ -36,8 +36,8 @@ export const ABOUT = {
       heading: "Software Engineering Student",
       meta: "University of Jeddah · 2023–2027",
       text: [
-        "I build full-stack web applications, covering frontend, backend, databases and REST APIs.",
-        "Currently exploring DevOps, CI/CD and cloud infrastructure.",
+        "I work across the full stack, with a focus on building products that are clear and easy to use.",
+        "Lately I've been getting into DevOps and infrastructure, the side of software that keeps it running after launch.",
       ],
     },
     {
@@ -50,8 +50,8 @@ export const ABOUT = {
       heading: "Programming Track Co-Leader",
       meta: "Tuwaiq Club · University of Jeddah · 2026–2027",
       text: [
-        "I co-lead the track through planning, task delegation and team coordination.",
-        "I also organize technical activities and use member feedback to set priorities.",
+        "I help lead the programming track, from setting its plan to delegating tasks and coordinating the team.",
+        "Member feedback shapes our activities, so each one covers something they want to learn.",
       ],
     },
     {
@@ -64,8 +64,8 @@ export const ABOUT = {
       heading: "Building at Bahr",
       meta: "Bahr · Remote",
       text: [
-        "I develop web and app projects across the full stack, from UX design to frontend and backend.",
-        "I also led the company website redesign and work on benchmark development.",
+        "I work on web and app projects, handling both the user experience and the development behind it.",
+        "I led the redesign of the company website, and I'm currently developing a benchmark.",
       ],
     },
   ] satisfies BadgeStep[],
