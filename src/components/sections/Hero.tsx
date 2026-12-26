@@ -31,7 +31,7 @@ export default function Hero() {
           })
           .to("[data-line]", { x: (i) => (i ? 1 : -1) * window.innerWidth * 0.55 }, 0)
           .to("[data-star]", { scale: 0.4, rotation: 72 }, 0);
-        gsap.to("[data-star] path", {
+        gsap.to("[data-star] g", {
           scale: 1.16,
           svgOrigin: "0 0",
           duration: 1.5,
@@ -98,7 +98,19 @@ export default function Hero() {
             ))}
           </h1>
           <svg data-star viewBox="-50 -50 100 100" aria-hidden className={s.star}>
-            <path d="M4-49C5-28 6-14 9-10C14-7 30-10 49-12C32-5 15 1 12 6C11 11 21 28 31 45C17 31 5 15 0 14C-5 15-17 28-32 43C-23 27-12 11-11 6C-13 2-31-8-48-15C-30-12-14-7-9-9C-6-13 0-30 4-49Z" />
+            <radialGradient id="star-body" gradientUnits="userSpaceOnUse" cx="-7" cy="-9" r="115">
+              <stop offset="0.22" stopColor="currentColor" />
+              <stop offset="1" stopColor="#05070f" />
+            </radialGradient>
+            <radialGradient id="star-shine" gradientUnits="userSpaceOnUse" cx="-5" cy="-7" r="20">
+              <stop stopColor="#fff" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <g>
+              {["star-body", "star-shine"].map((fill) => (
+                <path key={fill} fill={`url(#${fill})`} d="M5-58C7-37 9-21 14-15C21-10 33-10 46-12C33-3 21 3 18 9C18 18 27 35 37 53C21 40 8 25 1 22C-6 23-15 29-25 38C-21 27-16 17-17 9C-20 1-36-9-54-20C-35-18-20-14-15-16C-9-22-1-39 5-58Z" />
+              ))}
+            </g>
           </svg>
         </div>
         <StarMarks style={{ bottom: 28 }} />

@@ -81,7 +81,8 @@
   width: var(--star);
   height: var(--star);
   overflow: visible;
-  fill: var(--color-ink);
+  color: #f5e3bb;
+  filter: drop-shadow(0 0 calc(var(--star) * 0.2) color-mix(in srgb, currentColor 60%, transparent));
 }
 
 @media (max-width: 760px) {
