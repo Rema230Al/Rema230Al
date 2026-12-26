@@ -57,9 +57,18 @@
   border-bottom: 1px solid var(--line);
 }
 .item {
+  --rule: 1;
   scroll-margin-top: 4.5rem;
   position: relative;
-  border-top: 1px solid var(--line);
+}
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(var(--rule));
+  transform-origin: left;
 }
 .rowHeading {
   margin: 0;
@@ -147,6 +156,11 @@
   transform: scaleY(var(--sy));
   transform-origin: 50% 100%;
   transition: transform 0.7s var(--ease);
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
 }
 
 .kind {

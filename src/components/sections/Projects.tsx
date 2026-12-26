@@ -13,12 +13,17 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectDemo from "./ProjectDemo";
 import s from "./Projects.module.css";
 
-/** The name as words, so long names can wrap between words on small screens. */
 function Name({ title }: { title: string }) {
   const words = title.toUpperCase().split(" ");
   return words.map((w, i) => (
     <span key={i}>
-      <span className={s.word}>{w}</span>
+      <span className={s.word}>
+        {[...w].map((letter, k) => (
+          <span key={k} className={s.letter}>
+            {letter}
+          </span>
+        ))}
+      </span>
       {i < words.length - 1 && " "}
     </span>
   ));
@@ -40,14 +45,26 @@ export default function Projects() {
   useGSAP(
     () => {
       if (prefersReducedNow()) return;
-      gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row, i) => {
-        gsap.from(row, {
-          x: (i % 2 ? 1 : -1) * window.innerWidth * 0.3,
-          opacity: 0,
-          ease: "power2.out",
-          scrollTrigger: { trigger: row.parentElement, start: "top bottom", end: "top 70%", scrub: 0.3 },
-        });
+      const entrances = new Map(
+        gsap.utils.toArray<HTMLElement>("li", list.current).map((item) => {
+          const q = gsap.utils.selector(item);
+          const entrance = gsap
+            .timeline({ paused: true })
+            .from(item, { "--rule": 0, duration: 0.9, ease: "power3.inOut" }, 0)
+            .from(q(`.${s.nameOutline} .${s.letter}`), { scaleY: 0, force3D: false, duration: 0.9, ease: "expo.out", stagger: 0.028 }, 0.2)
+            .from(q("[data-detail]"), { opacity: 0, duration: 0.5 }, 0.55);
+          return [item as Element, entrance];
+        }),
+      );
+      ScrollTrigger.batch([...entrances.keys()], {
+        start: "top 92%",
+        onEnter: (items) =>
+          items
+            .map((item) => entrances.get(item)!)
+            .filter((entrance) => !entrance.progress())
+            .forEach((entrance, i) => entrance.delay(i * 0.13).restart(true)),
       });
+      ScrollTrigger.create({ trigger: list.current, onLeaveBack: () => entrances.forEach((entrance) => entrance.pause(0)) });
       gsap
         .timeline({
           defaults: { ease: "none" },
@@ -112,22 +129,22 @@ export default function Projects() {
                 <h3 className={s.rowHeading}>
                   <button
                     type="button"
-                    data-row
                     className={s.row}
                     aria-expanded={isOpen}
                     aria-controls={`exhibit-${p.id}`}
                     onClick={() => toggle(p.id)}
                   >
-                    <span className={s.name}>
+                    <span className="sr-only">{p.title}</span>
+                    <span aria-hidden className={s.name}>
                       <span className={s.nameOutline}>
                         <Name title={p.title} />
                       </span>
-                      <span aria-hidden className={s.nameSolid}>
+                      <span className={s.nameSolid}>
                         <Name title={p.title} />
                       </span>
                     </span>
-                    <span className={s.kind}>{p.category}</span>
-                    <span aria-hidden className={s.toggle}>
+                    <span data-detail className={s.kind}>{p.category}</span>
+                    <span aria-hidden data-detail className={s.toggle}>
                       <span className={s.toggleRing} />
                       <span className={s.toggleSat}>
                         <span className={s.toggleSatX}>
