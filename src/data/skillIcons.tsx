@@ -13,6 +13,8 @@ import {
   SiOpenjdk,
   SiPostman,
   SiPython,
+  SiReact,
+  SiTypescript,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { LuRefreshCw, LuScanText } from "react-icons/lu";
@@ -25,9 +27,11 @@ import { TbApi, TbCardboards, TbPlugConnected } from "react-icons/tb";
 export const SKILL_ICONS: Record<string, IconType[]> = {
   "HTML & CSS": [SiHtml5, SiCss],
   JavaScript: [SiJavascript],
+  TypeScript: [SiTypescript],
   Python: [SiPython],
   Java: [SiOpenjdk],
   "Tesseract.js": [LuScanText], // OCR: scanning text
+  React: [SiReact],
   "Node.js": [SiNodedotjs],
   "Express.js": [SiExpress],
   WebXR: [TbCardboards], // VR headset

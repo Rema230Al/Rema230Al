@@ -76,10 +76,10 @@ export const SKILLS = {
   title: "Skills",
   desc: "Technologies and tools I work with to bring ideas to life",
   groups: [
-    { title: "Development", items: ["HTML & CSS", "JavaScript", "Python", "Java"] },
+    { title: "Development", items: ["HTML & CSS", "JavaScript", "TypeScript", "Python", "Java"] },
     {
       title: "Technologies",
-      items: ["Tesseract.js", "Node.js", "Express.js", "WebXR", "WebSockets", "REST APIs", "SQL & MongoDB"],
+      items: ["Tesseract.js", "React", "Node.js", "Express.js", "WebXR", "WebSockets", "REST APIs", "SQL & MongoDB"],
     },
     { title: "Workflow & Tools", items: ["VS Code", "Figma", "Git & GitHub", "Postman", "Agile & Scrum"] },
   ],
