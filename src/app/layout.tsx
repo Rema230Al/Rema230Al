@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Inter_Tight, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Anybody, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
@@ -32,13 +32,6 @@ const anybody = Anybody({
   display: "block",
 });
 
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = {
   title: "Remas Nafea Alsulami — Software Engineer",
 };
@@ -52,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} ${schibsted.variable} intro-lock`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${anybody.variable} intro-lock`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>

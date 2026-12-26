@@ -4,12 +4,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-schibsted);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  color: #a3a39e;
 }
 .marks svg {
   width: auto;
@@ -31,9 +25,6 @@
 }
 
 @media (max-width: 760px) {
-  .marks {
-    font-size: 11px;
-  }
   .marks svg {
     height: 7px;
   }

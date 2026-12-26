@@ -10,11 +10,6 @@ export const NAV_LINKS = [
 
 export const HERO = { name: ["Remas", "Alsulami"] };
 
-export const MISSIONS = [
-  { code: "51-G", title: "STS-51-G, 1985: the first Saudi in space" },
-  { code: "AX-2", title: "Ax-2, 2023: the first Saudi woman in space" },
-];
-
 export type BadgeStep = {
   id: string; // also the scene image: /assets/badge/<id>.webp
   accent: string;

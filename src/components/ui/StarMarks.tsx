@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { MISSIONS } from "@/data/content";
 import s from "./StarMarks.module.css";
 
 const MAGNITUDES = [4.6, 3.8, 3, 2.3, 1.6, 1];
@@ -24,13 +23,9 @@ function VariableStar() {
 }
 
 export default function StarMarks({ style }: { style: CSSProperties }) {
-  const [first, second] = MISSIONS;
   return (
     <div className={s.marks} style={style}>
       <Magnitudes />
-      <span data-mark title={first.title}>
-        {first.code}
-      </span>
       <span data-mark className={s.symbols}>
         <VariableStar />
         <svg viewBox="0 0 20 12" aria-hidden>
@@ -38,9 +33,6 @@ export default function StarMarks({ style }: { style: CSSProperties }) {
           <path d="M0 6H20" className={s.line} />
         </svg>
         <VariableStar />
-      </span>
-      <span data-mark title={second.title}>
-        {second.code}
       </span>
       <Magnitudes className={s.reverse} />
     </div>

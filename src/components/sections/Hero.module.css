@@ -4,7 +4,6 @@
   height: 100svh;
   min-height: 540px;
   overflow: clip;
-  background: var(--color-void);
 }
 .aurora {
   position: absolute;
