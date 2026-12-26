@@ -103,7 +103,7 @@ export type ProjectItem = {
   title: string;
   tags: string[];
   stats?: string[]; // shown instead of tags when there's no tech stack
-  desc: string;
+  desc: string[];
   github?: string;
   website?: string;
   image?: { src: string; width: number; height: number };
@@ -120,10 +120,14 @@ export const PROJECTS = {
   items: [
     {
       id: "bahr-ai",
-      category: "Website Redesign / Company Site",
+      category: "Full Stack / Company Site",
       title: "Bahr AI",
       tags: ["Astro", "TypeScript", "JavaScript scroll motion", "CSS animations", "Arabic + English (RTL)", "Cloudflare", "Google Analytics"],
-      desc: "I led the redesign of the website for Bahr AI, a software company in Jeddah. I researched how company websites work, then worked on the whole site, from the design to the frontend and backend. My main focus was the user experience: clear pages, easy navigation and a simple way to get in touch, in Arabic and English.",
+      desc: [
+        "The company website for Bahr AI, a software and AI company in Jeddah. Visitors can explore its services, products and client work, and send a project request straight to the team.",
+        "I led the redesign and worked across the full stack, from UX research and design to the finished pages and the contact form behind them, in Arabic and English.",
+        "The site is designed to be easy to follow: client projects stack like cards as you scroll, and blue brush strokes carry you from one section to the next.",
+      ],
       website: "https://bybahr.com",
       video: {
         src: "/assets/bahr-demo.mp4",
@@ -141,7 +145,7 @@ export const PROJECTS = {
       title: "Tuwaiq Survey",
       tags: [],
       stats: ["29/29 responded", "2 tracks"],
-      desc: "I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme.",
+      desc: ["I work with the track lead to plan activities around what our members actually want to learn. To understand them better, I built an interactive survey instead of a standard form, and all 29 members responded. I later adapted it for the 3D Printing Track with its own theme."],
       shots: [
         {
           src: "/assets/survey-programming.webp",
@@ -168,7 +172,7 @@ export const PROJECTS = {
       category: "Full Stack / Healthcare",
       title: "Medixa Platform",
       tags: ["HTML · CSS · JS", "Node.js", "Tesseract.js (OCR)", "MySQL", "NodeMailer", "Postman", "WebSockets"],
-      desc: "A full-stack healthcare web platform that helps users detect dangerous drug interactions instantly. Users can scan their medications using OCR instead of typing them manually, view a clear interaction table, and connect directly with a pharmacist through real-time chat powered by WebSockets. The platform also sends automated email notifications using NodeMailer.",
+      desc: ["A full-stack healthcare web platform that helps users detect dangerous drug interactions instantly. Users can scan their medications using OCR instead of typing them manually, view a clear interaction table, and connect directly with a pharmacist through real-time chat powered by WebSockets. The platform also sends automated email notifications using NodeMailer."],
       github: "https://github.com/Rema230Al/Medixa",
       website: "https://medixa.onrender.com/",
       image: { src: "/assets/Project2.webp", width: 939, height: 652 },
@@ -180,7 +184,7 @@ export const PROJECTS = {
       category: "Full Stack",
       title: "ReceiptVault",
       tags: ["HTML · CSS · JS", "Node.js", "Express", "JWT auth", "Tesseract.js (OCR)", "MongoDB", "Postman"],
-      desc: "ReceiptVault — a full-stack web app that lets users scan receipts, automatically extract key details (store, date, total) using OCR, and manage them in a personal digital archive.",
+      desc: ["ReceiptVault — a full-stack web app that lets users scan receipts, automatically extract key details (store, date, total) using OCR, and manage them in a personal digital archive."],
       github: "https://github.com/Rema230Al/galleria-art",
       website: "https://receiptvault-7iwg.onrender.com/",
       image: { src: "/assets/mockP3.webp", width: 941, height: 673 },
@@ -192,7 +196,7 @@ export const PROJECTS = {
       category: "WebXR / Augmented Reality",
       title: "Atelier",
       tags: ["HTML · CSS · JS", "Node.js", "Express", "MongoDB", "NodeMailer", "WebXR", "REST API", "Postman"],
-      desc: "A full-stack web platform connecting artists and buyers, enabling users to browse, purchase, and request custom artwork. Features include user authentication, a personal wishlist, and a commission system with server-side email handling using NodeMailer — along with a WebAR feature that lets buyers visualize artworks in their real space before purchasing",
+      desc: ["A full-stack web platform connecting artists and buyers, enabling users to browse, purchase, and request custom artwork. Features include user authentication, a personal wishlist, and a commission system with server-side email handling using NodeMailer — along with a WebAR feature that lets buyers visualize artworks in their real space before purchasing"],
       github: "https://github.com/Rema230Al/Atelier",
       image: { src: "/assets/Atelier.webp", width: 1080, height: 695 },
       globe: [350, 152, 176],

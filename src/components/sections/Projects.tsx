@@ -157,7 +157,11 @@ export default function Projects() {
                         {p.award.label}
                       </a>
                     )}
-                    <p className={s.summary}>{p.desc}</p>
+                    {p.desc.map((paragraph) => (
+                      <p key={paragraph} className={s.summary}>
+                        {paragraph}
+                      </p>
+                    ))}
                     {p.tags.length > 0 && (
                       <p className={s.stack}>
                         <span className="sr-only">Built with: </span>
