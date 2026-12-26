@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedNow } from "@/lib/hooks";
 import { revealOnScroll } from "@/lib/reveal";
 import { PLANET_COLOR } from "@/lib/planets";
+import { scrollToTarget } from "@/lib/scroll";
 import { PROJECTS } from "@/data/content";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectDemo from "./ProjectDemo";
@@ -68,6 +70,21 @@ export default function Projects() {
     return () => window.clearTimeout(t);
   }, [open]);
 
+  const toggle = (id: string) => {
+    const opening = id !== open;
+    const item = document.getElementById(id)!;
+    const before = item.getBoundingClientRect().top;
+    flushSync(() => setOpen(opening ? id : ""));
+    if (!opening) return;
+
+    ScrollTrigger.refresh();
+    scrollToTarget(window.scrollY + item.getBoundingClientRect().top - before, 0);
+
+    const page = root.current!.closest("section")!.getBoundingClientRect().top + window.scrollY;
+    const place = item.getBoundingClientRect().top - root.current!.getBoundingClientRect().top - Number(gsap.getProperty(list.current, "y"));
+    scrollToTarget(page + place - parseFloat(getComputedStyle(item).scrollMarginTop), prefersReducedNow() ? 0 : 0.8);
+  };
+
   return (
     <section id="projects" aria-label="Projects section">
       <div ref={root} className={s.projects}>
@@ -101,7 +118,7 @@ export default function Projects() {
                     className={s.row}
                     aria-expanded={isOpen}
                     aria-controls={`exhibit-${p.id}`}
-                    onClick={() => setOpen(isOpen ? "" : p.id)}
+                    onClick={() => toggle(p.id)}
                   >
                     <span className={s.name}>
                       <span className={s.nameOutline}>
