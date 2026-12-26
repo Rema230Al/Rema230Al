@@ -31,16 +31,15 @@ export default function Hero() {
           })
           .to("[data-line]", { x: (i) => (i ? 1 : -1) * window.innerWidth * 0.55 }, 0)
           .to("[data-star]", { scale: 0.4, rotation: 72 }, 0);
-        gsap
-          .timeline({
-            repeat: -1,
-            repeatDelay: 0.4,
-            repeatRefresh: true,
-            defaults: { svgOrigin: "0 0" },
-            scrollTrigger: { trigger: root.current, toggleActions: "play pause resume pause" },
-          })
-          .to("[data-star] path", { rotation: "+=72", duration: 1.6, ease: "power3.inOut" })
-          .to("[data-star] path", { scale: 0.7, duration: 0.8, ease: "sine.inOut", repeat: 1, yoyo: true }, 0);
+        gsap.to("[data-star] path", {
+          scale: 1.16,
+          svgOrigin: "0 0",
+          duration: 1.5,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
+          scrollTrigger: { trigger: root.current, toggleActions: "play pause resume pause" },
+        });
       }
       if (prefersReducedNow() || introSeen()) {
         markIntroDone();
