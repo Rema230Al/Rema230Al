@@ -445,12 +445,9 @@
   }
 }
 @media (max-width: 520px) {
-  /* ~11vw, but never wider than the row (a long single word like RECEIPTVAULT) */
-  .name {
-    --fs: min(11vw, calc(70vw / var(--em)));
-  }
+  .name,
   .item[data-open] .name {
-    --fs: min(11vw, calc(70vw / var(--em)));
+    --fs: 6.8vw;
   }
 }
 

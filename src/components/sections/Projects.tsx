@@ -100,15 +100,13 @@ export default function Projects() {
         <ul ref={list} className={s.list}>
           {PROJECTS.items.map((p) => {
             const isOpen = p.id === open;
-            // the longest word, in ems at the open (heavy) weight: lets phones size the name to fit
-            const em = Math.max(...p.title.split(" ").map((w) => w.length)) * 0.72;
             return (
               <li
                 key={p.id}
                 id={p.id}
                 className={s.item}
                 data-open={isOpen || undefined}
-                style={{ "--pc": PLANET_COLOR[p.planet], "--em": em } as CSSProperties}
+                style={{ "--pc": PLANET_COLOR[p.planet] } as CSSProperties}
               >
                 <span aria-hidden className={s.travel} />
                 <h3 className={s.rowHeading}>
