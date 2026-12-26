@@ -13,6 +13,7 @@ const HOLD = 1;
 const STRIDE = HOLD + 1;
 const STORY = (ABOUT.steps.length - 1) * STRIDE + HOLD;
 const LENGTH = ENTRY + STORY + ENTRY;
+const REST = HOLD / 2 / STRIDE;
 
 const snapToStep = (progress: number, self?: ScrollTrigger) => {
   const time = progress * LENGTH;
@@ -31,7 +32,7 @@ export default function About() {
   useGSAP(
     () => {
       const still = prefersReducedNow();
-      const slide = still ? 0 : 28;
+      const slide = still ? 0 : window.innerWidth > 760 ? 28 : 10;
       const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
       gsap.set(steps.slice(1), { opacity: 0 });
       gsap.set("[data-stage]", { visibility: "visible" });
@@ -42,14 +43,16 @@ export default function About() {
           trigger: root.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: still || 0.3,
-          snap: still ? undefined : { snapTo: snapToStep, duration: { min: 0.6, max: 1.2 }, delay: 0.06, inertia: false, ease: "power2.inOut" },
+          scrub: still || 0.8,
+          snap: still ? undefined : { snapTo: snapToStep, duration: { min: 0.6, max: 1.2 }, delay: 0.1, inertia: false, ease: "sine.inOut" },
         },
       });
 
       story
         .from("[data-glow]", { opacity: 0, duration: 0.5 }, ENTRY - 0.6)
-        .from("[data-talk]", { opacity: 0, y: slide * 3, duration: 0.6 }, ENTRY - 0.7);
+        .from("[data-talk]", { opacity: 0, y: slide * 3, duration: 0.6 }, ENTRY - 0.7)
+        .fromTo(motion.current, { step: -REST }, { step: ABOUT.steps.length - 1 + REST, duration: STORY }, ENTRY);
+      steps.forEach((step, i) => story.fromTo(step, { y: slide }, { y: -slide, duration: HOLD + 0.8 }, ENTRY + i * STRIDE - 0.4));
       if (still) {
         motion.current.fall = 1;
         story.from("[data-badge]", { opacity: 0, duration: 0.6 }, ENTRY - 0.7);
@@ -63,10 +66,9 @@ export default function About() {
       steps.slice(1).forEach((step, i) => {
         const flip = ENTRY + i * STRIDE + HOLD;
         story
-          .to(motion.current, { step: i + 1, duration: 1, ease: "sine.inOut" }, flip)
-          .to(steps[i], { opacity: 0, y: -slide, duration: 0.35 }, flip + 0.05)
+          .to(steps[i], { opacity: 0, duration: 0.35 }, flip + 0.05)
           .to(root.current, { "--accent": ABOUT.steps[i + 1].accent, duration: 0.7 }, flip + 0.15)
-          .fromTo(step, { opacity: 0, y: slide }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, flip + 0.6);
+          .to(step, { opacity: 1, duration: 0.35 }, flip + 0.6);
         if (still) story.fromTo("[data-badge]", { opacity: 1 }, { opacity: 0, duration: 0.45, repeat: 1, yoyo: true, repeatDelay: 0.1, immediateRender: false }, flip);
       });
       gsap.utils.toArray<HTMLElement>("[data-tab]").forEach((tab, i) => {

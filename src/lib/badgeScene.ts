@@ -218,14 +218,15 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
   };
 
   const render = ({ fall, step }: BadgeMotion, delta: number) => {
-    const from = Math.min(Math.floor(step), faces.length - 2);
+    const turn = step - 0.191 * Math.sin(2 * Math.PI * step) + 0.024 * Math.sin(4 * Math.PI * step);
+    const from = THREE.MathUtils.clamp(Math.floor(turn), 0, faces.length - 2);
     sides[from % 2].map = prints[from];
     sides[(from + 1) % 2].map = prints[from + 1];
 
     time += delta;
     sinceCatch = fall === 1 && !caught ? 0 : sinceCatch + delta;
     caught = fall === 1;
-    const yaw = still ? Math.round(step) * Math.PI : step * Math.PI;
+    const yaw = (still ? Math.round(step) : turn) * Math.PI;
     if (delta) {
       const push = THREE.MathUtils.clamp((yaw - lastYaw) / delta, -9, 9);
       swaySpeed += (-sway * 34 - swaySpeed * 4.2 + push * 0.42) * delta;
@@ -238,7 +239,7 @@ export function createBadge(canvas: HTMLCanvasElement, { fonts, faces }: BadgePr
     const reach = anchor.y - home.y - CLIP_Y;
     rig.position.set(home.x + Math.sin(angle) * reach, home.y + y + Math.sin(time * 0.8) * 0.025, 0);
     rig.rotation.set(pitch + Math.sin(time * 0.5) * 0.035, sway * 0.5, 0.05 + angle + roll + sway * 0.35);
-    card.rotation.y = yaw - 0.24 + Math.sin(time * 0.45) * 0.12;
+    card.rotation.y = yaw + Math.sin(time * 0.45) * 0.12;
     rig.updateMatrixWorld();
     sun.target.position.copy(rig.position);
     sun.position.copy(rig.position).add(SUN);
