@@ -33,11 +33,11 @@ export const ABOUT = {
       title: ["REMAS", "ALSULAMI"],
       small: ["Software engineer"],
       tab: "Student",
-      heading: "Full-stack developer",
-      meta: "Software Engineering · University of Jeddah · 2023–2027",
+      heading: "Software Engineering Student",
+      meta: "University of Jeddah · 2023–2027",
       text: [
-        "I'm Remas, a software engineering student at the University of Jeddah. I build web apps from both sides, frontend and backend.",
-        "My projects include Medixa, a healthcare platform that checks drug interactions, and ReceiptVault, an app that scans receipts and saves their details.",
+        "I build full-stack web applications, covering frontend, backend, databases and REST APIs.",
+        "Currently exploring DevOps, CI/CD and cloud infrastructure.",
       ],
     },
     {
@@ -50,8 +50,8 @@ export const ABOUT = {
       heading: "Programming Track Co-Leader",
       meta: "Tuwaiq Club · University of Jeddah · 2026–2027",
       text: [
-        "I work with the track lead to build the track's plan and choose activities that match what members want to learn. I also look for ways to keep the members active.",
-        "To hear from them, I built an interactive survey instead of a normal form, and all 29 members answered.",
+        "I co-lead the track through planning, task delegation and team coordination.",
+        "I also organize technical activities and use member feedback to set priorities.",
       ],
     },
     {
@@ -64,8 +64,8 @@ export const ABOUT = {
       heading: "Building at Bahr",
       meta: "Bahr · Remote",
       text: [
-        "I build web and app projects, so I'm not limited to one type of work. I also redesigned the company's full website.",
-        "It's flexible, so I get to try different things and learn while I build. One example is a benchmark I've been working on.",
+        "I develop web and app projects across the full stack, from UX design to frontend and backend.",
+        "I also led the company website redesign and work on benchmark development.",
       ],
     },
   ] satisfies BadgeStep[],
